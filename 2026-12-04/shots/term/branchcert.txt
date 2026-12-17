@@ -1,0 +1,22 @@
+$ uv run python examples/quickstart.py      # BranchCert commit 2638146
+qualifying on the complete table: ['b']
+BranchCert-Sigma    accept b after 1172 of 4000 cells
+BranchCert-Sigma+H  accept b after 984 of 4000 cells
+Exact certificate   accept b after 2502 of 4000 cells
+$ python -m experiments.reproduce ...       # all paper numbers from records
+match     betting_grid_sensitivity
+match     helm_lite_rules
+match     helm_lite_alpha_sweep
+match     helm_lite_bandit_baselines
+... (18 record groups, all match)
+match physical reexecution qwen35
+match physical reexecution granite42
+$ python -m experiments.baselines.minibatch_gate_baselines   # GEPA-style gates replayed
+gate                           read  correct  wrong accept  wrong none
+branchcert_sigma_h            19.4%   100.0%          0.0%        0.0%
+minibatch_gate_3               0.2%    38.5%         57.8%        3.6%
+minibatch_gate_10              0.6%    19.3%         78.6%        2.1%
+minibatch_gate_30              1.9%    21.9%         77.1%        1.0%
+gepa_pipeline_3               18.0%    89.6%          0.0%       10.4%
+fixed_batch_matched_sigma_h   19.3%    78.9%         16.9%        4.2%
+match     artifacts/results/sigma-chain-minibatch-gates.json (1920 recorded runs, 1920 replayed)

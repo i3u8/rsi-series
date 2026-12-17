@@ -1,0 +1,8 @@
+c* = 1.14474; limit of GM/q at c = 1.17: 1.0446
+n=  256: c=1.1: 0.840  c=1.13: 0.650  c=1.16: 0.325  c=1.2: 0.125
+n= 1024: c=1.1: 0.995  c=1.13: 0.715  c=1.16: 0.215  c=1.2: 0.015
+n= 4096: c=1.1: 1.000  c=1.13: 0.935  c=1.16: 0.100  c=1.2: 0.000
+n=16384: c=1.1: 1.000  c=1.13: 1.000  c=1.16: 0.000  c=1.2: 0.000
+Falcon n=512: keys with GM < q: 481/3000; after the acceptance test: 7/301
+Falcon n=1024: keys with GM < q: 185/3000; after the acceptance test: 1/163
+all checks passed

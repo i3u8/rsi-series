@@ -1,0 +1,12 @@
+1) pick the better of two candidates (50% = coin flip)
+   sigma(pp)   1 eval   4 evals   16 evals
+        1.0    87.8%    93.6%    96.7%
+        4.5    66.0%    76.6%    86.4%
+       16.0    55.0%    59.7%    67.8%
+       50.0    51.7%    53.4%    56.3%
+
+2) 10 rounds of greedy accept, 4000 runs each
+   sigma  evals  in-loop gain   true gain   sd of true gain across runs
+     4.5      1         +8.4        +1.7      3.8
+     4.5     16         +7.0        +6.2      4.3
+     1.0      1         +7.1        +6.3      4.3

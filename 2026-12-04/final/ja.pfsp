@@ -1,0 +1,5 @@
+PFSP の半分は小さな規模で再現できる。300 ジョブ・20 機械の留保インスタンス 10 個で、論文と同じ 0.06·n·m 秒（1 回 360 秒）、各インスタンス 1 シードで走らせると、論文と同じ線引きになる。OpenEvolve、エージェントが直した 3 つの IG、GLM がゼロから書いたソルバーは、10 インスタンスすべてで人の IG に勝った。ReEvo が勝ったのは 4 個だけだ。[^1] 平均ギャップは、人の IG 1.464%、ReEvo 1.428%、DeepSeek Harness 0.567%、OpenEvolve 0.479%、Zcode 0.368%、Codex 0.282%、GLM のゼロからのソルバー −0.121%。同じ 10 インスタンスでの論文の 10 回平均は 1.644%、1.717%、0.948%、0.682%、0.396%、0.518%、−0.084% だ。手元の値は全体に低く、Codex と Zcode の順位が入れ替わった。それでも線引きは変わらない。エージェントの改良は人の IG をはっきり上回り、ReEvo は上回らない。
+
+[![ターミナル出力：Agentic-AAD 3174b58、PFSP 留保セット VFR300_20 の 10 インスタンス、1 回 360 秒・1 シード、70 回すべてチェッカー通過。平均ギャップは IG 1.464%、ReEvo 1.428%、OpenEvolve 0.479%、DeepSeek Harness 0.567%、Codex 0.282%、Zcode 0.368%、Zcode ゼロから −0.121%。ReEvo（10 中 4）以外はすべて 10 中 10 で IG に勝つ。右列は論文の 10 回平均](/assets/evolution-vs-refinement-token-budget/aad-pfsp-heldout-rerun.webp)](https://github.com/Antoniano1963/Agentic-AAD)
+
+*Agentic-AAD が公開している凍結ソルバーで、PFSP 留保セットの 1 グループを再実行した結果。*

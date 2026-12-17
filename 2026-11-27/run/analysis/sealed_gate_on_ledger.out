@@ -1,0 +1,14 @@
+[A] SealedLoop gate (alpha=0.05, min_n=10, budget=all items), 100 random item orders each
+  Qwen3.5-9B LiveMath Trace2Skill, all 124 items       n=124 gain= +26.6 | keep  86/100 | modal decision accept               median items read 66
+    only the 53 items WITH the meta-option             n= 53 gain= +66.0 | keep 100/100 | modal decision accept               median items read 10
+    only the 71 items WITHOUT it                       n= 71 gain=  -2.8 | keep   0/100 | modal decision unresolved_at_budget median items read 71
+  GPT-5.6-sol Hotpot Context SkillOpt (Qwen-built)     n=300 gain= -47.7 | keep   0/100 | modal decision reject               median items read 13
+  Qwen3.5-9B UCSB SOP SkillOpt (adds missing check)    n=175 gain= +15.4 | keep  99/100 | modal decision accept               median items read 81
+
+[B] No-gain null: real paired differences with random sign flips (1000 sims each)
+  Qwen3.5-9B Hotpot FullWiki Direct (n=300): t-test re-read every 10 items keeps 22.9% | SealedLoop gate keeps  1.0% (alpha 5%)
+  Qwen3.5-9B Spreadsheet Trace2Skill (n=280): t-test re-read every 10 items keeps 22.6% | SealedLoop gate keeps  1.1% (alpha 5%)
+
+real	1m43.477s
+user	1m9.446s
+sys	0m35.001s

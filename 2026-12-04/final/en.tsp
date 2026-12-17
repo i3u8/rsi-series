@@ -1,0 +1,5 @@
+The TSP half was rerun for 3,600 seconds on held-out instance irx28268 (28,268 cities), seed 1111. All six programs finished and passed the checker. Against best known length 72,607, the local gaps are 0 for population 300 and Zcode (72,607), 0.0041% for population 100, Kimi-code, and DeepSeek Harness (72,610), and 0.0055% for Codex (72,611). The paper's 10-run means on this instance are 2.1166% for population 300, 0.0059% for population 100, and 0.0055% to 0.1397% for the agents. [^2] On this seed, population 300 also hit the best known length, so the 2.12% versus 0.006% split in the paper's mean did not appear. One run cannot stand in for the 21-instance mean in Table 6.
+
+[![Terminal output: Agentic-AAD, held-out TSP instance irx28268, seed 1111, 3,600 seconds each, all six runs valid; lengths population 100 72,610, population 300 72,607, Kimi and DeepSeek 72,610, Zcode 72,607, Codex 72,611; best known 72,607](/assets/evolution-vs-refinement-token-budget/aad-tsp-irx28268-rerun.webp)](https://github.com/Antoniano1963/Agentic-AAD)
+
+*Local rerun of the published frozen solvers on irx28268.*

@@ -1,0 +1,15 @@
+{"run": "std_lewm", "variant": "LeWM", "distractor": 0.0, "train_seed": 3072, "steps": 4000, "successes": 50, "episodes": 50}
+{"run": "dis_lewm", "variant": "LeWM", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "successes": 17, "episodes": 50}
+{"run": "dis_inv", "variant": "inverse dynamics", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "successes": 20, "episodes": 50}
+{"run": "dis_invcov", "variant": "inverse dynamics and T", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "successes": 37, "episodes": 50}
+{"run": "dis_lewm_s1", "variant": "LeWM", "distractor": 1.0, "train_seed": 1, "steps": 4000, "successes": 13, "episodes": 50}
+{"run": "dis_invcov_s1", "variant": "inverse dynamics and T", "distractor": 1.0, "train_seed": 1, "steps": 4000, "successes": 35, "episodes": 50}
+{"run": "dis_lewm_s2", "variant": "LeWM", "distractor": 1.0, "train_seed": 2, "steps": 4000, "successes": 17, "episodes": 50}
+{"run": "dis_invcov_s2", "variant": "inverse dynamics and T", "distractor": 1.0, "train_seed": 2, "steps": 4000, "successes": 37, "episodes": 50}
+{"run": "std_invcov", "variant": "inverse dynamics and T", "distractor": 0.0, "train_seed": 3072, "steps": 4000, "successes": 35, "episodes": 50}
+{"run": "dis_anneal", "variant": "inverse dynamics and T", "mu": 0.1, "mu_schedule": "linear to 0", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "device": "mps", "successes": 42, "episodes": 50}
+{"run": "std_anneal", "variant": "inverse dynamics and T", "mu": 0.1, "mu_schedule": "linear to 0", "distractor": 0.0, "train_seed": 3072, "steps": 4000, "device": "mps", "successes": 49, "episodes": 50}
+{"run": "dis_mu003", "variant": "inverse dynamics and T", "mu": 0.03, "mu_schedule": "constant", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "device": "cpu", "successes": 43, "episodes": 50}
+{"run": "std_mu003", "variant": "inverse dynamics and T", "mu": 0.03, "mu_schedule": "constant", "distractor": 0.0, "train_seed": 3072, "steps": 4000, "device": "cpu", "successes": 49, "episodes": 50}
+{"run": "dis_mu001", "variant": "inverse dynamics and T", "mu": 0.01, "mu_schedule": "constant", "distractor": 1.0, "train_seed": 3072, "steps": 4000, "device": "cpu", "successes": 33, "episodes": 50}
+{"run": "std_mu001", "variant": "inverse dynamics and T", "mu": 0.01, "mu_schedule": "constant", "distractor": 0.0, "train_seed": 3072, "steps": 4000, "device": "cpu", "successes": 49, "episodes": 50}

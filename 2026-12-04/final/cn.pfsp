@@ -1,0 +1,5 @@
+PFSP 那一半可以在本地缩小复现。取 300 工件、20 台机器的 10 个留出实例，按论文的 0.06·n·m 秒（每次 360 秒），每个实例跑一个种子，结论和论文一致：OpenEvolve 和三个 agent 改过的 IG、GLM 从零写的求解器，10 个实例上全部赢了人写的 IG，ReEvo 只赢 4 个。[^1] 平均差距依次是：人写 IG 1.464%，ReEvo 1.428%，DeepSeek Harness 0.567%，OpenEvolve 0.479%，Zcode 0.368%，Codex 0.282%，GLM 从零写的 −0.121%。论文在同样 10 个实例上的 10 次均值是 1.644%、1.717%、0.948%、0.682%、0.396%、0.518%、−0.084%。本地的数整体偏低，Codex 和 Zcode 的名次对调了，但分界没变：agent 的改动明显好过人写的 IG，ReEvo 没有。
+
+[![终端输出：Agentic-AAD 3174b58，PFSP 留出集 VFR300_20 共 10 个实例，每次 360 秒、一个种子，70 次运行全部通过检查器；平均差距 IG 1.464%、ReEvo 1.428%、OpenEvolve 0.479%、DeepSeek Harness 0.567%、Codex 0.282%、Zcode 0.368%、Zcode 从零写 −0.121%，除 ReEvo 4/10 外都在 10/10 个实例上赢 IG；右列为论文 10 次均值](/assets/evolution-vs-refinement-token-budget/aad-pfsp-heldout-rerun.webp)](https://github.com/Antoniano1963/Agentic-AAD)
+
+*图：用 Agentic-AAD 公开的冻结求解器重跑 PFSP 留出集的一组实例。*

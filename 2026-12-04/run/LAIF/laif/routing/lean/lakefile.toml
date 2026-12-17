@@ -1,0 +1,13 @@
+name = "DownhillRouting"
+defaultTargets = ["DownhillRouting", "PriceRouting"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "DownhillRouting"
+
+[[lean_lib]]
+name = "PriceRouting"

@@ -1,0 +1,2202 @@
+
+
+Is Evolution Worth Its Tokens? A Token-Fair Study of LLM Program Search
+
+Skip to main content
+
+Report GitHub Issue
+      ×
+
+      Title:
+
+Content selection saved. Describe the issue below:
+
+      Description:
+
+      Submit without GitHub
+      Submit in GitHub
+
+    Why HTML?
+
+Report Issue
+
+Back to Abstract
+
+Download PDF
+
+Contents
+
+Reading mode
+
+Colour theme
+
+Abstract
+
+1 Introduction
+
+2 Related Work
+
+2.1 LLM Program Search
+
+2.2 Spending a Test-Time Budget
+
+3 FlashEvolve
+
+3.1 Refining a Program on Public Feedback
+
+3.2 Building on the Best Program
+
+3.3 Stopping and Restarting
+
+3.4 Carrying Notes across Attempts
+
+4 Experimental Setup
+
+5 Results
+
+5.1 Searches at One Token Budget
+
+5.2 Other Benchmarks and Models
+
+5.3 Cost against Published Systems
+
+6 Analysis
+
+6.1 Price and Gain of the Port
+
+6.2 Ablations of the Rules
+
+6.3 Language in the Feedback
+
+7 Conclusion
+
+References
+
+A FlashEvolve in Detail
+
+B Predictions and Outcomes
+
+C Protocol and Judges
+
+D Patience, Restarts and Notes
+
+E Price of a Tested Program
+
+F Beyond ALE-Bench and Claude
+
+G Learned Early Stopping
+
+H The ShinkaEvolve Port
+
+I Earlier ALE-Bench Batches
+
+J Results without toyota2023summer-final
+
+K Notes on Tables 1 to 3
+
+    License: arXiv.org perpetual non-exclusive license
+
+arXiv:2611.40326v1 [cs.CL] 30 Nov 2026
+
+Is Evolution Worth Its Tokens? 
+
+A Token-Fair Study of LLM Program Search
+
+Wujiang Xu
+
+Affiliation: Rutgers University
+
+Jiaojiao Han
+
+Affiliation: Independent Researcher
+
+Minghao Guo
+
+Affiliation: Rutgers University
+
+Haolong Jia
+
+Affiliation: Rutgers University
+
+Zhuoran Yin
+
+Affiliation: Carnegie Mellon University
+
+Mingyu Jin
+
+Affiliation: UC San Diego
+
+Julian McAuley
+
+Affiliation: UC San Diego
+
+Dimitris N. Metaxas
+
+Affiliation: Rutgers University
+
+Abstract
+
+Large language models (LLMs) now search for programs that solve optimization problems by writing them, testing them
+on public cases and revising them.
+Searches spend one token budget in different ways.
+Archive-based evolution carries archived programs in every prompt, best-of-N never revises a program, and refinement
+revises one program at a time on its public feedback.
+We compare these allocations under one token ledger per problem that charges every call and prices each tested
+program in tokens.
+Our probe is FlashEvolve, which spends the budget on short refinement attempts that build on the best program,
+stop on a stall and restart, by rules that need no model call.
+In a pre-registered batch on 40 ALE-Bench problems with Claude Sonnet 4.6, the official five public cases and the
+benchmark’s own scoring rules, FlashEvolve scores 140 points above our port of ShinkaEvolve and 116 above best-of-N at
+600k tokens.
+Refinement from the statement alone scores 158 and 133 points above them, and starting attempts from the best program
+adds no separated gain.
+Both refinement searches score about 200 points above OpenEvolve.
+Pooled over ALE-Bench, CO-Bench and ten contests held after the model’s knowledge cutoff, the leads over the port and
+best-of-N are 0.75 and 0.65 within-problem standard deviations.
+The archive raises the token price of each program, and the port also gains less from each program it tests.
+Our code is available at https://github.com/WujiangXu/flashevolve.
+
+1 Introduction
+
+Large language models (LLMs) now evolve programs for optimization problems that have no known exact solution.
+FunSearch, AlphaEvolve, OpenEvolve and ShinkaEvolve keep an archive of programs, ask the model to change them, and keep
+the changes that test better
+(Romera-Paredes et al., 2024; Novikov et al., 2025; Sharma, 2025; Lange et al., 2025).
+On the AtCoder Heuristic Contest problems of ALE-Bench and the problems of CO-Bench, such searches and simpler agents
+improve programs on public test cases and are scored on hidden ones (Imajuku et al., 2025; Sun et al., 2025).
+In AtCoder Heuristic Contest 005, for example, a search writes a C++ program that plans a camera car’s patrol route
+and revises it on the scores and errors of 50 public maps.
+Every call spends tokens, and 600k tokens of Claude Sonnet 4.6 cost about four dollars at list price.
+How far such a budget goes depends on how many tokens each tested program takes and on how much each one improves on
+the last.
+Published systems report their budgets in generations, hours or dollars, and none of those we compare with on the
+ALE-Bench Lite subset reports its tokens.
+
+Figure 1: (a) Two ways to spend one token budget, and (b) FlashEvolve. Each box is a tested program, as wide as the
+tokens that wrote it.
+
+Existing searches either make each tested program expensive or test programs that are never refined.
+ShinkaEvolve writes each program from a prompt that carries a parent program and inspiration programs from its archive
+(Lange et al., 2025).
+In our port of its default configuration, which starts from the statement and charges every call to the same budget,
+inspiration programs fill almost half of each such prompt.
+Within 600k tokens the port tests only 26 programs per problem.
+Best-of-N makes the opposite trade.
+It writes each program in one call and tests 95 programs per problem, yet none of them is ever revised on its
+feedback.
+The agent that the self-rewriting loop of AIDE2 found shortens what each call carries and returns to the best
+program under a new strategy (Srikanth et al., 2026).
+Its rules came from a self-rewriting run of about eight days whose cost its budget excludes, and it caps the dollars of a run without counting the tokens of each call.
+
+The open question is how one budget should be split between writing new programs and revising existing ones
+(Figure 1).
+Every archived program that a prompt carries raises the price of the program it writes, and a decision that needs its
+own model call spends the budget it is meant to save.
+This price can only be measured when every call of a search, including calls that write no program, is counted in one
+unit.
+
+We study the split with one token ledger per problem.
+It charges every call of a search, including notes, novelty checks and reasoning tokens.
+It also stamps each program with the spend at which it returned.
+One run then gives the token price of a tested program and the score at every smaller budget.
+Our probe is FlashEvolve, which spends the budget on short refinement attempts whose prompts hold at most two programs and
+no archive.
+Later attempts start from the best program, stalled ones stop and failed ones restart with a different algorithm, by
+rules that read only public results.
+Under the same ledger we compare it with sequential refinement, AIDE, best-of-N, independent refinement, AB-MCTS and
+two archive-based searches on ALE-Bench, CO-Bench and ten contests held after the model’s knowledge cutoff, against
+predictions committed before each run.
+
+Refinement carries the result.
+With the official five public cases and the benchmark’s own scoring rules, FlashEvolve scores 140 points above our
+ShinkaEvolve port and 116 above best-of-N on 40 ALE-Bench problems.
+Independent refinement, which starts every attempt from the statement, scores 158 and 133 points above them.
+The refinement searches are not separated from each other, and in a pre-registered ablation with five runs per search,
+starting attempts from the best program adds no separated gain.
+A second archive-based search, OpenEvolve, scores about 200 points below both refinement searches.
+The port falls behind because each of its programs takes more tokens and because it gains less from each one, and
+given twice the tokens it still scores 108 points below FlashEvolve.
+Without per-case statuses and error messages in the feedback, the model fully repairs a partly failing program in
+36% of next turns against 52%, although the final score does not separate at 600k tokens.
+
+2 Related Work
+
+2.1 LLM Program Search
+
+Evolutionary search with language models keeps an archive of programs and asks the model to change them
+(Romera-Paredes et al., 2024; Novikov et al., 2025; Sharma, 2025; Lange et al., 2025; Liu et al., 2026b).
+FunSearch and AlphaEvolve evolve programs for mathematical and algorithmic discovery and build on evolution through
+large models and on archives that keep diverse solutions (Lehman et al., 2022; Mouret and Clune, 2015).
+OpenEvolve, ShinkaEvolve and EvoX make this loop open and add parent sampling, novelty rejection and adaptive
+strategies, and the ALE-Bench results of ShinkaEvolve and EvoX start from programs that ALE-Agent wrote.
+Agents that start from the statement refine one line of programs or search over many.
+ALE-Bench reports sequential refinement, a generic coding agent and ALE-Agent, a search with about one thousand
+generations per problem (Imajuku et al., 2025; Wang et al., 2025a).
+FM Agent reports a cold start without its cost (Li et al., 2025a).
+Other systems add memory across runs or a knowledge base without stating where they start
+(Abaskohi et al., 2026; Nadafian et al., 2026).
+Instead of searching with a fixed agent, Yuksekgonul et al. (2026) train the model at test time, and AEL
+evolves the agent harness in open-ended environments (Xu et al., 2026b).
+
+AIDE and AIDE2 are the closest designs.
+AIDE grows a tree of drafts, improvements and fixes and greedily expands the best node (Jiang et al., 2025).
+The self-rewriting loop of AIDE2 found an agent that forks the best program under a new strategy.
+This agent also compresses its history into summaries and keeps a memory of failures (Srikanth et al., 2026).
+FlashEvolve makes the same two moves, building on the best program and restarting with a different algorithm, by fixed
+rules on public results and close to the token price of a short refinement turn.
+CORAL runs several autonomous coding agents in separate worktrees that share their best solutions, and it prompts a
+change of strategy after repeated failures (Qu et al., 2026).
+It sets a wall-clock budget per task and counts no tokens.
+As released, it cannot be stopped at a token count.
+We compare published scores only with systems that start from scratch and report a cost, and we rerun AIDE2’s
+protocol with our searches (Section 5.3).
+
+2.2 Spending a Test-Time Budget
+
+A test-time budget can buy independent samples, revisions of one program, or experience carried across tasks.
+AlphaCode and repeated sampling select the best of many independent programs
+(Li et al., 2022; Brown et al., 2024), and refinement on feedback revises one program with its test results
+or a critique (Madaan et al., 2023; Chen et al., 2024; Shinn et al., 2023).
+Self-repair is not always better than new samples at the same budget (Olausson et al., 2024), and
+compute-optimal scaling and hybrid scaling for code divide a budget between parallel samples and sequential revisions
+(Snell et al., 2025; Li et al., 2025b).
+AB-MCTS makes this split adaptive and decides at every node of a search tree, by Thompson sampling over node scores,
+whether to write a new candidate or refine an existing one (Inoue et al., 2025).
+Agents that learn across tasks
+(Zhao et al., 2024; Ouyang et al., 2026; Suzgun et al., 2026; Xu et al., 2026a; Xu et al., 2026c; Wang et al., 2025b; Wang et al., 2024)
+keep their experience as rules, memories or skills, and MemGym tests such memory over long horizons
+(Xu et al., 2026d).
+The notes of FlashEvolve are a small memory of this kind, kept within one problem.
+
+The closest measurement tracks the best solution found at each token budget of an agent and splits a budget across
+sessions that start independently (Liu et al., 2026a).
+Our ledger records the same curve and adds the token price of a tested program, and FlashEvolve adds a return to the best
+program, patience and restarts to such sessions.
+
+3 FlashEvolve
+
+Figure 2: FlashEvolve on one problem. (a) Two branches of short attempts share the best program and the notes. (b) One
+turn writes and tests one program, and every call is charged to one token ledger. Symbols follow
+Section 3.
+
+Comparing searches by the token price of a tested program requires counting every call in one unit.
+A problem gives the search a statement, public cases whose results the search sees, and hidden cases that only
+measure the final program.
+FlashEvolve charges every call to one token ledger per problem.
+Let  p_{c}  and  q_{c}  be the prompt and completion tokens of call  c , with reasoning tokens counted as completion.
+After  n  calls the ledger holds
+
+ S_{n}=\sum_{c=1}^{n}\left(p_{c}+q_{c}\right), 
+
+(1)
+
+and call  n+1  starts only while  S_{n}  is below the token budget  B .
+Each program  x  is stamped with the spend  s(x)  at which it returned.
+Let  v(x)  count the public cases on which  x  is valid, let  u(x)  be its total public score, and let  \sigma  be
+ +1  when the problem maximizes its score and  -1  otherwise.
+The public result of  x  is the pair
+
+ r(x)=\bigl(v(x),\ \sigma\,u(x)\bigr). 
+
+(2)
+
+We write  x\succ y  when  r(x)  is larger than  r(y)  in lexicographic order.
+The program submitted at a budget  b\leq B  is the public best among the programs stamped by then,
+
+ \hat{x}_{b}=\argmax_{\succ}\ \{\,x:s(x)\leq b\,\}. 
+
+(3)
+
+The token price of a tested program at budget  b  is the number of tokens spent per program tested within  b ,
+
+ \pi_{b}=\frac{b}{\left|\{\,x:s(x)\leq b\,\}\right|}. 
+
+(4)
+
+A search that shows the model more context, or spends calls that write no program, raises  \pi_{b}  and tests fewer
+programs within the same budget.
+Because every program carries its stamp, one run gives the submission, the price and the cost in dollars at list
+prices for every smaller budget.
+
+3.1 Refining a Program on Public Feedback
+
+Each call should return a tested program together with the feedback that the next call needs to improve it.
+An attempt runs up to  T  turns, and in each turn the model writes a one-line approach and one program that runs on
+the public cases.
+Let  M  be the model,  d  the statement and  N  the notes of Section 3.4.
+Within an attempt, let  \beta_{t-1}  be the best program so far,  \ell_{t-1}  the latest program and  f(\cdot)  the
+public feedback of a program.
+Turn  t  writes
+
+ x_{t}=M\bigl(d,\ \beta_{t-1},\ f(\beta_{t-1}),\ \ell_{t-1},\ f(\ell_{t-1}),\ N\bigr), 
+
+(5)
+
+and the attempt keeps  \beta_{t}=x_{t}  if  x_{t}\succ\beta_{t-1}  and  \beta_{t}=\beta_{t-1}  otherwise.
+The feedback summarizes the scores, run time and errors of a program on the public cases (Appendix A).
+The latest program appears only when it did not improve on the best one, and a fresh attempt has no program at its
+first turn and writes one from the statement alone.
+
+This turn keeps  \pi_{b}  close to the tokens of one call, because a prompt holds at most two programs and no archive
+and almost every call returns a program that is then tested.
+The turn follows the sequential refinement of ALE-Bench, whose prompt shows the statement, a summary of earlier
+attempts and the best and most recent program with their feedback (Imajuku et al., 2025).
+We show the latest failure beside the best program so that the model can repair a regression instead of repeating it.
+
+3.2 Building on the Best Program
+
+Once the search has found a good program, a new attempt can start from it or from the statement.
+FlashEvolve runs two branches of attempts concurrently, and the first attempt of each branch is fresh.
+Every later attempt that is not a restart (Section 3.3) starts from the best program found so far, and
+we call it an attempt from the best program.
+Such an attempt re-evaluates this program as its turn zero and shows it to the model with the notes.
+Let  \mathcal{X}_{a}  be the set of programs written by the attempts that finished before attempt  a  started.
+The attempt starts from
+
+ \beta^{a}_{0}=\argmax_{\succ}\ \mathcal{X}_{a}. 
+
+(6)
+
+A fresh attempt whose program improves on the best program found so far replaces it.
+An attempt from the best program starts with a working program and spends its turns on improving it.
+It pays for this with a longer prompt in every turn.
+
+3.3 Stopping and Restarting
+
+An attempt that no longer improves still spends one call per turn, and every attempt from the best program inherits
+the algorithm of that program.
+Let  \tau_{t}  be the turn that produced  \beta_{t} , zero while  \beta_{t}=\beta_{0} , and let the patience  P 
+be two for attempts from the best program and three for restarts.
+FlashEvolve stops an attempt after turn  t  when
+
+ t-\tau_{t}\geq P. 
+
+(7)
+
+When an attempt from the best program ends without improving on the best program of the whole search, the next
+attempt of its branch
+is a restart.
+A restart sees the notes and the approach line and public total of the best program but not its code, and its prompt
+asks for a substantially different algorithm.
+The fresh first attempt of each branch runs all  T  turns, and restarts never stop before their third turn.
+Both rules read only public results, and neither of them needs a call to the model.
+
+3.4 Carrying Notes across Attempts
+
+A restart drops the code of earlier attempts and needs another record of what they tried.
+Let  A_{k}  hold the approach lines and public results of the  k -th finished attempt, and let  x^{*}  be the current
+best program with its public total.
+After every second finished attempt, one call asks the model for notes of at most 200 words,
+
+ N\leftarrow M\bigl(N,\ A_{k-1},\ A_{k},\ x^{*}\bigr). 
+
+(8)
+
+The notes enter every later prompt, and their call is charged to the same ledger.
+
+Each variant of FlashEvolve is named after the rules of Sections 3.3 and 3.4 that it deletes, as
+in FlashEvolve without restarts.
+Early stopping means the patience rule of Equation 7 and the restart rule together, and
+Appendix A gives the prompts and the schedule of attempts.
+
+Score
+
+FlashEvolve minus row
+Indep. refinement minus row
+
+Official rules
+Ours
+
+Search
+5 cases
+50 cases
+50 cases
+Prog.
+ \Delta 
+W/T/L
+Holm  p 
+ \Delta 
+W/T/L
+Holm  p 
+
+Fourth batch, pre-registered. Contrasts with five public cases under official rules.
+
+Best-of-N†
+1426  \pm 13
+1399  \pm 54
+1431  \pm 27
+96
+ +116^{*} 
+29/1/10
+0.014
+ +133^{*} 
+28/1/11
+0.010
+
+Port, defaults
+1402  \pm 72
+1412  \pm 51
+1446  \pm 22
+27
+ +140^{*} 
+27/1/12
+0.002
+ +158^{*} 
+32/1/7
+ < 0.001
+
+Sequential refinement
+1458  \pm 26
+1489  \pm 111
+1607  \pm 82
+36
+ +85^{*} 
+28/0/12
+0.021
+
+AIDE
+1429  \pm 19
+1493  \pm 92
+1577  \pm 40
+47
+ +113 
+26/1/13
+0.063
+
+Independent refinement
+1560  \pm 22
+1562  \pm 40
+1608  \pm 28
+54
+ -18 
+21/1/18
+0.70
+
+FlashEvolve‡
+1542  \pm 88
+1557  \pm 89
+1664  \pm 39
+41
+
+Fifth batch. Contrasts with 50 public cases under our judge.
+
+OpenEvolve port
+
+1362  \pm 67
+1411  \pm 36
+26
+ +194^{*} 
+35/0/5
+ < 0.001
+ +207^{*} 
+36/1/3
+ < 0.001
+
+AB-MCTS-A‡
+
+1562  \pm 5
+1576  \pm 24
+70
+ +29 
+24/0/16
+0.62
+ +41^{*} 
+26/1/13
+0.011u
+
+Independent refinement
+
+1563  \pm 69
+1618  \pm 30
+53
+ -12 
+16/1/23
+0.62
+
+FlashEvolve‡
+
+1531  \pm 81
+1605  \pm 2
+41
+
+Table 1: ALE-Bench, 40 problems, Claude Sonnet 4.6, 600k tokens, mean and standard deviation over runs. The fourth
+batch runs each search with five public cases and again with 50, and the fifth adds OpenEvolve and AB-MCTS-A. The
+right columns subtract the search of the row from FlashEvolve or from independent refinement. Shading marks the best two
+scores per column and batch, an asterisk an adjusted  p  below 0.05, and  u  an unadjusted primary (notes in
+Appendix K).
+
+4 Experimental Setup
+
+We evaluate on three benchmarks whose scores are combined only in a standardized pooled reading.
+ALE-Bench (Imajuku et al., 2025) contains 40 AtCoder Heuristic Contest problems.
+A search sees either the five public cases of an official Lite session or 50, the protocol of our earlier batches.
+We score the submitted program on the hidden cases in AtCoder performance points, which share the scale of published
+systems only on the Lite subset of 10 problems.
+CO-Bench (Sun et al., 2025) contains 36 combinatorial optimization problems with at most 40 public and 100 hidden
+instances, scored in percent of a reference value.
+The held-out contests are the ten AtCoder Heuristic Contests held from April to September 2026, after ALE-Bench and
+after the published knowledge cutoff of Claude Sonnet 4.6.
+We draw 50 public and 150 hidden cases per contest and score each case in percent of the best result that the
+searches of that experiment reached on it.
+
+Every search starts from the statement alone, never sees a hidden case, and gets 600k tokens per problem that also
+cover notes, meta-recommendations, novelty checks and reasoning tokens.
+Independent refinement runs attempts of six turns from the statement in two branches.
+Sequential refinement runs the turn of Section 3.1 as a single chain, and AIDE is our reimplementation of
+its greedy tree search (Jiang et al., 2025).
+Best-of-N writes each program in one call.
+Our ShinkaEvolve port (Lange et al., 2025) runs version 0.0.7 at its defaults, and in earlier batches also
+with the published method’s meta-recommendation and novelty-check calls.
+Our OpenEvolve port (Sharma, 2025) runs version 0.4.1 at its defaults through an endpoint that charges the
+ledger, and AB-MCTS-A runs through the TreeQuest library at its defaults on our refinement turn (Inoue et al., 2025).
+Appendix H lists the deviations of each port.
+
+All main experiments use Claude Sonnet 4.6 with three runs per search, and we compare searches only within a batch.
+The 600k ALE-Bench runs ran in five batches.
+The first three, with 50 public cases, are those of the submitted version (Appendix I).
+The fourth batch is pre-registered and runs the six searches of Table 1 twice in one launch, once with
+five public cases and once with 50.
+With 50 cases, independent refinement and attempts from the best program without notes ran five times.
+The fifth adds the OpenEvolve port and AB-MCTS-A at 50 cases.
+Further pre-registered batches run the six searches on CO-Bench and the held-out contests, five searches with GPT-5.2
+and with Gemini 3 Flash, reduced feedback channels, and the protocol of AIDE2 with Gemini 3 Flash.
+We score with the official rules, our reimplementation of the benchmark’s own judge, which gives no time slack and,
+outside the long contests, scores zero for a program that fails any hidden case.
+Our judge allows 1.1 times the time limit and sums the accepted hidden cases, and we name it where it is used.
+
+We average each problem over runs and compare two searches over problems, with W/T/L counting the problems won, tied
+or lost.
+Differences are in points computed before rounding, tested with the two-sided Wilcoxon signed-rank test
+(Wilcoxon, 1945) and given 95% intervals by a hierarchical bootstrap over problems and runs
+(Efron and Tibshirani, 1993).
+Two searches are separated when  p  is below 0.05, Holm-adjusted (Holm, 1979) within a pre-registered
+family where stated.
+A pooled reading divides each problem’s difference by the standard deviation of its runs and resamples batches and
+then problems.
+We committed the predictions of every experiment before running it, and Appendix B lists them with
+their outcomes.
+FlashEvolve was developed on ALE-Bench and frozen before CO-Bench and the held-out contests, with attempts of six turns,
+two branches, and a temperature of 1.0 for programs and 0.3 for notes.
+
+System
+Cost
+Off.
+Ours
+
+Published systems, as reported
+
+OpenHands, o4-mini-high
+$2.26
+859
+
+OpenHands, Gemini 2.5 Pro
+$3.30
+903
+
+Seq. ref., o4-mini-high
+$7.17a
+1411
+
+Seq. ref., Gemini 2.5 Pro
+$11.13a
+1198
+
+ALE-Agent, Gemini 2.5 Pro
+
+base
+$7.64
+1167
+
++ domain
+$11.12
+1264
+
+full
+$100.33
+1879
+
+AIDE0, Gemini 3 Flash
+ \leq $5b
+1536
+
+AIDEhuman, Gemini 3 Flash
+ \leq $5b
+1511
+
+AIDE85, Gemini 3 Flash
+ \leq $5b,c
+1790
+
+AIDE0, AIDE85, stronger models
+ \leq $20e
+1796 to 2121
+
+Ours, Claude Sonnet 4.6, first batch
+
+FlashEvolve
+$4.42d
+1504
+1620
+
+w/o early stopping
+$4.27d
+1534
+1597
+
+ShinkaEvolve port
+$3.56d
+1410
+1406
+
+Ours, Claude Sonnet 4.6, second batch
+
+FlashEvolve
+$4.40d
+1442
+1564
+
+w/o early stopping
+$4.27d
+1391
+1538
+
+Sequential refinement
+$4.15d
+1380
+1504
+
+AIDE
+$4.53d
+1441
+1519
+
+Best-of-N
+$6.11d
+1381
+1383
+
+Ours, Gemini 3 Flash, protocol of AIDE0, 10 runs
+
+FlashEvolve
+ \leq $5f
+1480
+1622
+
+Independent refinement
+ \leq $5f
+1566
+1665
+
+AIDE
+ \leq $5f
+1493
+1595
+
+Table 2: ALE-Bench Lite, 10 problems. Off. is official rules and Ours our judge. The last block caps each problem and
+run at five dollars and shows five public cases (notes in Appendix K).
+
+5 Results
+
+Figure 3: (a) Lite performance at reported cost or our list price. Triangles mark cost caps, and our searches with
+Claude show official rules as filled and our judge as open markers. (b, c) 40 problems, 50 public cases, our judge,
+with the port at its defaults run to 1.2M tokens in (b).
+
+Figure 4: FlashEvolve minus our port at ShinkaEvolve’s defaults (a) and minus best-of-N (b) on each of the 40 ALE-Bench
+problems, sorted, in the pre-registered fourth batch with five public cases under official rules.
+
+ALE 40, ours
+
+Search
+CO-Bench
+Held-out
+GPT-5.2
+Gemini
+
+Best-of-N
+84.8  \pm 0.4
+75.2  \pm 0.7
+1578
+1843
+
+Port, defaults
+85.4  \pm 1.2
+62.1  \pm 1.7
+n.r.
+n.r.
+
+Seq. refinement
+86.6  \pm 0.4
+65.2  \pm 2.8
+1523
+1834
+
+AIDE
+87.6  \pm 2.0
+75.1  \pm 10.5
+1480
+1876
+
+Indep. refinement
+87.4  \pm 0.4
+73.2  \pm 3.7
+1656
+1868
+
+FlashEvolve
+89.4  \pm 0.8
+77.2  \pm 2.0
+1635
+1874
+
+Table 3: CO-Bench (36 problems, percent of the reference) and the ten held-out contests (percent of the best of these
+six searches per case), Claude Sonnet 4.6, and ALE-Bench with two more models under our judge, at 600k tokens per
+problem (notes in Appendix K).
+
+5.1 Searches at One Token Budget
+
+Every search runs on the 40 ALE-Bench problems with Claude Sonnet 4.6 at 600k tokens, and Table 1 gives
+the pre-registered fourth batch.
+With the official five public cases and official rules, FlashEvolve leads our port in ShinkaEvolve’s default
+configuration by 140 points and best-of-N by 116, the two co-primaries of the batch (Figure 4).
+Independent refinement leads them by 158 and 133 points.
+Best-of-N tests 96 programs per problem and revises none of them, and the port tests 27.
+Testing many programs helps only when they are refined, and the archive in every prompt of the port leaves it fewer
+programs to test.
+
+The refinement searches are close to one another.
+Under official rules with five cases FlashEvolve leads sequential refinement by 85 points and AIDE by 113, the first
+separated after Holm correction, and it scores 18 points below independent refinement without separation.
+At 50 cases none of the four refinement searches is separated from another under either judge.
+AB-MCTS-A, which chooses at every node between writing and refining, scores 41 points below independent refinement
+under our judge ( p=0.011 ) and 1 point below under official rules.
+It spent about 40% of its nodes on fresh programs at the root, with a mean depth of 0.8.
+The OpenEvolve port tests 26 programs per problem and scores 207 points below independent refinement and 194 below
+FlashEvolve under our judge, on 36 and 35 of the 40 problems.
+
+The protocol moves every search, and the leads stay.
+At 50 public cases the two co-primaries are 146 and 158 points under official rules and 218 and 233 under our judge.
+Re-scoring every stored submission shows that the time allowance of our judge is worth 9 to 25 points and its scoring
+rule 37 to 56, and the two effects are additive (Appendix C).
+With one public case the search of FlashEvolve still leads best-of-N by 135 points under our judge ( p=0.018 ), and with
+the five smallest inputs by 186 ( p=0.004 ).
+Choosing the submission with five cases instead of 50 costs each search of the third batch 10 to 35 points, and the
+leads of FlashEvolve in that batch hold under every subset.
+The earlier batches agree, with leads of 162 points over the port and 156 over best-of-N in the pre-registered third
+batch (Appendix I).
+
+5.2 Other Benchmarks and Models
+
+To check whether the result depends on the development benchmark or on Claude, we froze every search and ran the six
+of Table 1 on CO-Bench and the ten held-out contests (Table 3).
+FlashEvolve leads the port on both, by 4.0 points of the CO-Bench reference (25/2/9, Holm  p=0.0009 ) and by 15.4 points of
+the best case on the contests (9/0/1, Holm  p=0.020 ).
+Its leads over best-of-N, 4.6 and 2.3 points, are not separated on either benchmark.
+We pre-registered a pooled reading over CO-Bench, the contests and the 50-case ALE-Bench runs, 84 problems in all.
+There FlashEvolve leads the port by 0.75 within-problem standard deviations [0.57, 0.98] and best-of-N by 0.65 [0.31,
+0.95], each benchmark on its own is positive, and FlashEvolve is not separated from independent refinement.
+Without the ten ALE-Bench problems used during development the lead over best-of-N is 0.54 [0.28, 0.85].
+
+With GPT-5.2 and Gemini 3 Flash, three runs of five searches each, the searches lie within 175 points on GPT-5.2 and
+42 on Gemini 3 Flash.
+Independent refinement leads best-of-N by 78 points on GPT-5.2 (Holm  p=0.014 ), and pooled over the three model
+families FlashEvolve leads best-of-N by 0.43 within-problem standard deviations [0.10, 0.80].
+
+5.3 Cost against Published Systems
+
+On the Lite subset our scores share the scale of published systems (Table 2, Figure 3a).
+For about four dollars per problem, every search we ran with Claude Sonnet 4.6, best-of-N and the port included,
+scores above OpenHands, the two cheaper settings of ALE-Agent and the sequential refinement of ALE-Bench with Gemini
+2.5 Pro.
+We attribute this placement to the model and our protocol.
+
+We reran the protocol of AIDE2 with three of our searches, Gemini 3 Flash, five dollars per problem and run at
+list prices, five public cases, official rules and ten runs.
+Our AIDE scores 1493 against 1536 for the AIDE0 of AIDE2, a gap of 43 points between the two harnesses.
+FlashEvolve scores 1480 and independent refinement 1566, with standard errors of 61 and 51, and no difference among our
+three searches is separated after Holm correction.
+AIDE85 reports 1790, and the 85 rounds in which a stronger model rewrote its inner agent lie outside its cap.
+The systems that remain above our searches either spend more per problem or improve the agent itself, and with
+1.8M tokens FlashEvolve still stays below AIDE85 and ALE-Agent full (Appendix I).
+
+6 Analysis
+
+6.1 Price and Gain of the Port
+
+The port falls behind both because each tested program takes more tokens and because it gains less from each program.
+In the pre-registered third batch the port at its defaults spends 480k tokens on its first 20 programs against 298k
+for FlashEvolve and tests 26 programs within 600k against 39 (Figure 7 in Appendix E).
+With 1.2M tokens it tests 47 programs, more than the 39 of FlashEvolve at 600k, and still scores 108 points lower under
+our judge, separated in a pre-registered test (Figure 3b).
+
+The calls of the port that write no program take a quarter of its tokens in our configuration, and the default
+configuration, which drops them, scores 58 points higher without being separated (Appendix E).
+
+6.2 Ablations of the Rules
+
+The fourth batch tests the start from the best program directly, with the same budget, branches and turns and five
+runs each.
+Attempts from the best program without notes lead attempts from the statement by 41 points under our judge (22/1/17,
+ p=0.315 ), inside the 47 points that five runs resolve.
+Pooled over 83 problem and batch pairs the difference is 0.14 within-problem standard deviations, with an interval
+that includes zero.
+The advantage of FlashEvolve over best-of-N and the port is an advantage of refinement itself.
+
+Patience and restarts do not separate FlashEvolve from its variants (Appendix D).
+After a restart prompt asks for a different algorithm, the next program changes algorithm family in 86% of restarts,
+against 66% of attempts from the best program, in a judge’s reading of 47,190 stored turns.
+The next attempt implements 39 to 54% of the recommendations in the notes, and removing the notes does not lower the
+score.
+
+6.3 Language in the Feedback
+
+In a pre-registered batch we cut the feedback text of independent refinement and FlashEvolve, which lists per-case
+statuses, scores, run times and error messages.
+With only the number of valid cases and the total score, the share of partly failing programs that the next turn
+makes fully valid falls from 52% to 36% for independent refinement and from 57% to 35% for FlashEvolve.
+Dropping only the error messages lowers the first share to 41%.
+The submitted score falls by 13 to 42 points with every reduction, and none of these drops is separated at 600k
+tokens.
+
+7 Conclusion
+
+At a fixed token budget, refinement on public feedback is the allocation that pays.
+With the official five public cases and official rules, FlashEvolve and independent refinement score 116 to 158 points
+above best-of-N and our ShinkaEvolve port on 40 ALE-Bench problems, and both score about 200 points above OpenEvolve.
+The lead over the port holds on CO-Bench and on ten contests held after the knowledge cutoff.
+The rules that FlashEvolve adds to refinement show no separated gain, and AB-MCTS-A, which adapts the split between
+writing and refining, does not improve on fixed width either.
+The next test is a budget at which these rules could pay, for instance on problems where fresh starts rarely find a
+valid program.
+
+Limitations
+
+The lead over best-of-N is separated on ALE-Bench only.
+On CO-Bench it is 4.6 points and on the held-out contests 2.3, neither separated, and with GPT-5.2 and Gemini 3 Flash
+it is not separated on either model alone.
+Under official rules with five cases it rests on the ten ALE-Bench problems used during development, 260 points there
+against 67 on the other 30 ( p=0.17 ), although the pooled reading without those ten stays separated.
+Under the protocol of AIDE2, FlashEvolve scores 1480, below the reported AIDE0 at 1536 and AIDE85 at 1790 and below our
+own independent refinement, and our five-dollar cap counts LLM tokens without the execution that AIDE2 includes.
+AB-MCTS-A is 41 points below independent refinement under our judge and level with it under official rules, and its
+node score, the rank of a program among the valid programs of its run, is our choice.
+Our archive-based baselines are our own ports of ShinkaEvolve and OpenEvolve with the deviations of
+Appendix H, run at 600k tokens per problem, and the ShinkaEvolve port at its defaults still gains 54
+points from 600k to 1.2M tokens.
+Reduced feedback lowers repair rates without a separated change in score, and approach lines name the main method of
+their program in 75% of a judge’s sample.
+The restart prompt quotes these lines and carries their errors.
+FlashEvolve scored zero on toyota2023summer-final in 9 of its 18 runs over the five batches.
+In all nine, every attempt from the best program started from a program that passed no public case.
+Building on a program only after it passes a case gave a valid program in two of three runs
+(Appendix J).
+Three runs per search resolve about 61 points on 40 problems, 2.5 points on CO-Bench and 12 points on the held-out
+contests, and smaller differences stay unresolved.
+The training data of the models may reach past the dates of the held-out contests.
+
+References
+
+Abaskohi et al. (2026)
+A. Abaskohi, M. Mostajabdaveh, and Z. Zhou
+
+SEDIMA: cross-run hierarchical insight memory for evolutionary search agents.
+
+arXiv preprint arXiv:2610.02361.
+
+External Links: Link
+
+Cited by: §2.1.
+
+Brown et al. (2024)
+B. Brown, J. Juravsky, R. Ehrlich, R. Clark, Q. V. Le, C. Ré, and A. Mirhoseini
+
+Large language monkeys: scaling inference compute with repeated sampling.
+
+arXiv preprint arXiv:2407.21787.
+
+External Links: Link
+
+Cited by: §2.2.
+
+Chen et al. (2024)
+X. Chen, M. Lin, N. Schärli, and D. Zhou
+
+Teaching large language models to self-debug.
+
+In The Twelfth International Conference on Learning Representations,
+
+External Links: Link
+
+Cited by: §2.2.
+
+Efron and Tibshirani (1993)
+B. Efron and R. J. Tibshirani
+
+An introduction to the bootstrap.
+
+ Chapman & Hall.
+
+External Links: ISBN 978-0-412-04231-7,
+Document
+
+Cited by: §4.
+
+Holm (1979)
+S. Holm
+
+A simple sequentially rejective multiple test procedure.
+
+Scandinavian Journal of Statistics 6 (2), pp. 65–70.
+
+External Links: Link
+
+Cited by: §4.
+
+Imajuku et al. (2025)
+Y. Imajuku, K. Horie, Y. Iwata, K. Aoki, N. Takahashi, and T. Akiba
+
+ALE-Bench: a benchmark for long-horizon objective-driven algorithm engineering.
+
+In The Thirty-ninth Annual Conference on Neural Information Processing Systems Datasets and Benchmarks Track,
+
+Cited by: §1,
+§2.1,
+§3.1,
+§4.
+
+Inoue et al. (2025)
+Y. Inoue, K. Misaki, Y. Imajuku, S. Kuroki, T. Nakamura, and T. Akiba
+
+Wider or deeper? Scaling LLM inference-time compute with adaptive branching tree search.
+
+In Advances in Neural Information Processing Systems,
+
+Note: arXiv:2503.04412
+
+Cited by: §2.2,
+§4.
+
+Jiang et al. (2025)
+Z. Jiang, D. Schmidt, D. Srikanth, D. Xu, I. Kaplan, D. Jacenko, and Y. Wu
+
+AIDE: AI-driven exploration in the space of code.
+
+arXiv preprint arXiv:2502.13138.
+
+Cited by: §2.1,
+§4.
+
+Lange et al. (2025)
+R. T. Lange, Y. Imajuku, and E. Cetin
+
+ShinkaEvolve: towards open-ended and sample-efficient program evolution.
+
+arXiv preprint arXiv:2509.19349.
+
+Cited by: §1,
+§1,
+§2.1,
+§4.
+
+Lehman et al. (2022)
+J. Lehman, J. Gordon, S. Jain, K. Ndousse, C. Yeh, and K. O. Stanley
+
+Evolution through large models.
+
+arXiv preprint arXiv:2206.08896.
+
+External Links: Link
+
+Cited by: §2.1.
+
+Li et al. (2025a)
+A. Li, C. Wu, Z. Ge, Y. H. Chong, Z. Hou, L. Cao, C. Ju, J. Wu, H. Li, H. Zhang, et al.
+
+The FM agent.
+
+arXiv preprint arXiv:2510.26144.
+
+Cited by: §2.1.
+
+Li et al. (2025b)
+D. Li, S. Cao, C. Cao, X. Li, S. Tan, K. Keutzer, J. Xing, J. E. Gonzalez, and I. Stoica
+
+S*: test time scaling for code generation.
+
+In Findings of the Association for Computational Linguistics: EMNLP 2025,
+
+Suzhou, China, pp. 15964–15978.
+
+External Links: Document,
+Link
+
+Cited by: §2.2.
+
+Li et al. (2022)
+Y. Li, D. Choi, J. Chung, N. Kushman, J. Schrittwieser, R. Leblond, T. Eccles, J. Keeling, F. Gimeno, A. Dal Lago, et al.
+
+Competition-level code generation with AlphaCode.
+
+Science 378 (6624), pp. 1092–1097.
+
+External Links: Document
+
+Cited by: §2.2.
+
+Liu et al. (2026a)
+K. Liu, Q. Mang, B. Peng, W. Chai, H. Li, S. Pimpalgaonkar, L. Zettlemoyer, A. Dimakis, and A. Cheung
+
+When agents slow down: understanding LLM agents’ test-time strategies via elo-per-token analysis.
+
+arXiv preprint arXiv:2609.15309.
+
+External Links: Link
+
+Cited by: §2.2.
+
+Liu et al. (2026b)
+S. Liu, S. Agarwal, M. Maheswaran, M. Cemri, Z. Li, Q. Mang, A. Naren, E. Boneh, A. Cheng, M. Z. Pan, et al.
+
+EvoX: meta-evolution for automated discovery.
+
+arXiv preprint arXiv:2602.23413.
+
+External Links: Link
+
+Cited by: §2.1.
+
+Madaan et al. (2023)
+A. Madaan, N. Tandon, P. Gupta, S. Hallinan, L. Gao, S. Wiegreffe, U. Alon, N. Dziri, S. Prabhumoye, Y. Yang, et al.
+
+Self-refine: iterative refinement with self-feedback.
+
+In Advances in Neural Information Processing Systems,
+
+Vol. 36, pp. 46534–46594.
+
+External Links: Document
+
+Cited by: §2.2.
+
+Mouret and Clune (2015)
+J. Mouret and J. Clune
+
+Illuminating search spaces by mapping elites.
+
+arXiv preprint arXiv:1504.04909.
+
+External Links: Link
+
+Cited by: §2.1.
+
+Nadafian et al. (2026)
+A. Nadafian, A. Mohammadshahi, and M. Yazdani
+
+KAPSO: a knowledge-grounded framework for autonomous program synthesis and optimization.
+
+arXiv preprint arXiv:2601.21526.
+
+Cited by: §2.1.
+
+Novikov et al. (2025)
+A. Novikov, N. Vũ, M. Eisenberger, E. Dupont, P. Huang, A. Z. Wagner, S. Shirobokov, B. Kozlovskii, F. J. R. Ruiz, A. Mehrabian, et al.
+
+AlphaEvolve: a coding agent for scientific and algorithmic discovery.
+
+arXiv preprint arXiv:2506.13131.
+
+External Links: Link
+
+Cited by: §1,
+§2.1.
+
+Olausson et al. (2024)
+T. X. Olausson, J. P. Inala, C. Wang, J. Gao, and A. Solar-Lezama
+
+Is self-repair a silver bullet for code generation?.
+
+In The Twelfth International Conference on Learning Representations,
+
+Cited by: §2.2.
+
+Ouyang et al. (2026)
+S. Ouyang, J. Yan, I. Hsu, Y. Chen, K. Jiang, Z. Wang, R. Han, L. T. Le, S. Daruki, X. Tang, et al.
+
+ReasoningBank: scaling agent self-evolving with reasoning memory.
+
+In The Fourteenth International Conference on Learning Representations,
+
+Cited by: §2.2.
+
+Qu et al. (2026)
+A. Qu, H. Zheng, Z. Zhou, Y. Yan, Y. Tang, S. Y. Ong, F. Hong, K. Zhou, C. Jiang, M. Kong, J. Zhu, X. Jiang, S. Li, C. Wu, B. K. H. Low, J. Zhao, and P. P. Liang
+
+CORAL: towards autonomous multi-agent evolution for open-ended discovery.
+
+In Conference on Language Modeling,
+
+Note: arXiv:2604.01658
+
+Cited by: §2.1.
+
+Romera-Paredes et al. (2024)
+B. Romera-Paredes, M. Barekatain, A. Novikov, M. Balog, M. P. Kumar, E. Dupont, F. J. R. Ruiz, J. S. Ellenberg, P. Wang, O. Fawzi, et al.
+
+Mathematical discoveries from program search with large language models.
+
+Nature 625 (7995), pp. 468–475.
+
+External Links: Document
+
+Cited by: §1,
+§2.1.
+
+Sharma (2025)
+A. Sharma
+
+OpenEvolve: an open-source evolutionary coding agent.
+
+Note: GitHub repositorySoftware; open-source implementation of AlphaEvolve
+
+External Links: Link
+
+Cited by: §1,
+§2.1,
+§4.
+
+Shinn et al. (2023)
+N. Shinn, F. Cassano, A. Gopinath, K. Narasimhan, and S. Yao
+
+Reflexion: language agents with verbal reinforcement learning.
+
+In Advances in Neural Information Processing Systems,
+
+Vol. 36, pp. 8634–8652.
+
+External Links: Document
+
+Cited by: §2.2.
+
+Snell et al. (2025)
+C. Snell, J. Lee, K. Xu, and A. Kumar
+
+Scaling LLM test-time compute optimally can be more effective than scaling parameters for reasoning.
+
+In The Thirteenth International Conference on Learning Representations,
+
+External Links: Link
+
+Cited by: §2.2.
+
+Srikanth et al. (2026)
+D. Srikanth, B. Zhao, D. Xu, Y. Wu, and Z. Jiang
+
+Recursive self-improvement of AI research agents.
+
+arXiv preprint arXiv:2609.26457.
+
+Cited by: §1,
+§2.1.
+
+Sun et al. (2025)
+W. Sun, S. Feng, S. Li, and Y. Yang
+
+CO-Bench: benchmarking language model agents in algorithm search for combinatorial optimization.
+
+arXiv preprint arXiv:2504.04310.
+
+Cited by: §1,
+§4.
+
+Suzgun et al. (2026)
+M. Suzgun, M. Yuksekgonul, F. Bianchi, D. Jurafsky, and J. Zou
+
+Dynamic cheatsheet: test-time learning with adaptive memory.
+
+In Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers),
+
+Rabat, Morocco, pp. 7080–7106.
+
+External Links: Link,
+Document
+
+Cited by: §2.2.
+
+Wang et al. (2024)
+G. Wang, Y. Xie, Y. Jiang, A. Mandlekar, C. Xiao, Y. Zhu, L. Fan, and A. Anandkumar
+
+Voyager: an open-ended embodied agent with large language models.
+
+Transactions on Machine Learning Research.
+
+Cited by: §2.2.
+
+Wang et al. (2025a)
+X. Wang, B. Li, Y. Song, F. F. Xu, X. Tang, M. Zhuge, J. Pan, Y. Song, B. Li, J. Singh, et al.
+
+OpenHands: an open platform for AI software developers as generalist agents.
+
+In The Thirteenth International Conference on Learning Representations,
+
+Cited by: §2.1.
+
+Wang et al. (2025b)
+Z. Z. Wang, J. Mao, D. Fried, and G. Neubig
+
+Agent workflow memory.
+
+In Proceedings of the 42nd International Conference on Machine Learning,
+
+Proceedings of Machine Learning Research, Vol. 267.
+
+Cited by: §2.2.
+
+Wilcoxon (1945)
+F. Wilcoxon
+
+Individual comparisons by ranking methods.
+
+Biometrics Bulletin 1 (6), pp. 80–83.
+
+External Links: Document
+
+Cited by: §4.
+
+Xu et al. (2026a)
+W. Xu, A. Sordoni, C. Singh, Z. Gero, M. Galley, X. Yuan, and J. Gao
+
+Test-time learning with an evolving library.
+
+arXiv preprint arXiv:2605.14477.
+
+Cited by: §2.2.
+
+Xu et al. (2026b)
+W. Xu, J. Han, M. Guo, K. Mei, X. Zhu, H. Zhang, and D. N. Metaxas
+
+AEL: evolving agent harness in open-ended environments.
+
+In Findings of the Association for Computational Linguistics: EMNLP 2026,
+
+pp. 27857–27885.
+
+Cited by: §2.1.
+
+Xu et al. (2026c)
+W. Xu, Z. Liang, K. Mei, H. Gao, J. Tan, and Y. Zhang
+
+A-Mem: agentic memory for LLM agents.
+
+Advances in Neural Information Processing Systems 38, pp. 17577–17604.
+
+Cited by: §2.2.
+
+Xu et al. (2026d)
+W. Xu, Y. Wang, K. Mei, K. Liang, Z. Wang, M. Jin, H. Zhang, S. Zhang, W. Hua, S. Sahu, et al.
+
+MemGym: a long-horizon memory environment for LLM agents.
+
+arXiv preprint arXiv:2605.20833.
+
+Cited by: §2.2.
+
+Yuksekgonul et al. (2026)
+M. Yuksekgonul, D. Koceja, X. Li, F. Bianchi, J. McCaleb, X. Wang, J. Kautz, Y. Choi, J. Zou, C. Guestrin, et al.
+
+Learning to discover at test time.
+
+arXiv preprint arXiv:2601.16175.
+
+Cited by: §2.1.
+
+Zhao et al. (2024)
+A. Zhao, D. Huang, Q. Xu, M. Lin, Y. Liu, and G. Huang
+
+ExpeL: LLM agents are experiential learners.
+
+In Proceedings of the AAAI Conference on Artificial Intelligence,
+
+Vol. 38, pp. 19632–19642.
+
+External Links: Document
+
+Cited by: §2.2.
+
+Contents
+
+1 Introduction
+
+2 Related Work
+
+2.1 LLM Program Search
+
+2.2 Spending a Test-Time Budget
+
+3 FlashEvolve
+
+3.1 Refining a Program on Public Feedback
+
+3.2 Building on the Best Program
+
+3.3 Stopping and Restarting
+
+3.4 Carrying Notes across Attempts
+
+4 Experimental Setup
+
+5 Results
+
+5.1 Searches at One Token Budget
+
+5.2 Other Benchmarks and Models
+
+5.3 Cost against Published Systems
+
+6 Analysis
+
+6.1 Price and Gain of the Port
+
+6.2 Ablations of the Rules
+
+6.3 Language in the Feedback
+
+7 Conclusion
+
+References
+
+A FlashEvolve in Detail
+
+B Predictions and Outcomes
+
+C Protocol and Judges
+
+D Patience, Restarts and Notes
+
+E Price of a Tested Program
+
+F Beyond ALE-Bench and Claude
+
+G Learned Early Stopping
+
+H The ShinkaEvolve Port
+
+I Earlier ALE-Bench Batches
+
+J Results without toyota2023summer-final
+
+K Notes on Tables 1 to 3
+
+Appendix A FlashEvolve in Detail
+
+Every turn sends a system message that casts the model as a programmer for AtCoder Heuristic Contest problems.
+The statement follows, and then the notes, the best program of the attempt and the latest program when they exist.
+The model must answer with one line that summarizes its algorithm and one complete program.
+The public feedback of a program lists status counts, the mean and total score, the scores of the first 20 cases, the
+slowest time and up to three error messages.
+Figure 5 quotes the parts of the prompt that change between turns.
+
+first turn of a fresh attempt:
+  Write a complete, strong first solution.
+later turns:
+  # Current best program (turn t; approach: ...)   <code>  <public feedback>
+  # Most recent attempt (turn t; approach: ...), not better than best
+                                                    <code>  <public feedback>
+every turn:
+  Output format (strict): first one line ‘APPROACH: <one-sentence summary
+  of the algorithm>‘, then one complete program.
+restart:
+  ## Restart
+  The current best program uses: <approach> (public total <total>).
+  It has stopped improving. Write a new solution based on a
+  substantially DIFFERENT algorithmic idea.
+notes request (every second finished attempt):
+  task_notes: <=200 words for whoever continues THIS problem ...
+
+Figure 5: The parts of the FlashEvolve prompt that change between turns, quoted from our code.
+
+Two branches share the ledger of a problem, and each branch runs attempts until the ledger reaches the budget.
+The first attempt of a branch is fresh and runs six turns.
+A later attempt starts from the best program, unless the previous such attempt of the branch ended without improving
+on the best program of the whole search, in which case it is a restart.
+An attempt from the best program re-evaluates that program as its turn zero and stops after two turns without
+improving on its own best program.
+A restart stops after three such turns but never before its third turn.
+After every second finished attempt one call rewrites the notes.
+The submission at a budget is the program with the best public result among those stamped within it.
+Programs run in a container without network access and are compiled with gcc 14 at optimization level two, and a run
+of the hidden cases never feeds back into the search.
+
+Appendix B Predictions and Outcomes
+
+We committed the predictions of each experiment before running it, and Table 4 lists those that
+concern the searches we report, with their outcomes.
+We pre-registered the third batch with its predictions and with rules for this paper that were accepted before
+launch.
+One rule said that a lead of FlashEvolve over the port in its default configuration below 180 points would replace the
+first batch’s 241 in the abstract and introduction, and it fired.
+The first two batches’ contrasts against the port and best-of-N were not themselves predicted, and neither were the
+numbers on published systems, attempt kinds or the problem left out in Table 1.
+The third batch’s pre-registered floor for its primary contrast was 160 points, after the original instruction
+reached the experiment session cut short.
+The early-stopping policy of Appendix G was launched after two of its seven gates failed in an offline replay and were removed as launch criteria.
+
+Experiment
+
+Primary and other predictions
+
+Outcome
+
+Third batch, ALE 40
+
+FlashEvolve minus the port at its defaults at least  +160  with  p<0.05 . FlashEvolve minus the port in ours at least  +120 . FlashEvolve above best-of-N. The port at its defaults above the port in ours. Both FlashEvolve leads under official rules. FlashEvolve at 600k above the port at its defaults at 1.2M.
+
+ +161.6 ,  p  2.5e-05, met.  +219.6 , met.  +156 , met.  +58 , not separated.  +143  and  +236 , met.  +107.8 , met.
+
+Second batch, ALE 40
+
+W/o early stopping minus sequential refinement at least  +30  with  p<0.05 . Notes add at least 15. W/o early stopping minus AIDE at least  +20 . FlashEvolve above sequential refinement. W/o early stopping minus best-of-N at least  +100 .
+
+ +26.6 ,  p  0.221, not met. Notes  -35.3 , not met.  +66.1 , met.  +4.7 , met as stated but reported without a claim.  +157.6 , met.
+
+Two more models
+
+Gemini Lite rows within  \pm 200  of AIDE0.
+
+Met.
+
+Learned early stopping
+
+Three predictions on reaching earlier searches with fewer tokens.
+
+One of three held.
+
+Budgets to 1.8M, Lite
+
+FlashEvolve minus w/o early stopping at least  +15  at 1.8M. Every search improves past 600k.
+
+ +70.5  on the mean,  p  0.275, met as stated. Met.
+
+Analyses of stored runs
+
+Official rules keep the Lite ordering.
+
+One of three held.
+
+Fourth batch, ALE 40, five cases
+
+FlashEvolve minus the port and minus best-of-N above 0 under official rules, Holm over the pair. FlashEvolve minus independent refinement within  \pm 61 .
+
+ +139.8 , Holm 0.002, held.  +115.6 , Holm 0.014, held.  -17.7 , held.
+
+Fourth batch, ALE 40, start
+
+Attempts from the best program without notes minus independent refinement, five runs each, primary.
+
+ +41.2 ,  p  0.315, within  \pm 47 , not separated.
+
+Fifth batch, ALE 40
+
+FlashEvolve and independent refinement minus OpenEvolve above 0, Holm over the pair. AB-MCTS-A minus independent refinement, two-sided.
+
+ +194.4  and  +206.9 , held.  -41.4 ,  p  0.011 under our judge,  -0.9  under official rules.
+
+CO-Bench and held-out
+
+FlashEvolve minus the port and minus best-of-N above 0 on each, Holm over the pair. Both above 0 pooled over three benchmarks.
+
+Port held on both,  +4.0  and  +15.4 . Best-of-N not separated,  +4.6  and  +2.3 . Pooled held, 0.75 and 0.65.
+
+Two more models, three runs
+
+FlashEvolve and independent refinement minus best-of-N above 0 on each model. Pooled over three model families.
+
+One of four held, independent refinement on GPT-5.2 at  +78.2 . Pooled held, 0.43.
+
+Reduced feedback, ALE 40
+
+Full feedback minus the valid count and total above 0, for independent refinement and FlashEvolve.
+
+ +12.8  and  +31.1 , not separated.
+
+Protocol of AIDE2, Lite
+
+Our AIDE within  \pm 100  of AIDE0. Contrasts among three searches, two-sided.
+
+1493 against 1536, held. None separated.
+
+Re-scoring and re-selection
+
+The scoring rule costs more than the time allowance. Selection with five cases costs under 60 points.
+
+Held on four batches. Held, 10 to 35.
+
+Language in stored turns
+
+Restarts change algorithm family more often than attempts from the best program, and four further expectations.
+
+Held, 86% against 66%. One further expectation held in part and three failed.
+
+Table 4: Predictions on the searches reported here, committed before each experiment, and their outcomes. The rows
+below the rule belong to the revision. Differences are in the unit of each benchmark, and w/o means without.
+
+Appendix C Protocol and Judges
+
+Our harness reimplements ALE-Bench from its released data and differs from the official one in four ways.
+Our searches see 50 public cases instead of the five of an official Lite session, and our judge allows 1.1 times the
+time limit.
+On the short contests it sums the accepted hidden cases where the official judge scores a program zero unless every
+case is accepted, and we compile without the AtCoder Library and Boost.
+Official rules removes the slack and applies the all-accepted rule, with the long contests of the Lite subset exempt
+as derived from our data.
+
+Under official rules the Lite score of FlashEvolve falls by 116 points in the first batch, where two problems lose 635 and
+557 points.
+It falls by 122 points in the second batch, where two problems lose 612 and 584 points.
+Official rules were scored in a different session from our judge, whose drift between sessions is about five points
+per search.
+Of its 100 scoring shards, 14 ran on loaded machines, which can only lower scores.
+
+The fourth batch makes the official five public cases and official rules the main protocol, and we measured the
+three ways in which our earlier protocol differs.
+Re-scoring every stored submission of four batches with the time allowance and the scoring rule switched separately
+shows that removing the allowance lowers the mean of each search by 9 to 25 points under the summed rule.
+The all-accepted rule lowers them by 37 to 56 points without the allowance, and the interaction of the two is within
+25 points on every batch.
+Re-choosing each submission of the third batch from its stored programs with the official five of the 50 public
+cases costs 10 to 35 points across its five searches.
+The leads of FlashEvolve over the port and over best-of-N stay separated under every subset we tried, including the five
+smallest and the five largest inputs.
+The rank correlation between public and hidden scores rises from 0.45 with one case to 0.80 with 50 for best-of-N.
+Rerunning the search with fewer cases, two runs each, gives FlashEvolve a lead over best-of-N of 135 points with one case,
+205 with ten and 186 with the five smallest inputs, all with  p  below 0.02 under our judge.
+
+Appendix D Patience, Restarts and Notes
+
+Figure 6: Attempt tokens and new best programs by kind of attempt, second batch, per problem and run.
+
+Table 5 gives the attempts behind Figure 6.
+Patience shortens attempts from the best program and makes room for more of them.
+In the two-by-two comparison of patience and restarts, patience changes the score by  +16.5  without restarts and
+ +0.6  with them, and restarts change it by  -22.6  without patience and  -38.5  with it.
+Every interval covers zero and every Holm-adjusted  p  value is 1.
+Without toyota2023summer-final, on which FlashEvolve scored zero, the two contrasts that involve FlashEvolve become  +37.4 
+and  -7.4 .
+
+Search
+Kind
+Attempts
+Turns
+Share
+Bests
+
+FlashEvolve
+fresh
+2.0
+6.0
+26%
+3.8
+
+from best
+5.7
+2.8
+42%
+2.8
+
+restart
+3.0
+4.7
+32%
+0.8
+
+W/o early stopping
+fresh
+2.0
+6.0
+25%
+3.9
+
+from best
+5.5
+5.1
+75%
+3.5
+
+W/o restarts
+fresh
+2.0
+6.0
+26%
+4.0
+
+from best
+10.6
+2.6
+74%
+4.0
+
+W/o patience
+fresh
+2.0
+6.0
+25%
+3.7
+
+from best
+4.2
+5.2
+58%
+3.2
+
+restart
+1.5
+4.9
+16%
+0.5
+
+Table 5: Attempt kinds in the second batch, per problem and run. Turns are per attempt, Share is each kind’s part of
+the attempt tokens, Bests counts new best programs, and w/o means without.
+
+The notes are short and accurate.
+In the first batch, FlashEvolve writes its first note after a median of 154k tokens and spends 6.1% of its tokens on
+notes.
+Of 1,725 checkable numerical claims in its notes, 94% match a public result logged before the note.
+In the second batch FlashEvolve without early stopping or notes scored 1684, the highest score of that batch, and FlashEvolve minus
+this variant is  -57.3  points with a Holm-adjusted  p  of 0.751.
+
+Appendix E Price of a Tested Program
+
+Figure 7: Tokens on the first 20 programs in the pre-registered third batch, where reached, with the programs each
+search tests within 600k tokens.
+
+Table 6 compares searches at the same number of tested programs instead of the same number of tokens.
+At each count, a search submits the program with the best public result among its first programs.
+A problem enters the rows on the port only when every first-batch run tested at least that many programs on it.
+The port averages 19 programs per problem, and these rows shrink from 40 problems at five programs to 11 at twenty.
+We specified them after the main results.
+The bottom rows give the programs that each search tests within 600k tokens with each model.
+Without the charges of its recommendation and novelty calls, the curve of the port moves by 17 and 19 points at 150k
+and 300k tokens.
+At larger budgets this uncharged reading runs past the end of the stored runs, whose uncharged spend ends near 457k
+tokens.
+
+Programs tested
+5
+10
+15
+20
+
+FE  -  port, ALE 40
+ -37 
+ -13 
+ +52 
+ +154 
+
+W/o e.s.  -  port, ALE 40
+ +4 
+ +68 
+ +134^{*} 
+ +143 
+
+problems covered
+40
+35
+26
+11
+
+Programs within 600k
+
+W/o e.s.
+FE
+
+Claude Sonnet 4.6
+
+38
+40
+
+GPT-5.2
+
+37
+41
+
+Gemini 3 Flash
+
+20
+21
+
+Table 6: Paired differences at equal program counts in the first batch, on the problems on which every run reached
+the count, and programs tested within 600k tokens. Only the starred interval excludes zero ( p  0.032, unadjusted).
+The bottom rows cover the 40 ALE-Bench problems, with Claude Sonnet 4.6 in the second batch. FE is FlashEvolve and W/o
+e.s. is without early stopping.
+
+Appendix F Beyond ALE-Bench and Claude
+
+On the held-out contests FlashEvolve scores 80.8 and FlashEvolve without early stopping 70.1 percent of the best result per case.
+On ahc068 every search is valid on all cases and the score falls with the number of operations.
+The submissions of FlashEvolve without early stopping use about 79,000 operations there and score 6.8, and FlashEvolve scores 36.8.
+FlashEvolve without early stopping or notes, which also builds on the best program, scores 83.1 in a later batch, and the one run
+of FlashEvolve that found the short solution found it in a fresh attempt.
+Choosing the final program by public result loses 0.9 points for FlashEvolve and 0.4 for FlashEvolve without early stopping against
+an oracle that chooses by the hidden cases, with each case’s score capped at 100 percent.
+With GPT-5.2 and Gemini 3 Flash on the 40 ALE-Bench problems, FlashEvolve scores 1652 and 1849, and FlashEvolve without early
+stopping scores 1601 and 1871 in the same batch.
+
+Appendix G Learned Early Stopping
+
+FlashEvolve with learned early stopping replaces the two fixed rules with a policy.
+At each boundary it takes the action with the highest expected public gain per token, estimated from priors fitted on
+development runs and from the run’s own public results.
+Two of its seven launch gates failed in an offline replay and were removed as launch criteria, and the version that
+ran passes one of them only at equality and fails the other.
+It scores 88.0 on CO-Bench and 69.0 on the held-out contests, the lowest of the searches there, and 1677 on the Lite
+subset at 1.8M tokens, where it is not separated from FlashEvolve.
+
+Appendix H The ShinkaEvolve Port
+
+The port runs ShinkaEvolve 0.0.7 with two islands, an archive of 40 programs, and diff, full and crossover patches, in
+two configurations.
+The default configuration of 0.0.7 makes no meta-recommendation or novelty-check calls.
+Ours switches both on, as the published method describes, and they take a quarter of its tokens.
+Both use one model, replace the unavailable embedding model with hashed code embeddings, and write their seed program
+in a repair chain inside the same budget, which on one problem took 279k of 618k tokens.
+In the default configuration a tested program takes 25.9k tokens, inspiration programs fill 46% of a mutation prompt,
+and 20% of mutation calls yield no tested program.
+
+The OpenEvolve port runs OpenEvolve 0.4.1 at its documented default configuration, with five islands, MAP-Elites on
+complexity and diversity, diff-based evolution and four parallel evaluations.
+Its calls reach the model through a local endpoint that charges the ledger and refuses calls once the budget is
+spent, and every candidate is recorded when OpenEvolve adds it to its database.
+It deviates from the defaults in six ways.
+It uses one model in place of an ensemble, an output cap of 16,384 tokens in place of 4,096 and a request timeout of
+900 seconds.
+It sends no top-p because the model rejects it together with a temperature, limits code to 100,000 characters, and
+passes the task description as its system message.
+Its seed comes from the same repair chain as the ShinkaEvolve port.
+AB-MCTS-A runs through Sakana AI’s TreeQuest library at its defaults with two expansions at a time.
+Expanding the root writes a fresh program, expanding a node refines its program with its feedback, and a node scores
+the rank of its program among the valid programs of the run, zero for an invalid one.
+
+Appendix I Earlier ALE-Bench Batches
+
+Table 7 gives the three ALE-Bench batches of the submitted version, which all let the search see 50
+public cases and score under our judge.
+Every search ran three times, Prog. counts programs per problem, and the port runs in ShinkaEvolve’s default
+configuration (defaults) or with its recommendation and novelty calls on (ours).
+The lower block pairs FlashEvolve with the named search of the same batch, with  \Delta  and W/T/L computed before
+rounding, and official rules replace our judge in the rows that name them.
+Only the third batch’s contrasts were pre-registered.
+An asterisk marks a Holm-adjusted  p  below 0.05 within the batch, or  p  below 0.05 for a pre-registered primary or
+official-rules contrast.
+The dagger and double dagger count zeros on toyota2023summer-final as in Table 1.
+In these batches FlashEvolve leads the port by 162 to 241 points and best-of-N by 136 to 156, while its lead over
+sequential refinement is 5 points.
+We also ran FlashEvolve and its variant without early stopping up to 1.8M tokens per problem on the Lite subset, three
+runs each in one batch (Table 8).
+From 600k to 1.8M tokens FlashEvolve gains 115 points and the variant 96 points.
+At 1.8M the lead of FlashEvolve over the variant is 70 points without being separated, and most of it comes from the three
+Lite problems we used during development.
+Both searches keep gaining at a similar rate, so most of the return on a larger budget comes from further refinement,
+which the two searches share.
+
+Search
+Score
+Prog.
+ \Delta 
+W/T/L
+
+Third batch, pre-registered
+
+Port, defaults
+1450  \pm 85
+26
+ +162^{*} 
+32/0/8
+
+official rules
+
+ +143^{*} 
+29/1/10
+
+Port, ours
+1392  \pm 29
+20
+ +220^{*} 
+35/0/5
+
+Best-of-N
+1456  \pm 15
+95
+ +156^{*} 
+30/0/10
+
+FlashEvolve‡
+1612  \pm 62
+39
+
+First batch
+
+Port, ours
+1427  \pm 66
+19
+ +241 
+32/0/8
+
+official rules
+
+ +202 
+31/0/9
+
+FlashEvolve
+1668  \pm 20
+40
+
+w/o e.s.
+1654  \pm 16
+38
+
+Second batch
+
+Best-of-N
+1491  \pm 26
+95
+ +136 
+30/0/10
+
+Sequential refinement
+1622  \pm 11
+35
+ +5^{*} 
+28/0/12
+
+AIDE
+1582  \pm 51
+45
+
+FlashEvolve†
+1626  \pm 48
+40
+
+w/o e.s.
+1648  \pm 39
+38
+
+w/o e.s. or notes
+1684  \pm 23
+41
+
+w/o restarts
+1665  \pm 37
+38
+
+w/o patience
+1626  \pm 25
+39
+
+Table 7: The three batches of the submitted version. ALE-Bench, 40 problems, Claude Sonnet 4.6, 600k tokens, 50
+public cases, our judge unless official rules are named.  \Delta  and W/T/L compare FlashEvolve with the search of the row, shading marks the
+best two scores per batch, and e.s. is early stopping.
+
+Search
+150k
+300k
+600k
+1.2M
+1.8M
+
+W/o early stopping
+1395
+1453
+1506
+1547
+1602
+
+FlashEvolve
+1407
+1508
+1557
+1602
+1672
+
+Table 8: ALE-Bench Lite performance under our judge by token budget, three runs per search in one batch.
+
+Appendix J Results without toyota2023summer-final
+
+On the problem toyota2023summer-final some runs of FlashEvolve score zero because none of their programs passes a public
+case within the budget.
+Its three runs scored 1727, 1815 and 1884 in the first batch, and all three scored zero in the second.
+Two of three scored zero in the third batch, in the fourth batch with five cases and in the fifth batch, while all
+three runs of the fourth batch with 50 cases passed public cases.
+Best-of-N scored zero in all three runs of the third and fourth batches (Table 9).
+
+We re-ran the 3,779 programs that the first three batches wrote for this problem on its 50 public cases.
+Every model call returned a program, 4.8% of the programs failed to compile and 14.9% passed every case.
+Most of the rest failed every case, 52.5% with wrong answers, 21.0% with run-time errors and 3.8% by exceeding the
+time limit.
+The model can write a valid program for this problem, and the failure lies in the search.
+In all nine runs of FlashEvolve that scored zero, the first program that the run kept as its best passed no public case.
+Programs that pass no case tie, and this program stayed the best.
+Every attempt from the best program started from it, and the patience of two turns in Eq. 7 stopped
+each of these attempts after two turns.
+We wrote this cause down before reading the logs of the failing runs.
+Sequential refinement never cuts its chain, and 46% of its programs on this problem were valid in the second batch,
+against none of the 198 programs of FlashEvolve.
+Building on the best program only after it passes a public case gave a valid program in two of three runs of the
+fourth batch with 50 cases, where plain FlashEvolve found one in all three runs.
+This change does not settle the problem.
+
+Table 10 repeats the contrasts of FlashEvolve on all 40 problems and on the 39 others, and we report the
+subset without a test.
+Each value is the mean over problems of the difference between seed-averaged scores, which the reports of the first
+three batches round to integers.
+Therefore those values on all 40 problems can differ from the main text by a few tenths.
+In the fourth batch the lead over the port rises from 140 to 157 points without the problem.
+The lead over best-of-N falls from 116 to 103 because best-of-N also scored zero there, and the difference to
+independent refinement moves from  -18  to  +3 .
+In the earlier batches every lead over the port rises, except in the first batch, where it falls by about 11 points.
+The lead over best-of-N grows in the second batch and shrinks in the third, where best-of-N also scored zero.
+The lead over sequential refinement rises from 5 to 52 points in the second batch, while FlashEvolve keeps the same 28
+wins.
+
+Batch
+FlashEvolve
+Port, def.
+Port, ours
+Best-of-N
+
+First
+1809
+
+1160
+
+Second
+0
+
+1052
+
+Third
+608
+800
+1086
+0
+
+Fourth
+625
+1159
+
+0
+
+Fifth
+573
+
+Table 9: Scores on toyota2023summer-final, seed-averaged, five public cases in the fourth batch. In the second batch
+sequential refinement scores 1848, AIDE 869 and FlashEvolve without early stopping 1632, and in the first batch FlashEvolve without early stopping scores 1761. In the fourth batch sequential refinement scores 1970 and independent refinement
+1433, and in the fifth OpenEvolve scores 1445 and AB-MCTS-A 559.
+
+40 problems
+Without toyota
+
+FlashEvolve minus
+ \Delta 
+W/T/L
+ \Delta 
+W/T/L
+
+Fourth batch, five cases, official rules
+
+port, defaults
+ +139.8 
+27/1/12
+ +157.1 
+27/1/11
+
+best-of-N
+ +115.6 
+29/1/10
+ +102.6 
+28/1/10
+
+seq. ref.
+ +84.5 
+28/0/12
+ +121.2 
+28/0/11
+
+AIDE
+ +113.1 
+26/1/13
+ +128.7 
+26/1/12
+
+indep. ref.
+ -17.7 
+21/1/18
+ +2.6 
+21/1/17
+
+Third batch, pre-registered
+
+port, defaults
+ +161.6 
+32/0/8
+ +170.7 
+32/0/7
+
+official rules
+ +143.2 
+29/1/10
+ +151.8 
+29/1/9
+
+port, ours
+ +219.7 
+35/0/5
+ +237.5 
+35/0/4
+
+official rules
+ +236.5 
+32/0/8
+ +254.8 
+32/0/7
+
+best-of-N
+ +156.0 
+30/0/10
+ +144.4 
+29/0/10
+
+First batch
+
+port, ours
+ +241.1 
+32/0/8
+ +230.6 
+31/0/8
+
+official rules
+ +202.4 
+31/0/9
+ +190.9 
+30/0/9
+
+Second batch
+
+best-of-N
+ +135.6 
+30/1/9
+ +166.1 
+30/1/8
+
+seq. ref.
+ +4.6 
+28/0/12
+ +52.1 
+28/0/11
+
+AIDE
+ +44.0 
+22/1/17
+ +67.5 
+22/1/16
+
+Table 10: Contrasts of FlashEvolve on all 40 ALE-Bench problems and without toyota2023summer-final, our judge unless
+official rules are named. The second batch’s best-of-N row counts one near-tie as a tie, which the report counts as a
+loss.
+
+Appendix K Notes on Tables 1 to 3
+
+In Table 1, Score is the mean over problems and runs with the standard deviation over runs.
+Every search ran three times, except independent refinement with 50 cases in the fourth batch, which ran five times
+for the test of building on the best program in Section 6.2.
+The fourth batch ran every search twice in one launch, once seeing five public cases and once seeing 50, and
+the same cases select its submission.
+Prog. counts programs per problem, in the runs with five cases for the fourth batch.
+The port runs in ShinkaEvolve’s default configuration, and Seq. and Indep. abbreviate sequential and
+independent in Table 3.
+The right columns give  \Delta  and W/T/L, the problems won, tied and lost, computed before rounding, and a blank cell
+is a contrast we did not test.
+In the fourth batch the contrasts of FlashEvolve with the port and best-of-N were the pre-registered co-primaries,
+Holm-adjusted over the pair, and the other five are Holm-adjusted over the five.
+In the fifth batch the contrasts with OpenEvolve were the co-primaries, Holm-adjusted over the pair.
+Independent refinement minus AB-MCTS-A was a primary of its own and is not adjusted, and the two other contrasts of
+FlashEvolve are Holm-adjusted together with AB-MCTS-A minus OpenEvolve, which leads by 166 points (35/1/4).
+Under official rules AB-MCTS-A is 1 point below independent refinement.
+The dagger marks a search that scored zero on toyota2023summer-final in all three runs and the double dagger in two of
+three runs, counted over the runs with five cases in the fourth batch.
+W/o means without in every table.
+Appendix I gives the three batches of the submitted version.
+
+In Table 2, Cost is per problem, and shading marks the best two of our searches in each of our blocks.
+The published rows rest on one run for sequential refinement and ALE-Agent and on ten runs for the AIDE agents with
+Gemini 3 Flash.
+The other published rows report no run count.
+Our searches ran three times with Claude Sonnet 4.6 and ten times with Gemini 3 Flash.
+Note a marks a cost reported for the run on all 40 problems.
+Note b marks a cap of five dollars per problem and run that covers the agent’s model calls and the execution of its
+programs, with at most 200 steps and 12 hours.
+Note c marks a cost that excludes the self-rewriting run that produced the agent, and note e a cap per run, with 36
+hours.
+Note d marks our Lite-10 average at 600k tokens and list prices without prompt caching.
+Note f marks our cap of five dollars per problem and run at list prices of $0.50 and $3.00 per million input and
+output tokens, which covers model calls only.
+Executing the programs of one such run took at most 0.79 CPU-hours, about $0.08 at an assumed $0.10 per vCPU-hour.
+These runs see five public cases, and their AIDE is our implementation.
+Seq. ref. is sequential refinement, + domain adds domain knowledge, AIDEhuman is a human-built
+production agent that AIDE2 reports, and the stronger models are Fable 5 and gpt-5.6-sol.
+
+In Table 3, every search was frozen after development on ALE-Bench with Claude, and shading marks the
+best two scores per column.
+CO-Bench and held-out scores are percentages averaged over three runs with Claude Sonnet 4.6, with the standard
+deviation over runs.
+A CO-Bench score is the percent of the benchmark’s reference solution.
+A held-out score is the percent of the best score that any of the six searches reached on each test case.
+The contrasts in Section 5.2 use the reference fixed for the submitted version, the best of its four
+searches per case.
+Under it the lead of FlashEvolve over the port is 15.4 points, and under the reference of the table it is 15.1.
+ALE scores are performance points on the 40 problems under our judge, averaged over three runs of GPT-5.2 or Gemini 3
+Flash in one batch per model.
+We did not run the port with these models (n.r.).
+
+    Experimental support, please
+    view the build logs
+    for errors. Generated by
+
+        L
+        A
+        T
+        E
+
+      xml
+
+    .
+
+Instructions for reporting errors
+
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+      support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+      methods listed below:
+
+Click the "Report Issue" (
+
+          ) button, located in the page header.
+
+Tip: You can select the relevant text first, to include it in your report.
+
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+      may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+      should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+      all.
+
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+
+        We gratefully acknowledge support from our major funders,
+        member institutions, ,
+        and all contributors.
+
+        About ·
+        Help ·
+        Contact ·
+        Subscribe ·
+        Copyright ·
+        Privacy ·
+        Accessibility ·
+        Operational Status (opens in new tab)
+

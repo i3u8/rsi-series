@@ -1,0 +1,10 @@
+name = "LogLoss"
+defaultTargets = ["LogLoss"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "LogLoss"

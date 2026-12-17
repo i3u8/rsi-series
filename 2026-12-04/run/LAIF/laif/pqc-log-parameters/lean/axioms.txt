@@ -1,0 +1,8 @@
+'PqcLog.grid_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.grid_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.no_clique_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.clique_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.params_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.empty_no_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PqcLog.complete_good' depends on axioms: [propext, Classical.choice, Quot.sound]

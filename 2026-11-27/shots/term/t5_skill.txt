@@ -1,0 +1,15 @@
+$ wc -w hf/skills/livemathematicianbench/{skillopt,trace2skill}/final_skill.md
+ 1284 hf/skills/livemathematicianbench/skillopt/final_skill.md
+ 2603 hf/skills/livemathematicianbench/trace2skill/final_skill.md
+ 3887 total
+$ grep -n "Meta-Option Priority\|Prioritize Meta-Statements" hf/skills/livemathematicianbench/*/final_skill.md | fold -s -w 118
+hf/skills/livemathematicianbench/skillopt/final_skill.md:5:- **Meta-Option Priority Rule**: If the question asks for 
+the 'strongest statement' and an option explicitly states 'One of the remaining options is correct, but a stronger 
+result can be proven' (or similar), treat this as the *default* candidate. Do not select a specific option (A-D) 
+unless you can rigorously prove that the specific statement is the *absolute strongest possible* theorem, not just a 
+valid but weaker consequence. Often, specific options represent known partial results or common misconceptions, while 
+the Meta-Option acknowledges the true strength of the theorem.
+hf/skills/livemathematicianbench/trace2skill/final_skill.md:30:- **Prioritize Meta-Statements**: If an option states 
+that a 'stronger result' exists, 'standard formulas are insufficient', or 'one option is correct but incomplete', 
+treat this as a high-probability correct answer. Do not waste effort verifying arithmetic in distractors if this 
+meta-option is present.

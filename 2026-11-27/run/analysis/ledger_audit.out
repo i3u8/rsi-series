@@ -1,0 +1,43 @@
+[0] ledger rows = 718,848; Default-budget rows = 449,280; H4 (diagnostic) rows = 89,856
+
+[1] Hotpot Context, GPT-5.6-sol, skill built on Qwen3.5-9B
+    NoSkill   H0= 22.6  H1= 62.0  H2= 61.9  H3= 61.3
+    SkillOpt  H0=  0.0  H1= 13.6  H2= 12.2  H3= 12.2
+
+[2] LiveMath test items in ledger = 124; matched to item text = 124; with 'stronger result' option = 53; option is the gold answer in 53/53
+    accuracy (%) averaged over H0-H3, 3 repeats:   with-option | without-option | all
+    Qwen3.5-9B NoSkill       11.2 |   52.7 |  34.9
+    Qwen3.5-9B SkillOpt      35.7 |   43.8 |  40.3
+    Qwen3.5-9B Trace2Skill   71.5 |   43.7 |  55.6
+    Sonnet 4.6 NoSkill        5.5 |   51.1 |  31.6
+    Sonnet 4.6 SkillOpt      13.4 |   48.4 |  33.4
+    Sonnet 4.6 Trace2Skill   12.1 |   51.6 |  34.7
+    Sonnet 5   NoSkill        7.4 |   60.8 |  38.0
+    Sonnet 5   SkillOpt       9.1 |   55.0 |  35.4
+    Sonnet 5   Trace2Skill   14.0 |   55.9 |  38.0
+    GPT-5.6    NoSkill       39.0 |   61.2 |  51.7
+    GPT-5.6    SkillOpt      54.1 |   57.2 |  55.8
+    GPT-5.6    Trace2Skill   58.6 |   61.9 |  60.5
+
+[3] same cell, same tasks, temperature 0: how often does a task's score change between repeats?
+    GPT-5.6    tasks whose score differs across the 3 repeats:  9.6%
+    Qwen3.5-9B tasks whose score differs across the 3 repeats: 10.2%
+    Sonnet 4.6 tasks whose score differs across the 3 repeats:  6.8%
+    Sonnet 5   tasks whose score differs across the 3 repeats: 11.2%
+    cell-level SD of the 3 repeat means: median 0.81 pts, 90th pct 2.23 pts, max 10.22
+
+[4] 384 skill-vs-NoSkill contrasts (3 skills x 4 models x 8 benchmarks x H0-H3), paired 95% bootstrap CI
+verdict      gain  loss  unresolved  All
+skill                                   
+Direct         20    32          76  128
+SkillOpt       21    39          68  128
+Trace2Skill    42    13          73  128
+All            83    84         217  384
+
+    by target model:
+verdict                      gain  loss  unresolved
+own                                                
+built-on model (Qwen3.5-9B)    27    18          51
+transferred (3 API models)     56    66         166
+
+    median |delta| among unresolved: 1.33 pts; median CI width among unresolved: 5.33 pts

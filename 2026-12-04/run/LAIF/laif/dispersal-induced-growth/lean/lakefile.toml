@@ -1,0 +1,10 @@
+name = "dispersalgrowth"
+defaultTargets = ["DispersalGrowth"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "DispersalGrowth"

@@ -1,0 +1,6 @@
+'PauliShadow.form_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliShadow.form_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliShadow.form_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliShadow.exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliShadow.product_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PauliShadow.form_le_can_fail' depends on axioms: [propext, Classical.choice, Quot.sound]

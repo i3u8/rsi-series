@@ -1,0 +1,6 @@
+'SpikeTable.unit_total' depends on axioms: [propext, Quot.sound]
+'SpikeTable.rows_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpikeTable.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpikeTable.compare_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpikeTable.table_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpikeTable.table_compare_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

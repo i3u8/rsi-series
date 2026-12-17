@@ -1,0 +1,8 @@
+'ReservoirMem.alpha_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.gamma_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.union_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.depth_from_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.bias_cond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.alpha_pos_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReservoirMem.depth_example' depends on axioms: [propext, Classical.choice, Quot.sound]

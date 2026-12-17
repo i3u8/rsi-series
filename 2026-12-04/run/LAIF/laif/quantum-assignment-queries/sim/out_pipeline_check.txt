@@ -1,0 +1,5 @@
+n 2 C 2 {'meanviol': -0.0312, 'meanviol_l': -0.0312, 'Rmax/C': 1.0, 'cuts': 4.0, 'raises/n2C': 0.375, 'gap': 0.0954, 'f': 1.0}
+n 3 C 3 {'meanviol': -0.0259, 'meanviol_l': -0.0259, 'Rmax/C': 0.6667, 'cuts': 9.0, 'raises/n2C': 0.2593, 'gap': 0.1339, 'f': 0.0}
+n 4 C 3 {'meanviol': -0.0231, 'meanviol_l': -0.0231, 'Rmax/C': 0.6667, 'cuts': 14.0, 'raises/n2C': 0.2708, 'gap': 0.1673, 'f': 0.0}
+all 54 runs passed
+exit 0

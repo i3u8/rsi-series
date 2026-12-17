@@ -1,0 +1,7 @@
+'FifoNetwork.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.junction_term_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.junction_term_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.regroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.lyap_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.pivot_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FifoNetwork.lyap_nonpos_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]

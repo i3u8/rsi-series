@@ -1,0 +1,10 @@
+name = "Butterfly"
+defaultTargets = ["Butterfly"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "Butterfly"

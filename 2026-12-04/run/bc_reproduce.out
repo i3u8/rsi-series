@@ -1,0 +1,40 @@
+evaluated 1 of 15 settings
+evaluated 2 of 15 settings
+evaluated 3 of 15 settings
+evaluated 4 of 15 settings
+evaluated 5 of 15 settings
+evaluated 6 of 15 settings
+evaluated 7 of 15 settings
+evaluated 8 of 15 settings
+evaluated 9 of 15 settings
+evaluated 10 of 15 settings
+evaluated 11 of 15 settings
+evaluated 12 of 15 settings
+evaluated 13 of 15 settings
+evaluated 14 of 15 settings
+evaluated 15 of 15 settings
+wrote 15 settings and the prerequisite mechanism to /workspace/rsi-series/2026-12-04/run/bc_reproduced/finite-model-schedules.json
+match     betting_grid_sensitivity
+match     helm_lite_rules
+match     helm_lite_alpha_sweep
+match     helm_lite_bandit_baselines
+match     self_improvement_chains
+match     mechanism_ablations
+match     live_tables
+match     live_reexecution_and_fresh_heldout
+match     admission_costs
+match     candidate_supply
+match     fixed_batch_paired_gates
+match     budget_sweep
+match     degraded_conditions
+match     helm_lite_saving_over_exact
+match     matched_table
+match     proposal_transitions
+match     repeated_read_audits
+match     finite_model_schedules
+match physical reexecution qwen35
+match physical reexecution granite42
+
+real	0m44.507s
+user	0m41.984s
+sys	0m0.176s

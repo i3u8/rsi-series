@@ -1,0 +1,12 @@
+[
+  "/usr/bin/python3",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/baselines/pfsp/run_ig.py",
+  "--instance",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/pfsp/test/data/VFR300_20_5_Gap.txt",
+  "--output",
+  "/workspace/rsi-series/2026-12-04/run/pfsp_runs/BASE__VFR300_20_5/solution",
+  "--time-limit",
+  "360",
+  "--seed",
+  "928000160"
+]

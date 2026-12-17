@@ -1,0 +1,8 @@
+'ApproxCut.degSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.fresh_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.exhausted_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.sum_sqrt_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.phase_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.degSum_needs_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.fresh_cost_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ApproxCut.exhausted_cost_sat' depends on axioms: [propext, Classical.choice, Quot.sound]

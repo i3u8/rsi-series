@@ -1,0 +1,16 @@
+name = "PracticalQuantumAlgos"
+defaultTargets = ["ConjugationBound", "WmlCoefficients", "OneCopyStep"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ConjugationBound"
+
+[[lean_lib]]
+name = "WmlCoefficients"
+
+[[lean_lib]]
+name = "OneCopyStep"

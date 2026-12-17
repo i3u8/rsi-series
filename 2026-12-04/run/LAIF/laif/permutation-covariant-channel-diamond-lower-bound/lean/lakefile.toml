@@ -1,0 +1,10 @@
+name = "CovChan"
+defaultTargets = ["CovChan"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "CovChan"

@@ -1,0 +1,61 @@
+Feedback Vertex Set              c = 3.460000 (Iwata-Kobayashi, highest-degree branching); classical 2-1/c = 1.710983; quantum sqrt = 1.308045 <= 1.3081
+    n =    50: log(max min) - n log(2-1/c) = -0.355  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.353  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.352  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.352  (2 log(n+1) = 16.013)
+Cluster Vertex Deletion          c = 1.811000 (Tsur, branching); classical 2-1/c = 1.447819; quantum sqrt = 1.203253 <= 1.2033
+    n =    50: log(max min) - n log(2-1/c) = -0.119  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.112  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.112  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.112  (2 log(n+1) = 16.013)
+3-Hitting Set, weighted          c = 2.168000 (Shachnai-Zehavi, branching); classical 2-1/c = 1.538745; quantum sqrt = 1.240462 <= 1.2405
+    n =    50: log(max min) - n log(2-1/c) = -0.177  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.171  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.172  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.172  (2 log(n+1) = 16.013)
+3-Hitting Set, quantum extension c = 2.040900 (Tsur with value calls, quantum-hitting-set); classical 2-1/c = 1.510020; quantum sqrt = 1.228829 <= 1.2289
+    n =    50: log(max min) - n log(2-1/c) = -0.151  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.152  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.151  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.151  (2 log(n+1) = 16.013)
+4-Hitting Set, quantum extension c = 3.040900 (iterative compression on the above); classical 2-1/c = 1.671150; quantum sqrt = 1.292730 <= 1.2928
+    n =    50: log(max min) - n log(2-1/c) = -0.302  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.302  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.299  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.299  (2 log(n+1) = 16.013)
+5-Hitting Set, quantum extension c = 4.040900 (iterative compression on the above); classical 2-1/c = 1.752530; quantum sqrt = 1.323832 <= 1.3239
+    n =    50: log(max min) - n log(2-1/c) = -0.422  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.418  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.418  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.418  (2 log(n+1) = 16.013)
+6-Hitting Set, quantum extension c = 5.040900 (iterative compression on the above); classical 2-1/c = 1.801623; quantum sqrt = 1.342245 <= 1.3423
+    n =    50: log(max min) - n log(2-1/c) = -0.528  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.512  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.514  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.515  (2 log(n+1) = 16.013)
+Proper Interval Vertex Deletion  c = 6.000000 (Cao, branching on small obstructions); classical 2-1/c = 1.833333; quantum sqrt = 1.354006 <= 1.3541
+    n =    50: log(max min) - n log(2-1/c) = -0.599  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.593  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.592  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.593  (2 log(n+1) = 16.013)
+Multicut on Trees                c = 1.553774 (Kanj et al., branch and search); classical 2-1/c = 1.356406; quantum sqrt = 1.164648 <= 1.1647
+    n =    50: log(max min) - n log(2-1/c) = -0.072  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.069  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.068  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.068  (2 log(n+1) = 16.013)
+Min-Ones 3-SAT                   c = 3.000000 (branching on an unsatisfied clause); classical 2-1/c = 1.666667; quantum sqrt = 1.290994 <= 1.291
+    n =    50: log(max min) - n log(2-1/c) = -0.289  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.293  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.294  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.294  (2 log(n+1) = 16.013)
+Min-Ones 4-SAT, 4-Hitting Set    c = 4.000000 (branching on an unsatisfied clause); classical 2-1/c = 1.750000; quantum sqrt = 1.322876 <= 1.3229
+    n =    50: log(max min) - n log(2-1/c) = -0.421  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.414  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.413  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.413  (2 log(n+1) = 16.013)
+Min-Ones 5-SAT, 5-Hitting Set    c = 5.000000 (branching on an unsatisfied clause); classical 2-1/c = 1.800000; quantum sqrt = 1.341641 <= 1.3417
+    n =    50: log(max min) - n log(2-1/c) = -0.524  (2 log(n+1) = 7.864)
+    n =   200: log(max min) - n log(2-1/c) = -0.511  (2 log(n+1) = 10.607)
+    n =  1000: log(max min) - n log(2-1/c) = -0.511  (2 log(n+1) = 13.818)
+    n =  3000: log(max min) - n log(2-1/c) = -0.511  (2 log(n+1) = 16.013)
+all bounds hold

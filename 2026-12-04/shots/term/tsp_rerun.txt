@@ -1,0 +1,12 @@
+$ ./tsp_batch.sh   # irx28268, 28,268 cities, seed 1111, 3,600 s
+11:30:06 eax_pop100        {"valid":true,"cities":28268,"length":72610}
+11:30:06 eax_pop300        {"valid":true,"cities":28268,"length":72607}
+11:30:06 improve_kimi      {"valid":true,"cities":28268,"length":72610}
+11:30:06 improve_deepseek  {"valid":true,"cities":28268,"length":72610}
+11:30:06 improve_glm       {"valid":true,"cities":28268,"length":72607}
+11:30:06 improve_gpt       {"valid":true,"cities":28268,"length":72611}
+ALLDONE
+# BKS 72607. local gap % vs paper Table 24 (10-run mean)
+# eax300  0.0000  (paper 2.1166)   eax100  0.0041  (0.0059)
+# kimi    0.0041  (0.0055)         deepseek 0.0041  (0.0079)
+# glm     0.0000  (0.1397)         gpt     0.0055  (0.0084)

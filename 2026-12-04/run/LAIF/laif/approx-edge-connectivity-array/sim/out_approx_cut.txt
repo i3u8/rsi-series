@@ -1,0 +1,15 @@
+ring n 80 m 383 lam 5 delta 9 N1 1 est/lam 1.000 cost/(n k stages log n) 0.061
+ring n 160 m 1544 lam 6 delta 19 N1 4 est/lam 1.000 cost/(n k stages log n) 0.093
+ring n 240 m 3504 lam 6 delta 29 N1 5 est/lam 1.000 cost/(n k stages log n) 0.101
+ringsq n 100 m 489 lam 7 delta 9 N1 2 est/lam 1.000 cost/(n k stages log n) 0.056
+ringsq n 196 m 1330 lam 8 delta 13 N1 6 est/lam 1.000 cost/(n k stages log n) 0.072
+ringsq n 324 m 2826 lam 8 delta 17 N1 6 est/lam 1.000 cost/(n k stages log n) 0.060
+twocl n 100 m 2462 lam 12 delta 49 N1 1 est/lam 1.000 cost/(n k stages log n) 0.021
+twocl n 196 m 9530 lam 24 delta 97 N1 1 est/lam 1.000 cost/(n k stages log n) 0.014
+twocl n 324 m 26122 lam 40 delta 161 N1 2 est/lam 1.000 cost/(n k stages log n) 0.023
+gnp n 100 m 2515 lam 37 delta 37 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000
+gnp n 196 m 9520 lam 79 delta 79 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000
+gnp n 324 m 26189 lam 132 delta 132 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000
+lowdeg n 100 m 4105 lam 10 delta 10 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000
+lowdeg n 196 m 16667 lam 14 delta 14 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000
+lowdeg n 324 m 46989 lam 18 delta 18 N1 1 est/lam 1.000 cost/(n k stages log n) 0.000

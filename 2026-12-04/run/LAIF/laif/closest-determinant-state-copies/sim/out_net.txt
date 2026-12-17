@@ -1,0 +1,10 @@
+Lemma 1 on 3000 random instances: max |F(U)-F(V)| / ||U-V||_2 = 0.9194
+lower bound reduction and KL bound ok
+m n eps  Theorem1 (explicit constant)   m^2 n^2 ln(m/delta)/eps^2 and n^6/eps^4 (constants of [1] not stated)
+20 4 0.1 3.71e+08 4.86e+06 4.10e+07
+50 10 0.1 4.62e+09 2.13e+08 1.00e+10
+100 10 0.05 6.50e+10 3.68e+09 1.60e+11
+200 20 0.05 4.24e+11 6.34e+10 1.02e+13
+400 40 0.02 1.95e+13 6.78e+12 2.56e+16
+ratio Theorem 1 / m^2 n^2 ln(m/delta)/eps^2 along m = 10n: ['164', '63.1', '24.1', '9.15', '3.45']
+ok

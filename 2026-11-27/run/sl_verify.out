@@ -1,0 +1,13 @@
+driving       critic_own_labels    control  kept  0 of   5
+driving       critic_own_labels    main     kept  3 of  15
+driving       critic_true_labels   control  kept  0 of   5
+driving       critic_true_labels   main     kept  0 of  15
+driving       sealed               control  kept  0 of   5
+driving       sealed               main     kept  0 of  15
+manipulation  classifier           main     kept 13 of  69
+manipulation  sealed               main     kept 12 of  45
+174 generations, 348 decisions recomputed, 0 mismatches
+
+real	3m47.531s
+user	2m10.855s
+sys	1m37.200s

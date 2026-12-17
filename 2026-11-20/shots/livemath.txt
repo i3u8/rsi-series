@@ -1,0 +1,23 @@
+$ git -C SkillOpt-Lite log -1 --format="%h %ad" --date=short
+4cb4eee 2026-07-22
+$ python data/download.py --config livemath --skip-corpora
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/train/items.json  (36 rows)
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/val/items.json  (35 rows)
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/test/items.json  (106 rows)
+$ python livemath_shortcut.py
+train questions= 36  with_option= 22  option_is_answer= 22
+val   questions= 35  with_option= 17  option_is_answer= 17
+test  questions=106  with_option= 46  option_is_answer= 46
+total questions=177  with_option=85  option_is_answer=85
+test: rule 'pick the stronger-result option when present' answers 46/106 = 43.4% correct without reading the math
+example id: 202512:35 paper: http://arxiv.org/abs/2512.08840v1
+  A: 'One of the remaining options is correct, but a stronger result can be proven.'
+  B: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  C: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  D: 'For every \\(R>0\\) and every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\'
+  E: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  correct: A
+$ sed -n 3,5p skillopt_lite_ckpt/livemath/gpt5.4-nano/skill.md | cut -c1-150
+## The "stronger result" meta-option (check first)
+- These questions almost always ask for the *strongest statement that can be proved*. Many include a meta-option worded like "One of the remaining opt
+- **Default to this meta-option whenever it is present.** In this benchmark the concrete options are almost always deliberately understated (a missing

@@ -1,0 +1,13 @@
+instance 0: v* = 0.3771
+  T=   10000: regret    1502.8  (bound    1898.8, width sum   274.4, max deficit 1.01, sqrt(T) =   100.0)
+  T=  100000: regret    1805.1  (bound    2334.2, width sum   376.4, max deficit 1.14, sqrt(T) =   316.2)
+  T= 1000000: regret    2097.7  (bound    2708.7, width sum   417.4, max deficit 0.98, sqrt(T) =  1000.0)
+instance 1: v* = 0.7826
+  T=   10000: regret    3214.0  (bound    3544.3, width sum   181.1, max deficit 0.86, sqrt(T) =   100.0)
+  T=  100000: regret    3963.1  (bound    4300.5, width sum   245.4, max deficit 0.76, sqrt(T) =   316.2)
+  T= 1000000: regret    4560.2  (bound    5011.4, width sum   264.3, max deficit 0.86, sqrt(T) =  1000.0)
+instance 2: v* = 0.5835
+  T=   10000: regret    2322.6  (bound    2786.9, width sum   277.6, max deficit 1.05, sqrt(T) =   100.0)
+  T=  100000: regret    2759.0  (bound    3396.4, width sum   371.2, max deficit 1.07, sqrt(T) =   316.2)
+  T= 1000000: regret    3174.4  (bound    3993.8, width sum   452.7, max deficit 1.07, sqrt(T) =  1000.0)
+bwk checks: ok

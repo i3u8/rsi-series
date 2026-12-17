@@ -1,0 +1,504 @@
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "mae", "excess": 0.07774938772117934}
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "mae_white", "excess": 0.09223674120638448}
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "jepa_white", "excess": 0.21988891598070825}
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "jepa_sigreg", "excess": 0.07988303690808674}
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "mae_lin", "excess": 0.02195066419477265}
+{"n": 1000, "tau": 0.0, "seed": 0, "method": "cca_lin", "excess": 0.022356507215383403}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "mae", "excess": 0.0936124149017803}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "mae_white", "excess": 0.08570073395956979}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "jepa_white", "excess": 0.2921831296479901}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "jepa_sigreg", "excess": 0.08626875995313221}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "mae_lin", "excess": 0.021420330702966006}
+{"n": 1000, "tau": 0.0, "seed": 1, "method": "cca_lin", "excess": 0.016205891010368068}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "mae", "excess": 0.09133148633169685}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "mae_white", "excess": 0.07680453614224969}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "jepa_white", "excess": 0.11229341284782601}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "jepa_sigreg", "excess": 0.08142454028281276}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "mae_lin", "excess": 0.01395424341474849}
+{"n": 1000, "tau": 0.0, "seed": 2, "method": "cca_lin", "excess": 0.015465140085097251}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "mae", "excess": 0.07969720668948577}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "mae_white", "excess": 0.09147409852657118}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "jepa_white", "excess": 0.3796719731588053}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "jepa_sigreg", "excess": 0.05761175141422059}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "mae_lin", "excess": 0.007561921276296069}
+{"n": 1000, "tau": 0.001, "seed": 0, "method": "cca_lin", "excess": 0.008307533932112143}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "mae", "excess": 0.10249262629033562}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "mae_white", "excess": 0.0774159640683485}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "jepa_white", "excess": 0.4039113280478813}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "jepa_sigreg", "excess": 0.31865502754989583}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "mae_lin", "excess": 0.006804585054487555}
+{"n": 1000, "tau": 0.001, "seed": 1, "method": "cca_lin", "excess": 0.008454010546187662}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "mae", "excess": 0.09279076780122908}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "mae_white", "excess": 0.08687590119387345}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "jepa_white", "excess": 0.15944923846345616}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "jepa_sigreg", "excess": 0.06646484670037578}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "mae_lin", "excess": 0.02052196693129582}
+{"n": 1000, "tau": 0.001, "seed": 2, "method": "cca_lin", "excess": 0.01890628787464166}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "mae", "excess": 0.13912117197503804}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "mae_white", "excess": 0.08147911323138601}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "jepa_white", "excess": 0.2998140149449542}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "jepa_sigreg", "excess": 0.07897752321504059}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "mae_lin", "excess": 0.009571010360966303}
+{"n": 1000, "tau": 0.003, "seed": 0, "method": "cca_lin", "excess": 0.008016392662504757}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "mae", "excess": 0.6366601399854748}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "mae_white", "excess": 0.08976687164250674}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "jepa_white", "excess": 0.2766676131614606}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "jepa_sigreg", "excess": 0.21113238063984507}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "mae_lin", "excess": 0.027647449927098666}
+{"n": 1000, "tau": 0.003, "seed": 1, "method": "cca_lin", "excess": 0.0191639792660957}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "mae", "excess": 0.2217929095771083}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "mae_white", "excess": 0.11350103999286087}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "jepa_white", "excess": 0.18736049004690192}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "jepa_sigreg", "excess": 0.09511444330735397}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "mae_lin", "excess": 0.016321509599295014}
+{"n": 1000, "tau": 0.003, "seed": 2, "method": "cca_lin", "excess": 0.008851054340385134}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "mae", "excess": 0.9584153657237393}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "mae_white", "excess": 0.10534449365579401}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "jepa_white", "excess": 0.35971386741298306}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "jepa_sigreg", "excess": 0.08893269879903798}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "mae_lin", "excess": 0.022846902834788407}
+{"n": 1000, "tau": 0.01, "seed": 0, "method": "cca_lin", "excess": 0.011268495087049635}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "mae", "excess": 0.4899902430319989}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "mae_white", "excess": 0.09258282990535527}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "jepa_white", "excess": 0.4632101956706225}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "jepa_sigreg", "excess": 0.13443076312385094}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "mae_lin", "excess": 0.029768885233867337}
+{"n": 1000, "tau": 0.01, "seed": 1, "method": "cca_lin", "excess": 0.013622765279837634}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "mae", "excess": 0.8337565041356505}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "mae_white", "excess": 0.09046934928321348}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "jepa_white", "excess": 0.23774989161567373}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "jepa_sigreg", "excess": 0.14299538677874002}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "mae_lin", "excess": 0.03250110875488854}
+{"n": 1000, "tau": 0.01, "seed": 2, "method": "cca_lin", "excess": 0.018725506910561518}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "mae", "excess": 1.41756453125722}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "mae_white", "excess": 0.11361885639302738}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "jepa_white", "excess": 0.6125392090462545}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "jepa_sigreg", "excess": 0.22758977348794251}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "mae_lin", "excess": 0.6791422927322117}
+{"n": 1000, "tau": 0.03, "seed": 0, "method": "cca_lin", "excess": 0.010277788702887869}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "mae", "excess": 1.435578916466187}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "mae_white", "excess": 0.13819081846010217}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "jepa_white", "excess": 0.8619674987188886}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "jepa_sigreg", "excess": 0.2806649582192432}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "mae_lin", "excess": 0.24008293694859295}
+{"n": 1000, "tau": 0.03, "seed": 1, "method": "cca_lin", "excess": 0.021180687259273134}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "mae", "excess": 1.4277907241683547}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "mae_white", "excess": 0.09760397867976622}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "jepa_white", "excess": 0.7384265890154917}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "jepa_sigreg", "excess": 0.1438146908284358}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "mae_lin", "excess": 0.6761291884640845}
+{"n": 1000, "tau": 0.03, "seed": 2, "method": "cca_lin", "excess": 0.013119533160197538}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "mae", "excess": 1.461322770256572}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "mae_white", "excess": 0.7350176824779622}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "jepa_white", "excess": 1.0806291793159863}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "jepa_sigreg", "excess": 0.7423850889833892}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "mae_lin", "excess": 1.254784068313075}
+{"n": 1000, "tau": 0.1, "seed": 0, "method": "cca_lin", "excess": 0.022126860660010128}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "mae", "excess": 1.4667203587444724}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "mae_white", "excess": 0.16349151176581067}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "jepa_white", "excess": 1.1447168268826833}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "jepa_sigreg", "excess": 0.7426572568893974}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "mae_lin", "excess": 0.7430748087380041}
+{"n": 1000, "tau": 0.1, "seed": 1, "method": "cca_lin", "excess": 0.014119154440960124}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "mae", "excess": 1.4632491958963492}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "mae_white", "excess": 0.16189500815714752}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "jepa_white", "excess": 1.0325774065452007}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "jepa_sigreg", "excess": 0.8648535074635386}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "mae_lin", "excess": 0.8951651033690422}
+{"n": 1000, "tau": 0.1, "seed": 2, "method": "cca_lin", "excess": 0.02328173841249237}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "mae", "excess": 1.4614789036689215}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "mae_white", "excess": 0.794449736478966}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "jepa_white", "excess": 1.376291113622799}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "jepa_sigreg", "excess": 1.459588667097624}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "mae_lin", "excess": 1.2865006316836685}
+{"n": 1000, "tau": 0.3, "seed": 0, "method": "cca_lin", "excess": 0.02318436205309926}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "mae", "excess": 1.4606980609410922}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "mae_white", "excess": 0.30266687928235214}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "jepa_white", "excess": 1.3828038622590972}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "jepa_sigreg", "excess": 1.4737257572792268}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "mae_lin", "excess": 1.264123623365772}
+{"n": 1000, "tau": 0.3, "seed": 1, "method": "cca_lin", "excess": 0.018996621770676847}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "mae", "excess": 1.456551450179023}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "mae_white", "excess": 0.19065957245440335}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "jepa_white", "excess": 1.3516538609481055}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "jepa_sigreg", "excess": 1.472003237360206}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "mae_lin", "excess": 0.9771737453842524}
+{"n": 1000, "tau": 0.3, "seed": 2, "method": "cca_lin", "excess": 0.01783975739212751}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "mae", "excess": 0.02616837638437608}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "mae_white", "excess": 0.03151753268784552}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "jepa_white", "excess": 0.0739692079468699}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "jepa_sigreg", "excess": 0.02147571173707219}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "mae_lin", "excess": 0.00048324129956645034}
+{"n": 4000, "tau": 0.0, "seed": 0, "method": "cca_lin", "excess": 0.0032321307720012404}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "mae", "excess": 0.021293190343829482}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "mae_white", "excess": 0.02975250125346962}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "jepa_white", "excess": 0.7794164278822948}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "jepa_sigreg", "excess": 0.030054490199708628}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "mae_lin", "excess": 0.006016937539372269}
+{"n": 4000, "tau": 0.0, "seed": 1, "method": "cca_lin", "excess": 0.0028967011170104584}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "mae", "excess": 0.03422829344027223}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "mae_white", "excess": 0.034267719599725965}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "jepa_white", "excess": 0.7148818821148528}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "jepa_sigreg", "excess": 0.024448493158392814}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "mae_lin", "excess": -0.0014803431616489116}
+{"n": 4000, "tau": 0.0, "seed": 2, "method": "cca_lin", "excess": 0.0008436052821177986}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "mae", "excess": 0.05236053262084783}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "mae_white", "excess": 0.034557816945178566}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "jepa_white", "excess": 0.9289306556250136}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "jepa_sigreg", "excess": 0.03943567102910939}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "mae_lin", "excess": 0.008774771147856963}
+{"n": 4000, "tau": 0.001, "seed": 0, "method": "cca_lin", "excess": 0.006336432302808559}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "mae", "excess": 0.05384184467787756}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "mae_white", "excess": 0.037098862915473374}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "jepa_white", "excess": 0.9335312265264148}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "jepa_sigreg", "excess": 0.0460633240229299}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "mae_lin", "excess": 0.0012085327517362687}
+{"n": 4000, "tau": 0.001, "seed": 1, "method": "cca_lin", "excess": 0.003005789146994786}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "mae", "excess": 0.04320785355250745}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "mae_white", "excess": 0.04169591797740113}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "jepa_white", "excess": 0.8282808593337487}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "jepa_sigreg", "excess": 0.03421836081777507}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "mae_lin", "excess": 0.004664388014236853}
+{"n": 4000, "tau": 0.001, "seed": 2, "method": "cca_lin", "excess": 0.0023210393284687214}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "mae", "excess": 0.7014842774912053}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "mae_white", "excess": 0.03730960403302486}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "jepa_white", "excess": 1.0526152519741154}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "jepa_sigreg", "excess": 0.6663825166234323}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "mae_lin", "excess": 0.008048035078907834}
+{"n": 4000, "tau": 0.003, "seed": 0, "method": "cca_lin", "excess": -0.0004907944683679721}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "mae", "excess": 0.23485032767578007}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "mae_white", "excess": 0.035898644254844014}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "jepa_white", "excess": 1.0185155291999644}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "jepa_sigreg", "excess": 0.6942698555087516}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "mae_lin", "excess": 0.009322470687108453}
+{"n": 4000, "tau": 0.003, "seed": 1, "method": "cca_lin", "excess": 0.002700016642597558}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "mae", "excess": 0.17995142475348413}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "mae_white", "excess": 0.03997960680539525}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "jepa_white", "excess": 0.8905847105442417}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "jepa_sigreg", "excess": 0.09370550239411068}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "mae_lin", "excess": 0.008289746297232115}
+{"n": 4000, "tau": 0.003, "seed": 2, "method": "cca_lin", "excess": 0.0018960883846127485}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "mae", "excess": 0.8878418919179727}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "mae_white", "excess": 0.03664883291256105}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "jepa_white", "excess": 1.2872774528459285}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "jepa_sigreg", "excess": 0.7196179615464362}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "mae_lin", "excess": 0.017025029830364358}
+{"n": 4000, "tau": 0.01, "seed": 0, "method": "cca_lin", "excess": 0.0016152565860230172}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "mae", "excess": 0.9249823908085588}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "mae_white", "excess": 0.04537401193232227}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "jepa_white", "excess": 1.1894067738297307}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "jepa_sigreg", "excess": 1.4073454188278047}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "mae_lin", "excess": 0.02002034539825659}
+{"n": 4000, "tau": 0.01, "seed": 1, "method": "cca_lin", "excess": 0.005950117932197685}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "mae", "excess": 1.308207492464576}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "mae_white", "excess": 0.04103850437753842}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "jepa_white", "excess": 1.219200707143603}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "jepa_sigreg", "excess": 1.4632608128028206}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "mae_lin", "excess": 0.00610259049961781}
+{"n": 4000, "tau": 0.01, "seed": 2, "method": "cca_lin", "excess": 2.8852218748043335e-05}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "mae", "excess": 1.4439119546622814}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "mae_white", "excess": 0.04644991645950747}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "jepa_white", "excess": 1.3740260208352806}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "jepa_sigreg", "excess": 1.457243631398459}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "mae_lin", "excess": 0.3118664321570065}
+{"n": 4000, "tau": 0.03, "seed": 0, "method": "cca_lin", "excess": 0.00019861218268535374}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "mae", "excess": 1.4348461415517524}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "mae_white", "excess": 0.04235718481383688}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "jepa_white", "excess": 1.4406465847054943}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "jepa_sigreg", "excess": 1.4713385619824861}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "mae_lin", "excess": 0.7287027655827893}
+{"n": 4000, "tau": 0.03, "seed": 1, "method": "cca_lin", "excess": 0.0025216593249961505}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "mae", "excess": 1.4713921690138578}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "mae_white", "excess": 0.04979927767634107}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "jepa_white", "excess": 1.4169848625180552}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "jepa_sigreg", "excess": 1.4780612533619588}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "mae_lin", "excess": 0.7163950783805215}
+{"n": 4000, "tau": 0.03, "seed": 2, "method": "cca_lin", "excess": 0.002830885332767652}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "mae", "excess": 1.4501525607245194}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "mae_white", "excess": 0.07856881977720642}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "jepa_white", "excess": 1.4592449882645893}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "jepa_sigreg", "excess": 1.478896852323735}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "mae_lin", "excess": 1.0705330918787228}
+{"n": 4000, "tau": 0.1, "seed": 0, "method": "cca_lin", "excess": 0.0028172637988587157}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "mae", "excess": 1.4673778840330227}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "mae_white", "excess": 0.06895597312278623}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "jepa_white", "excess": 1.4521951895671745}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "jepa_sigreg", "excess": 1.469396278554195}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "mae_lin", "excess": 0.7404406547116507}
+{"n": 4000, "tau": 0.1, "seed": 1, "method": "cca_lin", "excess": 0.001260502248014661}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "mae", "excess": 1.4599747792421194}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "mae_white", "excess": 0.06002131865518867}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "jepa_white", "excess": 1.451542948200779}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "jepa_sigreg", "excess": 1.4700204429317858}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "mae_lin", "excess": 0.6928921767658236}
+{"n": 4000, "tau": 0.1, "seed": 2, "method": "cca_lin", "excess": 0.006783500619096605}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "mae", "excess": 1.4635810421671889}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "mae_white", "excess": 0.7576030275416266}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "jepa_white", "excess": 1.442531581609249}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "jepa_sigreg", "excess": 1.4703287875208875}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "mae_lin", "excess": 1.058152053229393}
+{"n": 4000, "tau": 0.3, "seed": 0, "method": "cca_lin", "excess": 0.006785006360490176}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "mae", "excess": 1.459550353426766}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "mae_white", "excess": 0.10529985541252784}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "jepa_white", "excess": 1.4427687220068401}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "jepa_sigreg", "excess": 1.4843161367551154}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "mae_lin", "excess": 1.268930855707106}
+{"n": 4000, "tau": 0.3, "seed": 1, "method": "cca_lin", "excess": 0.008162984207290891}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "mae", "excess": 1.4636211653485973}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "mae_white", "excess": 1.2867649678838706}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "jepa_white", "excess": 1.4419804123106938}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "jepa_sigreg", "excess": 1.45570338255145}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "mae_lin", "excess": 0.4142981687299345}
+{"n": 4000, "tau": 0.3, "seed": 2, "method": "cca_lin", "excess": 0.002887807925181507}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "mae", "excess": 0.10955959450124086}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "mae_white", "excess": 0.13054333576923172}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "jepa_white", "excess": 0.278613392046559}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "jepa_sigreg", "excess": 0.12324275529979711}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "mae_lin", "excess": 0.02195066419477265}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 0, "method": "cca_lin", "excess": 0.022356507215383403}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "mae", "excess": 0.13003713598817224}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "mae_white", "excess": 0.14626638885224952}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "jepa_white", "excess": 0.630453427775316}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "jepa_sigreg", "excess": 0.11861451017934432}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "mae_lin", "excess": 0.021420330702966006}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 1, "method": "cca_lin", "excess": 0.016205891010368068}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "mae", "excess": 0.14113546882404504}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "mae_white", "excess": 0.12683239982615035}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "jepa_white", "excess": 0.2238693167553012}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "jepa_sigreg", "excess": 0.13025820919245423}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "mae_lin", "excess": 0.01395424341474849}
+{"input": "zca", "n": 1000, "tau": 0.0, "seed": 2, "method": "cca_lin", "excess": 0.015465140085097251}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "mae", "excess": 0.10889660862207662}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "mae_white", "excess": 0.12734703868266561}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "jepa_white", "excess": 0.3382879838632551}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "jepa_sigreg", "excess": 0.2719175709500228}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "mae_lin", "excess": 0.007561921276296069}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 0, "method": "cca_lin", "excess": 0.008307533932112143}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "mae", "excess": 0.1352592385480229}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "mae_white", "excess": 0.1255215845569131}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "jepa_white", "excess": 0.3123326528478707}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "jepa_sigreg", "excess": 0.09783209110682045}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "mae_lin", "excess": 0.006804585054487555}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 1, "method": "cca_lin", "excess": 0.008454010546187662}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "mae", "excess": 0.11602700389422405}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "mae_white", "excess": 0.1176201121528786}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "jepa_white", "excess": 0.27109959907994485}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "jepa_sigreg", "excess": 0.1443160500448678}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "mae_lin", "excess": 0.02052196693129582}
+{"input": "zca", "n": 1000, "tau": 0.001, "seed": 2, "method": "cca_lin", "excess": 0.01890628787464166}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "mae", "excess": 0.29269667369689234}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "mae_white", "excess": 0.11490518886952616}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "jepa_white", "excess": 0.5815638629580371}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "jepa_sigreg", "excess": 0.17269186559808847}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "mae_lin", "excess": 0.009571010360966303}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 0, "method": "cca_lin", "excess": 0.008016392662504757}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "mae", "excess": 0.36236048121356057}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "mae_white", "excess": 0.14971201867304473}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "jepa_white", "excess": 0.6074853287853537}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "jepa_sigreg", "excess": 0.10601600418042723}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "mae_lin", "excess": 0.027647449927098666}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 1, "method": "cca_lin", "excess": 0.0191639792660957}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "mae", "excess": 0.19851561399229223}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "mae_white", "excess": 0.12306321297425804}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "jepa_white", "excess": 0.25266786013366727}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "jepa_sigreg", "excess": 0.10738396068295153}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "mae_lin", "excess": 0.016321509599295014}
+{"input": "zca", "n": 1000, "tau": 0.003, "seed": 2, "method": "cca_lin", "excess": 0.008851054340385134}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "mae", "excess": 0.8912221816168104}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "mae_white", "excess": 0.11710084877825577}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "jepa_white", "excess": 0.3467566779680358}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "jepa_sigreg", "excess": 0.11971226190885786}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "mae_lin", "excess": 0.022846902834788407}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 0, "method": "cca_lin", "excess": 0.011268495087049635}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "mae", "excess": 0.3758759467481665}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "mae_white", "excess": 0.1201250758121728}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "jepa_white", "excess": 0.31805347634922065}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "jepa_sigreg", "excess": 0.09905235763150866}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "mae_lin", "excess": 0.029768885233867337}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 1, "method": "cca_lin", "excess": 0.013622765279837634}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "mae", "excess": 0.65860651972075}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "mae_white", "excess": 0.1541228572930532}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "jepa_white", "excess": 0.3176579668217102}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "jepa_sigreg", "excess": 0.14796158737181742}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "mae_lin", "excess": 0.03250110875488854}
+{"input": "zca", "n": 1000, "tau": 0.01, "seed": 2, "method": "cca_lin", "excess": 0.018725506910561518}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "mae", "excess": 1.3670606462132455}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "mae_white", "excess": 0.09949491613813255}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "jepa_white", "excess": 0.2767954606477785}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "jepa_sigreg", "excess": 0.08972312989725117}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "mae_lin", "excess": 0.6791422927322117}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 0, "method": "cca_lin", "excess": 0.010277788702887869}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "mae", "excess": 1.3563298690309815}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "mae_white", "excess": 0.13325364531140493}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "jepa_white", "excess": 0.27645961865752}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "jepa_sigreg", "excess": 0.11800721501193012}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "mae_lin", "excess": 0.24008293694859295}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 1, "method": "cca_lin", "excess": 0.021180687259273134}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "mae", "excess": 1.413367881475787}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "mae_white", "excess": 0.10447197235888439}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "jepa_white", "excess": 0.18188687717693197}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "jepa_sigreg", "excess": 0.1127141130208884}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "mae_lin", "excess": 0.6761291884640845}
+{"input": "zca", "n": 1000, "tau": 0.03, "seed": 2, "method": "cca_lin", "excess": 0.013119533160197538}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "mae", "excess": 1.3597032525604071}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "mae_white", "excess": 0.13817164632774692}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "jepa_white", "excess": 0.3066135591750412}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "jepa_sigreg", "excess": 0.14084019350096477}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "mae_lin", "excess": 1.254784068313075}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 0, "method": "cca_lin", "excess": 0.022126860660010128}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "mae", "excess": 1.3706041304498546}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "mae_white", "excess": 0.14679582344848996}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "jepa_white", "excess": 0.524275164711449}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "jepa_sigreg", "excess": 0.08059527694285384}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "mae_lin", "excess": 0.7430748087380041}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 1, "method": "cca_lin", "excess": 0.014119154440960124}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "mae", "excess": 1.4313419044173514}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "mae_white", "excess": 0.14149883237735383}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "jepa_white", "excess": 0.2372626736606921}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "jepa_sigreg", "excess": 0.14444675177837374}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "mae_lin", "excess": 0.8951651033690422}
+{"input": "zca", "n": 1000, "tau": 0.1, "seed": 2, "method": "cca_lin", "excess": 0.02328173841249237}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "mae", "excess": 1.3341696319357497}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "mae_white", "excess": 0.12649011531830423}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "jepa_white", "excess": 0.28355797171053765}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "jepa_sigreg", "excess": 0.12721582770397744}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "mae_lin", "excess": 1.2865006316836685}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 0, "method": "cca_lin", "excess": 0.02318436205309926}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "mae", "excess": 1.3654966624808893}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "mae_white", "excess": 0.13917026645793218}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "jepa_white", "excess": 0.3455680836880246}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "jepa_sigreg", "excess": 0.13316343700583555}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "mae_lin", "excess": 1.264123623365772}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 1, "method": "cca_lin", "excess": 0.018996621770676847}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "mae", "excess": 1.2878637753656}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "mae_white", "excess": 0.13845190997449142}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "jepa_white", "excess": 0.24331879691793146}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "jepa_sigreg", "excess": 0.13007253746173142}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "mae_lin", "excess": 0.9771737453842524}
+{"input": "zca", "n": 1000, "tau": 0.3, "seed": 2, "method": "cca_lin", "excess": 0.01783975739212751}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "mae", "excess": 0.037385832306119804}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "mae_white", "excess": 0.0445628313028863}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "jepa_white", "excess": 0.8645311901751871}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "jepa_sigreg", "excess": 0.03708677243594882}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "mae_lin", "excess": 0.00048324129956645034}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 0, "method": "cca_lin", "excess": 0.0032321307720012404}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "mae", "excess": 0.03381579527211753}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "mae_white", "excess": 0.04773241323187161}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "jepa_white", "excess": 0.8279071101313296}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "jepa_sigreg", "excess": 0.03465495928564799}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "mae_lin", "excess": 0.006016937539372269}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 1, "method": "cca_lin", "excess": 0.0028967011170104584}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "mae", "excess": 0.03821674004536835}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "mae_white", "excess": 0.04056436756227377}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "jepa_white", "excess": 0.7515353740776571}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "jepa_sigreg", "excess": 0.03494713800974314}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "mae_lin", "excess": -0.0014803431616489116}
+{"input": "zca", "n": 4000, "tau": 0.0, "seed": 2, "method": "cca_lin", "excess": 0.0008436052821177986}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "mae", "excess": 0.06065116604562981}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "mae_white", "excess": 0.04521293810359184}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "jepa_white", "excess": 0.09763212492515194}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "jepa_sigreg", "excess": 0.04252687955923751}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "mae_lin", "excess": 0.008774771147856963}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 0, "method": "cca_lin", "excess": 0.006336432302808559}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "mae", "excess": 0.06846176266747317}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "mae_white", "excess": 0.045216252866705275}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "jepa_white", "excess": 0.8677150035097934}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "jepa_sigreg", "excess": 0.046422032314103134}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "mae_lin", "excess": 0.0012085327517362687}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 1, "method": "cca_lin", "excess": 0.003005789146994786}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "mae", "excess": 0.05274574358457795}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "mae_white", "excess": 0.05124108096437885}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "jepa_white", "excess": 0.08171763115295161}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "jepa_sigreg", "excess": 0.03849556894916051}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "mae_lin", "excess": 0.004664388014236853}
+{"input": "zca", "n": 4000, "tau": 0.001, "seed": 2, "method": "cca_lin", "excess": 0.0023210393284687214}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "mae", "excess": 0.6978639036499592}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "mae_white", "excess": 0.04112385075714542}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "jepa_white", "excess": 0.0905090597115582}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "jepa_sigreg", "excess": 0.036479078187734104}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "mae_lin", "excess": 0.008048035078907834}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 0, "method": "cca_lin", "excess": -0.0004907944683679721}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "mae", "excess": 0.13529006385114473}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "mae_white", "excess": 0.03976686730851109}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "jepa_white", "excess": 0.10529099601422087}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "jepa_sigreg", "excess": 0.0337791109955754}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "mae_lin", "excess": 0.009322470687108453}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 1, "method": "cca_lin", "excess": 0.002700016642597558}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "mae", "excess": 0.11893725900135055}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "mae_white", "excess": 0.051286300031452625}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "jepa_white", "excess": 0.7475151156031579}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "jepa_sigreg", "excess": 0.062482558112036735}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "mae_lin", "excess": 0.008289746297232115}
+{"input": "zca", "n": 4000, "tau": 0.003, "seed": 2, "method": "cca_lin", "excess": 0.0018960883846127485}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "mae", "excess": 0.8472774716053544}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "mae_white", "excess": 0.04109019721219953}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "jepa_white", "excess": 0.0922031518666736}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "jepa_sigreg", "excess": 0.03893180561527487}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "mae_lin", "excess": 0.017025029830364358}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 0, "method": "cca_lin", "excess": 0.0016152565860230172}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "mae", "excess": 0.5239943904176032}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "mae_white", "excess": 0.05183646597249303}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "jepa_white", "excess": 0.7693142729746059}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "jepa_sigreg", "excess": 0.03903268296373985}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "mae_lin", "excess": 0.02002034539825659}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 1, "method": "cca_lin", "excess": 0.005950117932197685}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "mae", "excess": 0.3510166474731732}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "mae_white", "excess": 0.04442979508140976}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "jepa_white", "excess": 0.762517936450589}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "jepa_sigreg", "excess": 0.040962954984256505}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "mae_lin", "excess": 0.00610259049961781}
+{"input": "zca", "n": 4000, "tau": 0.01, "seed": 2, "method": "cca_lin", "excess": 2.8852218748043335e-05}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "mae", "excess": 1.2404086316102534}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "mae_white", "excess": 0.04304361162175285}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "jepa_white", "excess": 0.09330443321615511}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "jepa_sigreg", "excess": 0.04670811838565825}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "mae_lin", "excess": 0.3118664321570065}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 0, "method": "cca_lin", "excess": 0.00019861218268535374}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "mae", "excess": 1.0166729748296146}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "mae_white", "excess": 0.03532140016343743}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "jepa_white", "excess": 0.916284755110357}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "jepa_sigreg", "excess": 0.03372072811476867}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "mae_lin", "excess": 0.7287027655827893}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 1, "method": "cca_lin", "excess": 0.0025216593249961505}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "mae", "excess": 0.9217664514265258}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "mae_white", "excess": 0.04818225415225663}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "jepa_white", "excess": 0.07399013502981477}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "jepa_sigreg", "excess": 0.03954336322003338}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "mae_lin", "excess": 0.7163950783805215}
+{"input": "zca", "n": 4000, "tau": 0.03, "seed": 2, "method": "cca_lin", "excess": 0.002830885332767652}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "mae", "excess": 1.3775559781704112}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "mae_white", "excess": 0.05272601936689891}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "jepa_white", "excess": 0.08058766383322713}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "jepa_sigreg", "excess": 0.0346066320805406}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "mae_lin", "excess": 1.0705330918787228}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 0, "method": "cca_lin", "excess": 0.0028172637988587157}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "mae", "excess": 1.347165936785661}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "mae_white", "excess": 0.044255645573786695}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "jepa_white", "excess": 0.8218692771993461}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "jepa_sigreg", "excess": 0.03845365314537341}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "mae_lin", "excess": 0.7404406547116507}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 1, "method": "cca_lin", "excess": 0.001260502248014661}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "mae", "excess": 1.2007766928686419}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "mae_white", "excess": 0.05187139947358588}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "jepa_white", "excess": 0.7580660292939196}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "jepa_sigreg", "excess": 0.05304401809511372}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "mae_lin", "excess": 0.6928921767658236}
+{"input": "zca", "n": 4000, "tau": 0.1, "seed": 2, "method": "cca_lin", "excess": 0.006783500619096605}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "mae", "excess": 1.1273403337876795}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "mae_white", "excess": 0.046208586293084775}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "jepa_white", "excess": 0.08077772232835967}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "jepa_sigreg", "excess": 0.048013202265784094}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "mae_lin", "excess": 1.058152053229393}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 0, "method": "cca_lin", "excess": 0.006785006360490176}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "mae", "excess": 1.3445866228735368}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "mae_white", "excess": 0.060048377536375375}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "jepa_white", "excess": 0.08608324543801593}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "jepa_sigreg", "excess": 0.04391088987361247}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "mae_lin", "excess": 1.268930855707106}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 1, "method": "cca_lin", "excess": 0.008162984207290891}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "mae", "excess": 1.3338719441014821}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "mae_white", "excess": 0.04870367139123988}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "jepa_white", "excess": 0.9974925091418099}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "jepa_sigreg", "excess": 0.041511358725587644}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "mae_lin", "excess": 0.4142981687299345}
+{"input": "zca", "n": 4000, "tau": 0.3, "seed": 2, "method": "cca_lin", "excess": 0.002887807925181507}

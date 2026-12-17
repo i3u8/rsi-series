@@ -1,0 +1,12 @@
+mode alt; T, seeds 0..9: regret / ((1 + Delta(u)/Gamma) log2 T), max over seeds; phases
+T=1e3: max ratio 25.32, mean 6.15, phases 0..2
+T=1e4: max ratio 72.18, mean 33.28, phases 1..8
+T=1e5: max ratio 93.66, mean 85.66, phases 9..11
+T=1e6: max ratio 104.93, mean 94.47, phases 15..15
+T=1e7: max ratio 104.62, mean 95.21, phases 18..18
+mode rand; T, seeds 0..9: regret / ((1 + Delta(u)/Gamma) log2 T), max over seeds; phases
+T=1e3: max ratio 25.32, mean 6.15, phases 0..2
+T=1e4: max ratio 72.20, mean 33.33, phases 1..8
+T=1e5: max ratio 93.61, mean 87.96, phases 9..11
+T=1e6: max ratio 105.63, mean 97.86, phases 15..15
+T=1e7: max ratio 106.77, mean 98.50, phases 18..18

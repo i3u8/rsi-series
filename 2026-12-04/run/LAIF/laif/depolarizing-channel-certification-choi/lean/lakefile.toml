@@ -1,0 +1,10 @@
+name = "DepolCert"
+defaultTargets = ["DepolCert"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "DepolCert"

@@ -1,0 +1,10 @@
+name = "QnnApprox"
+defaultTargets = ["QnnApprox"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "QnnApprox"

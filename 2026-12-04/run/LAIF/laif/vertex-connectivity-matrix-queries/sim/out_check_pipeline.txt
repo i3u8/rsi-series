@@ -1,0 +1,2 @@
+(a) 1094 pairs, (b) 77 graphs, (c) 2387 sets, (d) 918 minimizers, (e) 629 sinks: all asserts passed
+mutations: (a) without common neighbours wrong on 936 pairs, (b) as printed in [3] wrong on 22 graphs, (c) without a_C wrong on 1457 sets

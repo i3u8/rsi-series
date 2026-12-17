@@ -1,0 +1,15 @@
+
+## Sources
+
+1. Xu et al., *Is Evolution Worth Its Tokens? A Token-Fair Study of LLM Program Search*, arXiv:2611.40326, 2026-11-30: <https://arxiv.org/abs/2611.40326>; code address given in the paper: <https://github.com/WujiangXu/flashevolve> (not reachable as of 2026-12-04)
+2. Lv, Zhang, Liu, Tang, *How Good Are Coding Agents at Automatic Algorithm Design?*, arXiv:2611.36339, 2026-11-26 (UTC): <https://arxiv.org/abs/2611.36339>; code and frozen solvers: <https://github.com/Antoniano1963/Agentic-AAD> (commit `3174b58`); data: <https://huggingface.co/datasets/Antoniano1963G/AAD-Finaltest>
+3. Wang et al., *Pay Once, Certify Every Round: Anytime-Valid Verdicts for Self-Improving Programs* (BranchCert), arXiv:2611.41181, 2026-11-30: <https://arxiv.org/abs/2611.41181>; code and records: <https://github.com/ZenAlexa/pay-once-certify-every-round> (commit `2638146`)
+4. OpenEvolve v0.4.1: <https://github.com/algorithmicsuperintelligence/openevolve/tree/v0.4.1>; default configuration `configs/default_config.yaml`
+5. Agentic-AAD repository, `problems/tsp/runtime/run_eax.py` and `solvers/tsp/improve/*/source/`: <https://github.com/Antoniano1963/Agentic-AAD>
+6. Xiao et al., *RSI-Atlas: From Paper Chains to Verified Research Steps*, arXiv:2611.38294, 2026-11-27: <https://arxiv.org/abs/2611.38294>
+7. Hamm, Zhang, *TAME: A Unified Acceptance Model for Self-Improvement Loops with Statistical Guarantees*, arXiv:2611.40416, 2026-11-30: <https://arxiv.org/abs/2611.40416>
+8. Fang et al., *Where Self-Evolving Memory Systems Lose Their Gains: Failure Modes of the Evolution Loop*, arXiv:2611.39847, 2026-11-29: <https://arxiv.org/abs/2611.39847>
+9. Yi et al., *Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents*, arXiv:2611.36802, 2026-11-27: <https://arxiv.org/abs/2611.36802>
+10. Lyu et al., *Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research*, arXiv:2612.03329, 2026-12-02: <https://arxiv.org/abs/2612.03329>
+11. Xia et al., *TransHarness: From Benchmark Overfitting to Transferable Harness Evolution*, arXiv:2611.33757v2, 2026-11-28: <https://arxiv.org/abs/2611.33757>
+12. On this site: [Self-evolving agents survey](/blog/self-evolving-agents-survey-2026/), [Recursive self-improvement survey](/blog/rsi-recursive-self-improvement-survey-2026/), [Issue 2: where self-evolving skills stall](/blog/self-evolving-skills-stall-sealed-judge/), [SAGE statistical acceptance gate](/blog/sage-statistical-acceptance-gate-self-evolving-skills/)

@@ -1,0 +1,19 @@
+$ git -C sealedloop log -1 --format="%h %ci %s"
+ce76572 2026-11-24 23:05:58 -0600 Evaluation records: readers, decision check and per-generation figure
+$ cd sealedloop && pytest -q
+.......                                                                  [100%]
+7 passed in 10.02s
+$ python examples/keep_or_roll_back.py
+better  keep      (accept, 58 of 100 items, gain in [+0.009, +0.247])
+same    roll back (unresolved_at_budget, 100 of 100 items, gain in [-0.047, +0.047])
+worse   roll back (reject, 33 of 100 items, gain in [-0.408, -0.002])
+$ python scripts/verify_decisions.py
+driving       critic_own_labels    control  kept  0 of   5
+driving       critic_own_labels    main     kept  3 of  15
+driving       critic_true_labels   control  kept  0 of   5
+driving       critic_true_labels   main     kept  0 of  15
+driving       sealed               control  kept  0 of   5
+driving       sealed               main     kept  0 of  15
+manipulation  classifier           main     kept 13 of  69
+manipulation  sealed               main     kept 12 of  45
+174 generations, 348 decisions recomputed, 0 mismatches

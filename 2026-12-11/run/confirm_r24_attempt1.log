@@ -1,0 +1,30 @@
+seed r24 version 0, area mech, lives there 0, language 306 atoms, procedure {"patience": 4, "probation": 4, "extend_cap": 40, "recurrence": 2, "share": 0.3, "prune_r": 0.1}
+mech life 0: solved 1814 of 9600; by pool {"trained": 23.9, "unfamiliar": 4.0}; 19 s
+  together: held-out 698 -> 1149 [+4.7, +13.9] per world KEPT; {"trained": 36.9, "unfamiliar": 14.6, "untrained": 20.3}
+  carried: version 1, language 346, model g=6 pw=3, prior yes, held-out 1149; procedure {"patience": 4, "probation": 4, "extend_cap": 40, "recurrence": 2, "share": 0.3, "prune_r": 0.1}; resource live 9.8M proof 9.8M tests 93087; 71 s
+mech life 1: solved 2967 of 9600; by pool {"trained": 37.6, "unfamiliar": 10.8}; 29 s
+  meta: extend_cap 40 -> 80 over 1 lives; votes {"patience": 0, "probation": 0, "extend_cap": 1, "recurrence": -1, "share": 1, "prune_r": 0}
+  [a] together: held-out 1219 -> 1126 [-3.4, +1.6] per world dropped; {"trained": 36.0, "unfamiliar": 7.0, "untrained": 27.4}
+  [a] model: held-out 1219 -> 1171 [-3.4, +1.2] per world dropped; {"trained": 39.9, "unfamiliar": 7.0, "untrained": 26.2}
+  [a] extend: held-out 1219 -> 1064 [-4.1, -0.6] per world dropped; {"trained": 32.1, "unfamiliar": 8.8, "untrained": 25.6}
+  [b] together: held-out 1219 -> 1084 [-4.7, +1.0] per world dropped; {"trained": 34.8, "unfamiliar": 7.5, "untrained": 25.5}
+  [b] model: held-out 1219 -> 1171 [-3.4, +1.2] per world dropped; {"trained": 39.9, "unfamiliar": 7.0, "untrained": 26.2}
+  [b] extend: held-out 1219 -> 1062 [-4.0, -0.6] per world dropped; {"trained": 31.4, "unfamiliar": 8.2, "untrained": 26.8}
+  meta: 1134 -> 1134 on 48 worlds [+0.0, +0.0] per world, proof cost 14.7M vs 14.7M: extend_cap=80 declined
+  carried: version 1, language 346, model g=6 pw=3, prior yes, held-out 1219; procedure {"patience": 4, "probation": 4, "extend_cap": 40, "recurrence": 2, "share": 0.3, "prune_r": 0.1}; resource live 19.7M proof 49.2M tests 282308; 247 s
+mech life 2: solved 2558 of 9600; by pool {"trained": 31.7, "unfamiliar": 11.4}; 28 s
+  together: held-out 1213 -> 1306 [-0.2, +4.2] per world dropped; {"trained": 39.5, "unfamiliar": 9.3, "untrained": 32.8}
+  model: held-out 1213 -> 1348 [+0.7, +5.0] per world KEPT; {"trained": 41.0, "unfamiliar": 9.5, "untrained": 33.8}
+  prune: held-out 1388 -> 1438 [+0.2, +2.1] per world KEPT; {"trained": 39.3, "unfamiliar": 11.1, "untrained": 39.5}
+  extend: held-out 1468 -> 1392 [-2.8, +1.5] per world dropped; {"trained": 38.9, "unfamiliar": 14.9, "untrained": 33.2}
+  carried: version 3, language 337, model g=8 pw=4, prior yes, held-out 1468; procedure {"patience": 4, "probation": 4, "extend_cap": 40, "recurrence": 2, "share": 0.3, "prune_r": 0.1}; resource live 29.5M proof 90.9M tests 374487; 210 s
+mech life 3: solved 3090 of 9600; by pool {"trained": 39.7, "unfamiliar": 9.8}; 29 s
+  meta: recurrence 2 -> 3 over 1 lives; votes {"patience": 0, "probation": 0, "extend_cap": 0, "recurrence": 1, "share": 1, "prune_r": 1}
+Timeout (0:10:00)!
+Thread 0x00007f7f8fce1c40 (most recent call first):
+  File "/workspace/rsi-series/2026-12-11/run/seed-rsi/rsi/mechanism_space.py", line ??? in _words
+  File Segmentation fault
+
+real	10m0.152s
+user	37m7.395s
+sys	0m30.521s

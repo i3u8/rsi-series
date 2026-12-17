@@ -1,0 +1,3 @@
+pred_formula.xlsx          cell D4 = '=SUM(A1:A3)'    grader: FAIL  value@Sheet1!D4: gt=100 pred=None
+pred_literal.xlsx          cell D4 = 100              grader: PASS  
+recalc/pred_formula.xlsx   cell D4 = '=SUM(A1:A3)'    grader: PASS  

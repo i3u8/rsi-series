@@ -1,0 +1,12 @@
+---
+title: "進化探索はトークンに見合うか：同じ予算なら、1 つのプログラムを直し続ける方がアーカイブ型の進化に勝った"
+seoTitle: "AlphaEvolve 型の進化探索は割に合うか：FlashEvolve のトークン公平比較、コーディングエージェントによるソルバー改良、BranchCert の受け入れ判定"
+description: "RSI フロンティア第 3 回。arXiv:2611.40326 は LLM によるプログラム探索を 1 冊のトークン台帳で比べ、ALE-Bench の 40 問で 1 つのプログラムを繰り返し修正する探索が ShinkaEvolve 型のアーカイブ進化を 140 点、OpenEvolve を約 200 点上回ることを示した。arXiv:2611.36339 ではコーディングエージェントが成熟したソルバーを直接改良したが、TSP で最良の改良は個体数を 300 から 100 に変えるだけの対照と同等だった。arXiv:2611.41181 の BranchCert はスコア表の約 5 分の 1 を読むだけで受け入れを判定し、GEPA 型の 3 問ミニバッチゲートは再生実験の 57.8% で不合格の候補を受け入れた。本稿は 2 本目と 3 本目の公開コードとデータを再実行し、OpenEvolve のプロンプトに占めるアーカイブの割合を測った。"
+pubDate: 2026-12-04T09:00:00+08:00
+author: "Remy"
+tags: ["rsi", "ai-agents", "agent-loop", "evaluation", "algorithm-discovery"]
+lang: "ja"
+translatedFrom: "evolution-vs-refinement-token-budget"
+series: rsi
+---
+

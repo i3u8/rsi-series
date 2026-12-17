@@ -1,0 +1,7 @@
+defaults: num_top_programs 3 num_diverse_programs 2 include_artifacts True diff_based True
+parent program tokens 5957
+archive programs in prompt: top/diverse 5 inspirations 2
+OpenEvolve default prompt tokens 17278
+same prompt with no archive programs 6377
+share of prompt taken by archive context 63.1%
+program bodies rendered verbatim: ['oe_solver', 'base_ig', 'kimi', 'glm', 'gpt', 'deepseek', 'reevo']

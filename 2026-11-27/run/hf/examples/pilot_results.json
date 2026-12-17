@@ -1,0 +1,322 @@
+{
+ "A: H1 vs H2": {
+  "default": {
+   "score": 47.41,
+   "tokens": 2710.8,
+   "usd_per_1k": 6.628,
+   "regret": 1.63
+  },
+  "alt": {
+   "score": 48.58,
+   "tokens": 2694.2,
+   "usd_per_1k": 6.764,
+   "regret": 0.46
+  },
+  "oracle": {
+   "score": 49.04,
+   "tokens": 2658.0,
+   "usd_per_1k": 6.725,
+   "regret": 0.0
+  },
+  "oracle_picks_alt_units": 36,
+  "pilot k=10 d=0": {
+   "score": 48.71,
+   "tokens": 2820.1,
+   "usd_per_1k": 7.07,
+   "regret": 0.33,
+   "wrong_commit_pct": 3.1
+  },
+  "pilot k=10 d=5": {
+   "score": 48.68,
+   "tokens": 2774.2,
+   "usd_per_1k": 6.991,
+   "regret": 0.37,
+   "wrong_commit_pct": 3.5
+  },
+  "pilot k=20 d=0": {
+   "score": 48.76,
+   "tokens": 2954.5,
+   "usd_per_1k": 7.399,
+   "regret": 0.28,
+   "wrong_commit_pct": 2.3
+  },
+  "pilot k=20 d=5": {
+   "score": 48.74,
+   "tokens": 2914.2,
+   "usd_per_1k": 7.342,
+   "regret": 0.3,
+   "wrong_commit_pct": 2.8
+  },
+  "pilot k=50 d=0": {
+   "score": 48.85,
+   "tokens": 3371.9,
+   "usd_per_1k": 8.428,
+   "regret": 0.19,
+   "wrong_commit_pct": 1.1
+  },
+  "pilot k=50 d=5": {
+   "score": 48.73,
+   "tokens": 3339.1,
+   "usd_per_1k": 8.376,
+   "regret": 0.31,
+   "wrong_commit_pct": 3.0
+  },
+  "n_units": 80
+ },
+ "B: H2 vs H3": {
+  "default": {
+   "score": 48.58,
+   "tokens": 2694.2,
+   "usd_per_1k": 6.764,
+   "regret": 1.08
+  },
+  "alt": {
+   "score": 49.06,
+   "tokens": 4943.8,
+   "usd_per_1k": 12.641,
+   "regret": 0.6
+  },
+  "oracle": {
+   "score": 49.66,
+   "tokens": 3982.2,
+   "usd_per_1k": 10.243,
+   "regret": 0.0
+  },
+  "oracle_picks_alt_units": 52,
+  "pilot k=10 d=0": {
+   "score": 49.17,
+   "tokens": 4360.8,
+   "usd_per_1k": 11.123,
+   "regret": 0.49,
+   "wrong_commit_pct": 9.2
+  },
+  "pilot k=10 d=5": {
+   "score": 48.9,
+   "tokens": 3449.7,
+   "usd_per_1k": 8.665,
+   "regret": 0.76,
+   "wrong_commit_pct": 14.1
+  },
+  "pilot k=20 d=0": {
+   "score": 49.24,
+   "tokens": 4440.0,
+   "usd_per_1k": 11.294,
+   "regret": 0.43,
+   "wrong_commit_pct": 7.7
+  },
+  "pilot k=20 d=5": {
+   "score": 48.97,
+   "tokens": 3643.1,
+   "usd_per_1k": 9.173,
+   "regret": 0.7,
+   "wrong_commit_pct": 12.6
+  },
+  "pilot k=50 d=0": {
+   "score": 49.38,
+   "tokens": 4983.4,
+   "usd_per_1k": 12.653,
+   "regret": 0.29,
+   "wrong_commit_pct": 4.3
+  },
+  "pilot k=50 d=5": {
+   "score": 48.88,
+   "tokens": 4185.7,
+   "usd_per_1k": 10.492,
+   "regret": 0.79,
+   "wrong_commit_pct": 14.8
+  },
+  "n_units": 80
+ },
+ "C: Qwen vs Sonnet 4.6": {
+  "default": {
+   "score": 42.34,
+   "tokens": 3582.9,
+   "usd_per_1k": 0.0,
+   "regret": 8.76
+  },
+  "alt": {
+   "score": 48.57,
+   "tokens": 2203.4,
+   "usd_per_1k": 9.444,
+   "regret": 2.53
+  },
+  "oracle": {
+   "score": 51.1,
+   "tokens": 3542.3,
+   "usd_per_1k": 4.47,
+   "regret": 0.0
+  },
+  "oracle_picks_alt_units": 14,
+  "pilot k=10 d=0": {
+   "score": 50.03,
+   "tokens": 3190.4,
+   "usd_per_1k": 5.398,
+   "regret": 1.07,
+   "wrong_commit_pct": 13.8
+  },
+  "pilot k=10 d=5": {
+   "score": 48.86,
+   "tokens": 3400.1,
+   "usd_per_1k": 3.831,
+   "regret": 2.24,
+   "wrong_commit_pct": 27.6
+  },
+  "pilot k=20 d=0": {
+   "score": 50.37,
+   "tokens": 3442.8,
+   "usd_per_1k": 5.502,
+   "regret": 0.73,
+   "wrong_commit_pct": 11.0
+  },
+  "pilot k=20 d=5": {
+   "score": 49.86,
+   "tokens": 3583.9,
+   "usd_per_1k": 4.416,
+   "regret": 1.24,
+   "wrong_commit_pct": 18.6
+  },
+  "pilot k=50 d=0": {
+   "score": 50.74,
+   "tokens": 3933.6,
+   "usd_per_1k": 6.305,
+   "regret": 0.36,
+   "wrong_commit_pct": 6.0
+  },
+  "pilot k=50 d=5": {
+   "score": 50.09,
+   "tokens": 4060.9,
+   "usd_per_1k": 5.11,
+   "regret": 1.0,
+   "wrong_commit_pct": 18.2
+  },
+  "n_units": 20
+ },
+ "C: Qwen vs Sonnet 5": {
+  "default": {
+   "score": 42.34,
+   "tokens": 3582.9,
+   "usd_per_1k": 0.0,
+   "regret": 9.31
+  },
+  "alt": {
+   "score": 49.94,
+   "tokens": 3044.1,
+   "usd_per_1k": 9.291,
+   "regret": 1.72
+  },
+  "oracle": {
+   "score": 51.66,
+   "tokens": 3388.8,
+   "usd_per_1k": 4.699,
+   "regret": 0.0
+  },
+  "oracle_picks_alt_units": 16,
+  "pilot k=10 d=0": {
+   "score": 50.34,
+   "tokens": 3492.3,
+   "usd_per_1k": 5.444,
+   "regret": 1.32,
+   "wrong_commit_pct": 17.5
+  },
+  "pilot k=10 d=5": {
+   "score": 49.39,
+   "tokens": 3596.1,
+   "usd_per_1k": 3.956,
+   "regret": 2.27,
+   "wrong_commit_pct": 29.0
+  },
+  "pilot k=20 d=0": {
+   "score": 50.82,
+   "tokens": 3688.5,
+   "usd_per_1k": 5.713,
+   "regret": 0.84,
+   "wrong_commit_pct": 13.2
+  },
+  "pilot k=20 d=5": {
+   "score": 50.17,
+   "tokens": 3797.0,
+   "usd_per_1k": 4.421,
+   "regret": 1.49,
+   "wrong_commit_pct": 22.5
+  },
+  "pilot k=50 d=0": {
+   "score": 51.3,
+   "tokens": 4247.8,
+   "usd_per_1k": 6.445,
+   "regret": 0.36,
+   "wrong_commit_pct": 7.1
+  },
+  "pilot k=50 d=5": {
+   "score": 50.46,
+   "tokens": 4347.8,
+   "usd_per_1k": 5.055,
+   "regret": 1.19,
+   "wrong_commit_pct": 20.6
+  },
+  "n_units": 20
+ },
+ "C: Qwen vs GPT-5.6-sol": {
+  "default": {
+   "score": 42.34,
+   "tokens": 3582.9,
+   "usd_per_1k": 0.0,
+   "regret": 15.73
+  },
+  "alt": {
+   "score": 53.47,
+   "tokens": 1946.5,
+   "usd_per_1k": 8.323,
+   "regret": 4.61
+  },
+  "oracle": {
+   "score": 58.07,
+   "tokens": 2787.9,
+   "usd_per_1k": 4.895,
+   "regret": 0.0
+  },
+  "oracle_picks_alt_units": 11,
+  "pilot k=10 d=0": {
+   "score": 56.81,
+   "tokens": 2828.6,
+   "usd_per_1k": 5.095,
+   "regret": 1.26,
+   "wrong_commit_pct": 14.0
+  },
+  "pilot k=10 d=5": {
+   "score": 56.75,
+   "tokens": 3019.9,
+   "usd_per_1k": 4.055,
+   "regret": 1.32,
+   "wrong_commit_pct": 15.3
+  },
+  "pilot k=20 d=0": {
+   "score": 57.39,
+   "tokens": 2967.2,
+   "usd_per_1k": 5.31,
+   "regret": 0.68,
+   "wrong_commit_pct": 10.2
+  },
+  "pilot k=20 d=5": {
+   "score": 57.27,
+   "tokens": 3138.2,
+   "usd_per_1k": 4.385,
+   "regret": 0.8,
+   "wrong_commit_pct": 11.6
+  },
+  "pilot k=50 d=0": {
+   "score": 57.74,
+   "tokens": 3478.0,
+   "usd_per_1k": 5.689,
+   "regret": 0.33,
+   "wrong_commit_pct": 6.7
+  },
+  "pilot k=50 d=5": {
+   "score": 57.65,
+   "tokens": 3634.0,
+   "usd_per_1k": 4.692,
+   "regret": 0.43,
+   "wrong_commit_pct": 9.2
+  },
+  "n_units": 20
+ }
+}

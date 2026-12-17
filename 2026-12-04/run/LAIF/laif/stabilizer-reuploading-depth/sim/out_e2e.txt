@@ -1,0 +1,3 @@
+delta=0.2: 8 A-steps + 3 B-steps, encoding calls 10^11; max |n_z - 1/sqrt2| = 1.22e-15
+delta=0.05: 8 A-steps + 3 B-steps, encoding calls 10^11; max |n_z - 1/sqrt2| = 1.11e-15
+delta=0.01: 9 A-steps + 3 B-steps, encoding calls 10^12; max |n_z - 1/sqrt2| = 1.44e-15

@@ -1,0 +1,11 @@
+[A] Does the sequential test certify these skill updates? (H1, repeat 1, 500 random task orders, alpha=0.05)
+  Qwen3.5-9B LiveMath Trace2Skill vs NoSkill, all 124 items  n=124 mean diff= +26.6 pts | accepted in 100.0% of orders, median 46 tasks read
+    same, only items WITH the 'stronger result' option       n= 53 mean diff= +66.0 pts | accepted in 100.0% of orders, median 13 tasks read
+    same, only items WITHOUT the option                      n= 71 mean diff=  -2.8 pts | accepted in   0.0% of orders
+  GPT-5.6-sol Hotpot Context SkillOpt vs NoSkill (transfer)  n=300 mean diff= -47.7 pts | accepted in   0.0% of orders
+  Qwen3.5-9B UCSB SOP SkillOpt vs NoSkill (silent precondition) n=175 mean diff= +15.4 pts | accepted in 100.0% of orders, median 64 tasks read
+
+[B] False acceptance under a no-gain null (signs of real paired differences randomly flipped), 4000 sims each
+  Qwen3.5-9B Hotpot FullWiki Direct (n=300): naive t-test peeking every 10 tasks 24.9%  |  betting test  1.9%  (nominal 5%)
+  Sonnet 5 SQuAD SkillOpt (n=300): naive t-test peeking every 10 tasks 21.1%  |  betting test  1.1%  (nominal 5%)
+  Qwen3.5-9B Spreadsheet Trace2Skill (n=280): naive t-test peeking every 10 tasks 23.6%  |  betting test  1.7%  (nominal 5%)

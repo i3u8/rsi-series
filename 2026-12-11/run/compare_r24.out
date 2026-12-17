@@ -1,0 +1,13 @@
+ledger records: committed c24 101, rerun r24 93
+identical for records 0-2; first difference at record 3 (area mech, op prove)
+  identical records by area before that: {'mech': 3}
+kept changes: c24 12, r24 12; language atoms: c24 392, r24 387
+procedure adopted: c24 differs; r24 {'character': {'patience': 2, 'probation': 4, 'extend_cap': 40, 'recurrence': 2, 'share': 0.3, 'prune_r': 0.1}, 'string': {'patience': 4, 'probation': 4, 'extend_cap': 40, 'recurrence': 2, 'share': 0.3, 'prune_r': 0.1}}
+area            c24 start->carried   r24 start->carried
+mech              1203 -> 2242         1203 -> 2572      
+drawn7             283 -> 402           283 -> 408       
+metric777001       302 -> 1652          345 -> 1952      
+drawn11            287 -> 374           287 -> 425       
+drawn13            328 -> 343           328 -> 377       
+metric555001       352 -> 1315          335 -> 2059      
+str7              4834 -> 6194         4834 -> 6221      

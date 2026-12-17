@@ -1,0 +1,10 @@
+name = "CloseTest"
+defaultTargets = ["CloseTest"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "CloseTest"

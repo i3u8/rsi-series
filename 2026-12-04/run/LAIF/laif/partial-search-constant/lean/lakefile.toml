@@ -1,0 +1,13 @@
+name = "PartialSearch"
+defaultTargets = ["PartialSearch"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "PartialSearch"
+
+[[lean_lib]]
+name = "PartialSearchAxioms"

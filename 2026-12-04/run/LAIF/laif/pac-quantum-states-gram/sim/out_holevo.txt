@@ -1,0 +1,31 @@
+d =  2: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.52271
+d =  3: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.33690
+d =  4: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.24432
+d =  5: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.19115
+d =  6: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.15741
+d =  7: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.13432
+d =  8: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.11758
+d =  9: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.10490
+d = 10: Gram, spectra and exact chi = closed form checked; chi/(8 eps) at lam = 0.01: 0.09495
+d =   16, lam =  1.00000: chi/(8 eps) = 1.00000 <= K = 2.63020;  t >=         37, (d + ln 1/delta)/(eps lam) =        2061, ratio   55.5
+d =   16, lam =  0.10000: chi/(8 eps) = 0.18278 <= K = 0.34003;  t >=        287, (d + ln 1/delta)/(eps lam) =       20605, ratio   71.7
+d =   16, lam =  0.01000: chi/(8 eps) = 0.06240 <= K = 0.09233;  t >=       1058, (d + ln 1/delta)/(eps lam) =      206052, ratio  194.8
+d =   16, lam =  0.06250: chi/(8 eps) = 0.13458 <= K = 0.23861;  t >=        409, (d + ln 1/delta)/(eps lam) =       32968, ratio   80.5
+d =   64, lam =  1.00000: chi/(8 eps) = 1.00000 <= K = 2.52082;  t >=        151, (d + ln 1/delta)/(eps lam) =        6861, ratio   45.5
+d =   64, lam =  0.10000: chi/(8 eps) = 0.12365 <= K = 0.27134;  t >=       1402, (d + ln 1/delta)/(eps lam) =       68605, ratio   48.9
+d =   64, lam =  0.01000: chi/(8 eps) = 0.02313 <= K = 0.04172;  t >=       9117, (d + ln 1/delta)/(eps lam) =      686052, ratio   75.2
+d =   64, lam =  0.01562: chi/(8 eps) = 0.02959 <= K = 0.05623;  t >=       6763, (d + ln 1/delta)/(eps lam) =      439073, ratio   64.9
+d =  256, lam =  1.00000: chi/(8 eps) = 1.00000 <= K = 2.47004;  t >=        598, (d + ln 1/delta)/(eps lam) =       26061, ratio   43.6
+d =  256, lam =  0.10000: chi/(8 eps) = 0.10668 <= K = 0.25182;  t >=       5865, (d + ln 1/delta)/(eps lam) =      260605, ratio   44.4
+d =  256, lam =  0.01000: chi/(8 eps) = 0.01334 <= K = 0.02883;  t >=      51235, (d + ln 1/delta)/(eps lam) =     2606052, ratio   50.9
+d =  256, lam =  0.00391: chi/(8 eps) = 0.00695 <= K = 0.01366;  t >=     108110, (d + ln 1/delta)/(eps lam) =     6671492, ratio   61.7
+d = 1024, lam =  1.00000: chi/(8 eps) = 1.00000 <= K = 2.45148;  t >=       2377, (d + ln 1/delta)/(eps lam) =      102861, ratio   43.3
+d = 1024, lam =  0.10000: chi/(8 eps) = 0.10187 <= K = 0.24635;  t >=      23654, (d + ln 1/delta)/(eps lam) =     1028605, ratio   43.5
+d = 1024, lam =  0.01000: chi/(8 eps) = 0.01085 <= K = 0.02555;  t >=     228103, (d + ln 1/delta)/(eps lam) =    10286052, ratio   45.1
+d = 1024, lam =  0.00098: chi/(8 eps) = 0.00170 <= K = 0.00338;  t >=    1724459, (d + ln 1/delta)/(eps lam) =   105329169, ratio   61.1
+d = 4096, lam =  1.00000: chi/(8 eps) = 1.00000 <= K = 2.44538;  t >=       9484, (d + ln 1/delta)/(eps lam) =      410061, ratio   43.2
+d = 4096, lam =  0.10000: chi/(8 eps) = 0.10052 <= K = 0.24484;  t >=      94721, (d + ln 1/delta)/(eps lam) =     4100605, ratio   43.3
+d = 4096, lam =  0.01000: chi/(8 eps) = 0.01022 <= K = 0.02471;  t >=     938480, (d + ln 1/delta)/(eps lam) =    41006052, ratio   43.7
+d = 4096, lam =  0.00024: chi/(8 eps) = 0.00042 <= K = 0.00084;  t >=   27549419, (d + ln 1/delta)/(eps lam) =  1679607878, ratio   61.0
+Corollary 2: Tr sigma^s rho^(1-s) = 1 - 2m(2 lam - lam^2) for all s checked
+all checks passed

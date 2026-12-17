@@ -1,0 +1,21 @@
+guard: rss_kb=32 free=69% swap_used=1500.25M
+guard: rss_kb=981616 free=69% swap_used=1500.25M
+guard: rss_kb=1392832 free=69% swap_used=1500.25M
+guard: rss_kb=1610848 free=69% swap_used=1500.25M
+guard: rss_kb=1857184 free=69% swap_used=1500.25M
+'SigregVar.rpow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epD'_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epD''_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epD''_one_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epB'_one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epD'_le_lin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epB'_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.epB'_half_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.hN'_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.hN'_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.hN_strictMonoOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.hN_strictAntiOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.argmin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LejepaDyn.expected_stat_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.argmin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SigregVar.half_not_min' depends on axioms: [propext, Classical.choice, Quot.sound]

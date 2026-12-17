@@ -1,0 +1,8 @@
+'QBwK.round_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.rounding_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.deficit_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.width_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.budget_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.regret_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.rounding_hyps_sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QBwK.greedy_needed' depends on axioms: [propext, Classical.choice, Quot.sound]

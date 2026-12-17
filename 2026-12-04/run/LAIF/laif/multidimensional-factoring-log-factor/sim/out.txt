@@ -1,0 +1,9 @@
+A=1: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 51
+A=10: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 57
+A=1000: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 68
+A=1e+06: 2A (d^2+21d)^3 e^(-10.5d) <= e^(-10d) for all checked d >= 84
+e^{d^2} 30^{d/2} e^{-5d^2} <= d^{-2d} for 2 <= d < 5000
+n=1024: product cost old/new divided by log2 d = 49.3
+n=4096: product cost old/new divided by log2 d = 47.9
+n=16384: product cost old/new divided by log2 d = 46.7
+n=65536: product cost old/new divided by log2 d = 45.7

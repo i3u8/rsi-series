@@ -1,0 +1,7 @@
+$ cd hf && python examples/reproduce_pilot.py | grep -A9 "Qwen vs GPT-5.6-sol" | grep -v "k=10\|k=50"
+== C: Qwen vs GPT-5.6-sol units 20 oracle picks alt in 11
+  default            score  42.34 regret 15.73 tokens   3582.9 $/1k   0.000 wrong 
+  alt                score  53.47 regret  4.61 tokens   1946.5 $/1k   8.323 wrong 
+  oracle             score  58.07 regret  0.00 tokens   2787.9 $/1k   4.895 wrong 
+  pilot k=20 d=0     score  57.39 regret  0.68 tokens   2967.2 $/1k   5.310 wrong 10.2
+  pilot k=20 d=5     score  57.27 regret  0.80 tokens   3138.2 $/1k   4.385 wrong 11.6

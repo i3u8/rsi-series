@@ -1,0 +1,10 @@
+name = "ReservoirMem"
+defaultTargets = ["ReservoirMem"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ReservoirMem"

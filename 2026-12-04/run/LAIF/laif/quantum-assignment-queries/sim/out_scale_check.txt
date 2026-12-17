@@ -1,0 +1,6 @@
+n 6 C 3 ok
+n 13 C 6 ok
+n 24 C 8 ok
+n 40 C 12 ok
+all 144 instances passed
+exit 0

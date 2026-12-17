@@ -1,0 +1,37 @@
+H The ShinkaEvolve Port
+ The port runs ShinkaEvolve 0.0.7 with two islands, an archive of 40 programs, and diff, full and crossover patches, in two configurations. The default configuration of 0.0.7 makes no meta-recommendation or novelty-check calls. Ours switches both on, as the published method describes, and they take a quarter of its tokens. Both use one model, replace the unavailable embedding model with hashed code embeddings, and write their seed program in a repair chain inside the same budget, which on one problem took 279k of 618k tokens. In the default configuration a tested program takes 25.9k tokens, inspiration programs fill 46% of a mutation prompt, and 20% of mutation calls yield no tested program.
+ The OpenEvolve port runs OpenEvolve 0.4.1 at its documented default configuration, with five islands, MAP-Elites on complexity and diversity, diff-based evolution and four parallel evaluations. Its calls reach the model through a local endpoint that charges the ledger and refuses calls once the budget is spent, and every candidate is recorded when OpenEvolve adds it to its database. It deviates from the defaults in six ways. It uses one model in place of an ensemble, an output cap of 16,384 tokens in place of 4,096 and a request timeout of 900 seconds. It sends no top-p because the model rejects it together with a temperature, limits code to 100,000 characters, and passes the task description as its system message. Its seed comes from the same repair chain as the ShinkaEvolve port. AB-MCTS-A runs through Sakana AI’s TreeQuest library at its defaults with two expansions at a time. Expanding the root writes a fresh program, expanding a node refines its program with its feedback, and a node scores the rank of its program among the valid programs of the run, zero for an invalid one.
+ Appendix I Earlier ALE-Bench Batches
+ Table 7 gives the three ALE-Bench batches of the submitted version, which all let the search see 50 public cases and score under our judge. Every search ran three times, Prog. counts programs per problem, and the port runs in ShinkaEvolve’s default configuration (defaults) or with its recommendation and novelty calls on (ours). The lower block pairs FlashEvolve with the named search of the same batch, with  \Delta  and W/T/L computed before rounding, and official rules replace our judge in the rows that name them. Only the third batch’s contrasts were pre-registered. An asterisk marks a Holm-adjusted  p  below 0.05 within the batch, or  p  below 0.05 for a pre-registered primary or official-rules contrast. The dagger and double dagger count zeros on toyota2023summer-final as in Table 1. In these batches FlashEvolve leads the port by 162 to 241 points and best-of-N by 136 to 156, while its lead over sequential refinement is 5 points. We also ran FlashEvolve and its variant without early stopping up to 1.8M tokens per problem on the Lite subset, three runs each in one batch (Table 8). From 600k to 1.8M tokens FlashEvolve gains 115 points and the variant 96 points. At 1.8M the lead of FlashEvolve over the variant is 70 points without being separated, and most of it comes from the three Lite problems we used during development. Both searches keep gaining at a similar rate, so most of the return on a larger budget comes from further refinement, which the two searches share.
+ Search Score Prog.  \Delta  W/T/L
+ Third batch, pre-registered
+ Port, defaults 1450  \pm 85 26  +162^{*}  32/0/8
+ official rules
+  +143^{*}  29/1/10
+ Port, ours 1392  \pm 29 20  +220^{*}  35/0/5
+ Best-of-N 1456  \pm 15 95  +156^{*}  30/0/10
+ FlashEvolve‡ 1612  \pm 62 39
+ First batch
+ Port, ours 1427  \pm 66 19  +241  32/0/8
+ official rules
+  +202  31/0/9
+ FlashEvolve 1668  \pm 20 40
+ w/o e.s. 1654  \pm 16 38
+ Second batch
+ Best-of-N 1491  \pm 26 95  +136  30/0/10
+ Sequential refinement 1622  \pm 11 35  +5^{*}  28/0/12
+ AIDE 1582  \pm 51 45
+ FlashEvolve† 1626  \pm 48 40
+ w/o e.s. 1648  \pm 39 38
+ w/o e.s. or notes 1684  \pm 23 41
+ w/o restarts 1665  \pm 37 38
+ w/o patience 1626  \pm 25 39
+ Table 7: The three batches of the submitted version. ALE-Bench, 40 problems, Claude Sonnet 4.6, 600k tokens, 50 public cases, our judge unless official rules are named.  \Delta  and W/T/L compare FlashEvolve with the search of the row, shading marks the best two scores per batch, and e.s. is early stopping.
+ Search 150k 300k 600k 1.2M 1.8M
+ W/o early stopping 1395 1453 1506 1547 1602
+ FlashEvolve 1407 1508 1557 1602 1672
+ Table 8: ALE-Bench Lite performance under our judge by token budget, three runs per search in one batch.
+ Appendix J Results without toyota2023summer-final
+ On the problem toyota2023summer-final some runs of FlashEvolve score zero because none of their programs passes a public case within the budget. Its three runs scored 1727, 1815 and 1884 in the first batch, and all three scored zero in the second. Two of three scored zero in the third batch, in the fourth batch with five cases and in the fifth batch, while all three runs of the fourth batch with 50 cases passed public cases. Best-of-N scored zero in all three runs of the third and fourth batches (Table 9).
+ We re-ran the 3,779 programs that the first three batches wrote for this problem on its 50 public cases. Every model call returned a program, 4.8% of the programs failed to compile and 14.9% passed every case. Most of the rest failed every case, 52.5% with wrong answers, 21.0% with run-time errors and 3.8% by exceeding the time limit. The model can write a valid program for this problem, and the failure lies in the search. In all nine runs of FlashEvolve that scored zero, the first program that the run kept as its best passed no public case. Programs that pass no case tie, and this program stayed the best. Every attempt from the best program started from it, and the patience of two turns in Eq. 7 stopped each of these attempts after two turns. We wrote this cause down before reading the logs of the failing runs. Sequential refinement never cuts its chain, and 46% of its programs on this problem were valid in the second batch, against none of the 198 programs of FlashEvolve. Building on the best program only after it passes a public case gave a valid program in two of three runs of the fourth batch with 50 cases, where plain FlashEvolve found one in all three runs. This change does not settle the problem.
+ Table 10 repeats the contrasts of FlashEvolve on all 40 problems and on the 39 others, and we report the subset without a test. Each value is the mean over problems of the difference between seed-averaged scores, which the reports of the first three batches round to integers. Therefore those values on all 40 problems can differ from the main text by a few tenths. In the fourth batch the lead over the port rises from 140 to 157 points without the problem. The lead over best-of-N falls from 116 to 103 because best-of-N also scored zero there, and the difference to independent refinement moves from  -18  to  +3 . In the 

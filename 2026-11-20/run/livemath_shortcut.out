@@ -1,0 +1,12 @@
+train questions= 36  with_option= 22  option_is_answer= 22
+val   questions= 35  with_option= 17  option_is_answer= 17
+test  questions=106  with_option= 46  option_is_answer= 46
+total questions=177  with_option=85  option_is_answer=85
+test: rule 'pick the stronger-result option when present' answers 46/106 = 43.4% correct without reading the math
+example id: 202512:35 paper: http://arxiv.org/abs/2512.08840v1
+  A: 'One of the remaining options is correct, but a stronger result can be proven.'
+  B: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  C: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  D: 'For every \\(R>0\\) and every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\'
+  E: 'For every small \\(\\epsilon>0\\) there exists \\(\\delta>0\\) such that, if \\(\\psi_0\\in\\mathcal'
+  correct: A

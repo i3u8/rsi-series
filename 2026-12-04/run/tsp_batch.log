@@ -1,0 +1,8 @@
+seed 1111 start 10:20:53
+11:30:06 eax_pop100 {"valid":true,"cities":28268,"length":72610}
+11:30:06 improve_glm {"valid":true,"cities":28268,"length":72607}
+11:30:06 improve_kimi {"valid":true,"cities":28268,"length":72610}
+11:30:06 improve_gpt {"valid":true,"cities":28268,"length":72611}
+11:30:06 eax_pop300 {"valid":true,"cities":28268,"length":72607}
+11:30:06 improve_deepseek {"valid":true,"cities":28268,"length":72610}
+ALLDONE

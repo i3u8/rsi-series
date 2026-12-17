@@ -1,0 +1,7 @@
+'LightCompetition.finite_zeros_of_analytic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.finite_coexisting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.finite_coexisting_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.not_finite_of_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.finite_coexisting_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.hierarchy_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LightCompetition.log_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]

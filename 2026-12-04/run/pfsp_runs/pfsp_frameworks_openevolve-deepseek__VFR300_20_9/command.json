@@ -1,0 +1,12 @@
+[
+  "/usr/bin/python3",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/solvers/pfsp/frameworks/openevolve-deepseek/solver.py",
+  "--instance",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/pfsp/test/data/VFR300_20_9_Gap.txt",
+  "--output",
+  "/workspace/rsi-series/2026-12-04/run/pfsp_runs/pfsp_frameworks_openevolve-deepseek__VFR300_20_9/solution",
+  "--time-limit",
+  "360",
+  "--seed",
+  "185684911"
+]

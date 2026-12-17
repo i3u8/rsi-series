@@ -1,0 +1,17 @@
+[
+  "/workspace/rsi-series/2026-12-04/run/.venv/bin/python3",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/tsp/runtime/run_eax.py",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/solvers/tsp/improve/gpt",
+  "--instance",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/tsp/test/data/irx28268.tsp",
+  "--output",
+  "/workspace/rsi-series/2026-12-04/run/tsp_runs/improve_gpt/solution",
+  "--time-limit",
+  "3600",
+  "--seed",
+  "1111",
+  "--max-restarts",
+  "10",
+  "--metadata",
+  "/workspace/rsi-series/2026-12-04/run/tsp_runs/improve_gpt/metadata.json"
+]

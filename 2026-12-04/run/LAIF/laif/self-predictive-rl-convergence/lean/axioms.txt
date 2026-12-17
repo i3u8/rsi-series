@@ -1,0 +1,46 @@
+guard: rss_kb=112 free=81% swap_used=1500.25M
+guard: rss_kb=174240 free=81% swap_used=1500.25M
+guard: rss_kb=874608 free=81% swap_used=1500.25M
+guard: rss_kb=1001856 free=81% swap_used=1500.25M
+guard: rss_kb=1170608 free=78% swap_used=1500.25M
+guard: rss_kb=1469248 free=78% swap_used=1500.25M
+guard: rss_kb=1619184 free=77% swap_used=1500.25M
+guard: rss_kb=1682192 free=77% swap_used=1500.25M
+guard: rss_kb=1797472 free=77% swap_used=1500.25M
+guard: rss_kb=3391168 free=77% swap_used=1500.25M
+'SelfPred.Qm_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.Gm_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.qdot_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.tangent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.G_posSemidef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.crit_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.conj_deriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.HasMatDeriv.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.eq_of_hasMatDeriv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.conj_repr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.norm_sq_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.stiefel_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.stiefel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.hasMatDeriv_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.pred_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.eig_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.eig_abs_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.abs_det_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.limit_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.limit_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.turn_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.turn_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.turn_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.change_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.not_local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.trace_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_eig_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_le_of_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sortedEig_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.sum_eig_fun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.trace_eq_sum_sorted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.exT_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.exQ_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelfPred.f_le_of_signs_content' depends on axioms: [propext, Classical.choice, Quot.sound]

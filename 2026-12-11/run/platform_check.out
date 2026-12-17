@@ -1,0 +1,11 @@
+metric777001  1dc77ad66f1f  DIFFERS from 72e10c5b15cf
+metric555001  1cfc7491ff66  DIFFERS from 64689d069d86
+mech          27d49b5f4fc6  same
+drawn7        f0257768d10d  same
+drawn11       807aedf53925  same
+drawn13       fea4aa90bfa0  same
+str7          d5b4a2708d08  same
+
+real	0m16.241s
+user	0m16.280s
+sys	0m0.693s

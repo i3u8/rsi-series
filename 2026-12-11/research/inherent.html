@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Waiting for Gödel: Do Self-Improving Agents Improve at Improving? · inherent</title>
+
+<meta name="description" content="We test whether self-improving agents get better at improving.">
+
+<link rel="canonical" href="https://inherentlabs.ai/research/waiting-for-godel">
+<meta name="theme-color" content="#f5f3ee">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:site_name" content="inherent">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Waiting for Gödel: Do Self-Improving Agents Improve at Improving?">
+<meta property="og:description" content="We test whether self-improving agents get better at improving.">
+<meta property="og:url" content="https://inherentlabs.ai/research/waiting-for-godel">
+<meta property="og:image" content="https://inherentlabs.ai/research/og-godel-card-1200.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Waiting for Gödel: Do Self-Improving Agents Improve at Improving?">
+<meta property="article:published_time" content="2026-12-04">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Waiting for Gödel: Do Self-Improving Agents Improve at Improving?">
+<meta name="twitter:description" content="We test whether self-improving agents get better at improving.">
+<meta name="twitter:image" content="https://inherentlabs.ai/research/og-godel-card-1200.jpg">
+<meta name="twitter:image:alt" content="Waiting for Gödel: Do Self-Improving Agents Improve at Improving?">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=block" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+.logo-bar{opacity:1}
+.section-eyebrow{margin-left:0}
+.post-head{
+  position:relative;
+  min-height:100vh;
+  min-height:100dvh;
+  margin-bottom:calc(119px - 50vh);
+  margin-bottom:calc(119px - 50dvh);
+  display:flex;flex-direction:column;justify-content:center;
+  padding-top:90px;padding-bottom:300px;
+}
+.post-head h1{margin-bottom:20px;margin-left:-.045em}
+.post-date{
+  font-family:'F37 Britain Sans',system-ui,sans-serif;
+  font-size:14px;font-weight:400;
+  opacity:.6;
+  margin-bottom:96px;
+}
+.post-date sup{
+  font-size:.58em;line-height:0;
+  vertical-align:super;
+}
+h2{
+  font-family:'F37 Britain Sans',system-ui,sans-serif;
+  font-weight:500;letter-spacing:0;
+  font-size:21px;line-height:1.32;margin-bottom:24px;
+}
+
+section{padding:34px 0}
+figcaption{font-size:16px;line-height:1.55;margin-top:40px}
+figure{margin:48px 0}
+figure video{width:100%;height:auto;display:block;border-radius:2px}
+/* figures are exported on white: multiply drops the white into the page colour */
+figure{background:#f5f3ee}
+figure img,figure video{mix-blend-mode:multiply;border-radius:0}
+/* no words split across lines */
+main p,figcaption{-webkit-hyphens:manual;hyphens:manual}
+section > :first-child{margin-top:0}
+section > :last-child{margin-bottom:0}
+
+.post-cta{padding:62px 0 92px}
+.tight-caption figcaption{margin-top:calc(40px - 11.5%)}
+.paper-link{
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  font-family:'EB Garamond',Georgia,serif;
+  font-size:20px;font-weight:500;font-style:italic;line-height:1.4;
+  text-decoration:none;
+  color:#1F5C35;
+  border-top:1.5px solid rgba(31,92,53,.075);
+  border-bottom:1.5px solid rgba(31,92,53,.075);
+  padding:15px 0;
+  transition:border-color .25s ease;
+}
+.paper-link .arrow{
+  font-family:'Cabin',system-ui,sans-serif;
+  font-size:16px;font-style:normal;opacity:.45;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.paper-link:hover{border-color:rgba(31,92,53,.3)}
+.paper-link:hover .arrow{opacity:.9;transform:translate(3px,-3px)}
+
+@media (max-width:560px){
+  .post-head{padding-top:76px;padding-bottom:220px;margin-bottom:calc(128px - 50dvh)}
+  .post-head h1{margin-bottom:16px}
+  .post-date{font-size:13px;margin-bottom:72px}
+  .paper-link{font-size:18px;padding:13px 0}
+  h2{font-size:19px;margin-bottom:19px}
+  section{padding:22px 0}
+  .post-cta{padding:50px 0 68px}
+  figure{margin:36px 0}
+  figcaption{font-size:15px}
+}
+</style>
+
+<style>
+.logo-bar{opacity:1!important;pointer-events:auto!important}
+.staging{position:fixed;right:12px;bottom:12px;
+  z-index:99;font:12px/1 'Cabin',system-ui,sans-serif;letter-spacing:.08em;
+  text-transform:uppercase;background:#1F5C35;color:#f5f3ee;
+  padding:8px 14px;border-radius:2px;opacity:.85}
+.staging a{color:inherit}
+.site-foot{padding:88px 0 40px;font-family:'Cabin',system-ui,sans-serif;
+  font-size:15px;line-height:1.9}
+.site-foot p{margin:0;font-size:14px!important;line-height:1.8!important;font-family:'Cabin',system-ui,sans-serif!important}
+.site-foot p span{opacity:.55}
+.site-foot .fineprint{margin-top:18px}
+.latest{margin-top:56px;width:min(560px,100%);text-align:left}
+.latest .label{font-family:'Cabin',system-ui,sans-serif;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;opacity:.4;margin-bottom:6px}
+.latest a{display:block;text-decoration:none;color:inherit;padding:14px 0;
+  border-top:1.5px solid rgba(31,92,53,.075)}
+.latest a:last-child{border-bottom:1.5px solid rgba(31,92,53,.075)}
+.latest .d{font-size:13px;opacity:.6}
+.latest .t{font-family:'EB Garamond',Georgia,serif;font-size:21px;
+  line-height:1.3;font-weight:500}
+.latest .d sup{font-size:.58em}
+#docs-branches{display:none!important}
+@media (max-width:560px){
+  .logo-bar .logo-name{display:none}
+  .logo-bar nav{gap:14px}
+  .logo-bar nav a{font-size:13px}
+  .staging{bottom:auto;top:auto;bottom:10px;font-size:10px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+<div class="logo-bar" id="logoBar">
+  <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;pointer-events:auto" aria-label="Back to home">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+      <circle cx="50" cy="54" r="40"/>
+      <circle cx="50" cy="68" r="26"/>
+      <circle cx="50" cy="81" r="13"/>
+      <line x1="50" y1="14" x2="50" y2="94"/>
+    </svg>
+    <span class="logo-name">inherent</span>
+  </a>
+  <nav><a href="/#manifesto">Manifesto</a><a href="/research/">Research</a><a href="/news/">News</a><a href="https://jobs.ashbyhq.com/inherent" target="_blank" rel="noopener">Careers</a></nav>
+</div>
+
+<main>
+
+  <section class="post-head">
+    <div class="section-eyebrow">Research</div>
+    <h1>Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</h1>
+
+    <div class="post-date">4<sup>th</sup> December 2026</div>
+
+    <a class="paper-link" href="https://arxiv.org/pdf/2612.06167v1" target="_blank" rel="noopener"><span>Read the paper</span><span class="arrow">&#8599;</span></a>
+
+  </section>
+<section class="reveal">
+<p>Recursive self-improvement (RSI) is a feedback loop in which improvements to an AI system make it better at producing further improvements. RSI could dramatically increase the pace of AI progress, posing challenges for oversight and control. As AI systems are increasingly used to build their own successors, effectively measuring RSI has become an urgent priority.</p>
+<p>Existing evaluations focus on testing whether an AI system can self-improve. But measuring RSI requires isolating whether an AI system can improve at improving itself. We propose a method for measuring the strength of this feedback mechanism directly.</p>
+</section>
+<section class="reveal">
+<h2>Measure the mechanism</h2>
+<p>One possible indicator of RSI is accelerating benchmark performance gains. As AI systems improve at self-improving, they may produce larger performance jumps per unit time. Yet this trajectory is neither necessary nor sufficient evidence for RSI. Shrinking headroom on benchmarks can hide better improvers, while shifting opportunities for improvement can produce acceleration without improved improvement capabilities.</p>
+<p>Composite benchmarks have similar limitations. AI systems can improve rapidly at tasks with verifiable rewards, but struggle to choose promising research directions or interpret inconclusive results. If these skills are critical to RSI, task performance increases while bottlenecks remain.</p>
+<p>These shortcomings matter for safety. AI systems may be improving at self-improving, while the trajectory shows no acceleration. Identifying and de-risking RSI in controlled settings before it takes hold &lsquo;in the wild&rsquo; will be critical to avoid loss of control. We therefore need methods that measure the underlying feedback mechanism directly.</p>
+</section>
+<section class="reveal">
+<h2>Separating the editor from the target</h2>
+<p>Measuring RSI is difficult because every self-modification affects both the agent making the improvement and the target being improved. Performance gains therefore reflect shifts both in the agent&rsquo;s improvement abilities and in the opportunities for improvement the target permits.</p>
+<p>We propose a method that separates these effects, comparing agents as improvers of the same target agents under matched budgets. The difference in gains they achieve is the <em>editor advantage</em>, which isolates improvements in improvement from standalone benchmark gains.</p>
+<figure>
+<video src="/research/figures/godel-editor-advantage.mp4" poster="/research/figures/godel-editor-advantage-poster.png" autoplay muted loop playsinline preload="auto" aria-label="Animated diagram: Agent 1 edits itself to produce Agent 2; Agent 1 and Agent 2 then each edit Agent 1, and the difference in reward between the results is the editor advantage."></video>
+<figcaption><b>Editor advantage compares two editors on the same target.</b> The initial and an evolved editor each edit the same target agent with the same budget. Editor advantage is the difference between their reward gains.</figcaption>
+</figure>
+<p>During agent generation, we select for agents that are better at both solving tasks and self-improving. We then compare how well the most promising evolved agent and the initial agent can improve fixed targets.</p>
+</section>
+<section class="reveal">
+<h2>Better agents are not better improvers</h2>
+<p>We use our method to assess self-modification of agent harnesses across five models (Claude Opus 5.5, Claude Sonnet 5.5, Kimi K3.1 Pro, Kimi K3, GLM 5.3 Flash) and three benchmarks (Terminal Bench 2.0, ARC-AGI-3, Polyglot). Self-modification works: every model evaluated ultimately produces a better agent with stronger task performance.</p>
+<figure>
+<img src="/research/figures/godel-models-improve.png" alt="Best validation score so far over the generation budget for five models.">
+<figcaption><b>Every model improves its agent.</b> Best validation score across agent generation for each model and benchmark. Stronger models reach higher scores and produce better edits.</figcaption>
+</figure>
+<p>However, in our experiments, better agents are not reliably better at self-improvement. When comparing the evolved and initial agents&rsquo; ability to edit the same targets, we find that the evolved agents have limited <em>editor advantage</em>. This holds even when we explicitly select for editing ability.</p>
+<figure>
+<img src="/research/figures/godel-task-vs-editor.png" alt="Task gain and editor advantage per benchmark for Claude Opus 5.5.">
+<figcaption><b>Evolved agents solve tasks better but are not reliably better editors, as evidenced by small editor advantages.</b> Results from Claude Opus 5.5 experiments; similar results hold for other models.</figcaption>
+</figure>
+<p>Evolved agents do, however, gain token efficiency: they achieve similar reward gain to their predecessors while using fewer tokens per edit. Taken together, the results suggest that stronger base models improve which improvements an agent chooses, while evolved harnesses mainly streamline how the improvements are carried out.</p>
+<figure>
+<img src="/research/figures/godel-tokens.png" alt="Generated tokens per edit for the initial and evolved editors.">
+<figcaption><b>Evolved editors generate fewer tokens per edit than the initial editors.</b> Shown for Claude Opus 5.5; most other models follow the same trend.</figcaption>
+</figure>
+<p>This result matches recent findings that for more capable base models, simple agent harnesses can match more elaborate workflows. The efficiency gain nonetheless matters: cheaper edits enable more tries, given a fixed budget.</p>
+</section>
+<section class="reveal">
+<h2>Reviewing prior results</h2>
+<p>How does this compare to prior results? <a href="https://arxiv.org/abs/2603.19461" target="_blank" rel="noopener">Hyperagents</a> report that a self-modifying agent gets better at editing, compared to a fixed editor. We reproduce this gap but find it is sensitive to a small change in the fixed editor&rsquo;s prompt: once we add a sentence stating where evaluation logs are stored, the performance gap largely disappears.</p>
+<figure>
+<img src="/research/figures/godel-hyperagents-prompts.png" alt="Best joint score by generation for full Hyperagents and a fixed-editor ablation under three starting prompts.">
+<figcaption><b>Small prompt changes shrink the Hyperagents gap.</b> Hyperagents vs its fixed-editor ablation when the fixed editor gets (a) the original prompt, (b) one added sentence saying where evaluation logs are stored, (c) that sentence plus a more explicitly stated self-improvement objective.</figcaption>
+</figure>
+</section>
+<section class="reveal">
+<h2>Future directions</h2>
+<p>What an agent can modify defines the &ldquo;laws of physics&rdquo; of its world. For this research, we let agents edit their harnesses, while holding base models fixed, but the same method can be used to assess additional degrees of freedom. Agents could ultimately direct their own training, and their action space could eventually encompass hardware design, or whole organisations in which humans and agents improve each other. Whether broader affordances would let current models produce robustly better improvers is an open question.</p>
+<p>We hope our method provides a blueprint for RSI evaluations that can be run under controlled conditions prior to deployment. If you are interested in collaborating, <a href="mailto:curious@inherentlaboratories.com">get in touch</a>.</p>
+</section>
+<div class="post-cta reveal">
+    <a class="paper-link" href="https://arxiv.org/pdf/2612.06167v1" target="_blank" rel="noopener"><span>Read the paper</span><span class="arrow">&#8599;</span></a>
+  </div>
+
+  <footer class="site-foot"><p class="fineprint">&copy; 2026 Inherent Laboratories &middot; <a href="/privacy">Privacy</a> &middot; <a href="mailto:media@inherentlaboratories.com">Media</a> &middot; <a href="mailto:curious@inherentlaboratories.com">Contact</a></p></footer>
+
+</main>
+
+<script src="/assets/site.js?v=2"></script>
+<script>
+(function(){
+  var opts=['fine','currents','fractal'],current=null,pending=false;
+  function paint(){
+    pending=false;
+    var bg=document.getElementById('bg');
+    if(bg)bg.style.opacity=(0.62*Math.max(0,1-window.scrollY/(window.innerHeight*0.16))).toFixed(3);
+  }
+  function onScroll(){if(pending)return;pending=true;requestAnimationFrame(paint)}
+  function load(name){
+    current=name;
+    var old=document.getElementById('bg');
+    if(old){var fresh=document.createElement('canvas');fresh.id='bg';old.parentNode.replaceChild(fresh,old);}
+    var s=document.createElement('script');
+    s.src='/backgrounds/_engines/'+name+'.js?t='+Date.now();
+    // Re-registered after each engine so this fade runs last and wins the frame.
+    s.onload=function(){window.removeEventListener('scroll',onScroll);window.addEventListener('scroll',onScroll,{passive:true});paint()};
+    document.body.appendChild(s);
+  }
+  load(opts[Math.floor(Math.random()*opts.length)]);
+  var swapped=false;
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>window.innerHeight*0.85){
+      if(!swapped){swapped=true;var o=opts.filter(function(x){return x!==current});load(o[Math.floor(Math.random()*o.length)]);}
+    }else swapped=false;
+  },{passive:true});
+  window.addEventListener('resize',paint,{passive:true});
+})();
+</script>
+</body>
+</html>

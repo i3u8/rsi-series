@@ -1,0 +1,53 @@
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +609
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 609, reused 120, downloaded 0, added 0
+Progress: resolved 609, reused 348, downloaded 0, added 0
+Progress: resolved 609, reused 516, downloaded 0, added 0
+Progress: resolved 609, reused 609, downloaded 0, added 609, done
+
+dependencies:
++ @astrojs/check 0.9.10
++ @astrojs/markdown-remark 7.3.1
++ @astrojs/mdx 8.0.2
++ @astrojs/rss 4.0.19
++ @astrojs/sitemap 3.7.4
++ @fontsource/inter 5.3.0
++ @fontsource/jetbrains-mono 5.3.0
++ @fontsource/sora 5.3.0
++ @octokit/rest 22.0.1
++ @types/bcryptjs 3.0.0
++ @types/jsonwebtoken 9.0.10
++ animejs 4.5.0
++ astro 7.3.4
++ astro-robots-txt 1.0.0
++ bcryptjs 3.0.3
++ jsonwebtoken 9.0.3
++ postcss 8.5.28
++ postcss-selector-parser 7.1.6
++ sharp 0.35.4
++ tailwindcss 3.4.19
++ typescript 5.9.3
+
+devDependencies:
++ @playwright/test 1.63.0
++ @testing-library/jest-dom 6.9.1
++ @vitest/coverage-v8 5.0.1
++ @vitest/ui 5.0.1
++ autoprefixer 10.6.1
++ github-slugger 2.0.0
++ happy-dom 20.14.5
++ katex 0.16.47
++ rehype-katex 7.0.1
++ remark-math 6.0.0
++ vitest 5.0.1
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild@0.28.2.                                     │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+Done in 4.5s using pnpm v10.28.2

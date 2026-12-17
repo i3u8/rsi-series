@@ -1,0 +1,9 @@
+random observables: d = 128, M = 4, sampled kappa >= 1.735, max ||O_i||_HS = 11.3; unbiased, moment bound ok
+  gamma = 0.01: error 0.1297 (combination), 0.4976 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 1.74
+  gamma = 0.02: error 0.1989 (combination), 0.8713 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 1.45
+  gamma = 0.05: error 0.3490 (combination), 1.7682 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 1.16
+anticommuting Paulis: d = 32, M = 10, sampled kappa >= 1.000, max ||O_i||_HS = 5.7; unbiased, moment bound ok
+  gamma = 0.01: error 0.1721 (combination), 0.3846 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 2.54
+  gamma = 0.02: error 0.2785 (combination), 0.5749 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 2.23
+  gamma = 0.05: error 0.5457 (combination), 1.0414 (classical shadows); error/(gamma sqrt(M ln(1/gamma)) kappa) = 1.99
+robust checks: ok

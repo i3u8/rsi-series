@@ -1,0 +1,13 @@
+name = "ShadowInversion"
+defaultTargets = ["ShadowInversion"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ShadowInversion"
+
+[[lean_lib]]
+name = "ShadowInversionAxioms"

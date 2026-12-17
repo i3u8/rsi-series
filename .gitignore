@@ -1,0 +1,11 @@
+.venv/
+venv/
+.venv-tools/
+uvcache/
+uvpy/
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+.env
+*.tar.gz

@@ -1,0 +1,13 @@
+d=3 n=2: |Z_H2 - exact| at S = 1e4, 1.6e5: 0.0314, 0.0065
+d=5 n=2: |Z_H2 - exact| at S = 1e4, 1.6e5: 0.0331, 0.0104
+d=3 n=3: |Z_H2 - exact| at S = 1e4, 1.6e5: 0.1223, 0.0275
+d=4 n=3: |Z_H2 - exact| at S = 1e4, 1.6e5: 0.1463, 0.0365
+d=3 n=2: exact lambda_max(Z_H2) = 0.7500 <= 0.7500
+d=4 n=2: exact lambda_max(Z_H2) = 0.6000 <= 0.6000
+d=6 n=2: exact lambda_max(Z_H2) = 0.4286 <= 0.4286
+d=10 n=2: exact lambda_max(Z_H2) = 0.2727 <= 0.2727
+d=6 n=3: exact lambda_max(Z_H2) = 0.9286 <= 0.9714
+d=8 n=3: exact lambda_max(Z_H2) = 0.7778 <= 0.8413
+d=3 n=2: sampled lambda_max(Z_1H) = 0.7582, exact 3/(d+1) = 0.7500, bound 2.0000
+d=5 n=2: sampled lambda_max(Z_1H) = 0.5127, exact 3/(d+1) = 0.5000, bound 1.1667
+parallel checks passed

@@ -1,0 +1,10 @@
+name = "ChanCert"
+defaultTargets = ["ChanCert"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "ChanCert"

@@ -1,0 +1,19 @@
+ analysis/review002-arms.json        |  1426 ++---
+ analysis/review002-arms10.json      |  1182 ++--
+ analysis/review002-limits.json      |   390 +-
+ analysis/review002-rejudged.json    |    96 +-
+ analysis/review002-replication.json |   906 +--
+ analysis/review002-second-draw.json |  1446 ++---
+ analysis/review002-truth.json       | 10020 +++++++++++++++++-----------------
+ paper/table-arms.tex                |    38 +-
+ paper/table-arms10.tex              |    40 +-
+ paper/table-rejudged.tex            |    28 +-
+ paper/table-second-draw.tex         |    40 +-
+ paper/table-ten-pools.tex           |    58 +-
+ paper/table-ten-seeds.tex           |    44 +-
+ paper/table-truth.tex               |    36 +-
+ 14 files changed, 7875 insertions(+), 7875 deletions(-)
+
+real	0m16.637s
+user	0m16.734s
+sys	0m4.898s

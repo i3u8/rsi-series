@@ -1,0 +1,133 @@
+**The short answer:** this week's three most useful papers all do the accounting of a self-improvement loop. A token-fair study led by Rutgers puts every model call on one ledger. On 40 ALE-Bench problems at 600k tokens each, search that keeps refining one program beats a ShinkaEvolve-style archive by 140 points and OpenEvolve by about 200. The archive makes each tested program more expensive, and each program buys less. [1] A SUSTech study gives mature human-written solvers to coding agents such as Codex and Kimi-code. On PFSP the agents add real search mechanisms. On TSP, the best edit is only as good as a change of the population from 300 to 100. [2] BranchCert, led by HKUST, prices the acceptance step. It reaches a verdict after reading 19.4% of the score table and is never wrong. On the same records, a three-task minibatch gate accepts a non-qualifying candidate 57.8% of the time. [3] The second and third papers publish code and data, and the reruns below use them.
+
+| | What is being improved | Who accepts it | Is the progress real |
+| --- | --- | --- | --- |
+| Is Evolution Worth Its Tokens? (arXiv:2611.40326, Nov 30) | Not the model, but how one token budget is spent: fresh programs, archive evolution, or repeated refinement | Hidden test cases under each benchmark's official scoring, with predictions filed before each batch | The refinement lead holds on ALE-Bench. Against best-of-N it does not separate on CO-Bench or on new contests |
+| How Good Are Coding Agents at AAD? (arXiv:2611.36339, Nov 26) | A coding agent picks where to edit a whole solver | Frozen programs rerun on unseen larger instances | Real mechanism changes on PFSP. On TSP the big gain is mostly a parameter |
+| BranchCert (arXiv:2611.41181, Nov 30) | Not the search, but how a round decides to keep a candidate | Anytime-valid confidence sequences, judged against the complete score table | The savings are real. It only answers "better on these tasks?", not whether the tasks have shortcuts |
+
+If you run AlphaEvolve-style or OpenEvolve-style program search, you can use four things from this week now:
+
+1. Count the budget in tokens, including calls that do not write a program. Then divide: tokens per tested program, and score gained per program.
+2. Run a cheap control first: refinement from the problem statement that carries only the best program and the latest failed attempt. If the archive cannot beat it, the archive has not paid for itself.
+3. Before you report a gain on a mature solver, tune its key parameters as a control, and read the lines the agent changed.
+4. Do not decide keep-or-discard on a three-task minibatch. Use a test that shares the parent's row, reads tasks in a random order, and can stop at any time.
+
+The [self-evolving agents survey](/blog/self-evolving-agents-survey-2026/) on this site argues that archives plus search beat hill climbing, based on DGM and AlphaEvolve. This week adds a condition: price the comparison in tokens. [Issue 1](/blog/agent-evolution-resolution-hypothesis-elite/) and [issue 2](/blog/self-evolving-skills-stall-sealed-judge/) were about unreliable acceptance. This issue is about what search is worth, and how much acceptance can save.
+
+## One token budget, three ways to spend it
+
+In program search, a model writes a program, runs it on public cases, reads the score and the errors, and edits. FunSearch, AlphaEvolve, OpenEvolve, and ShinkaEvolve wrap that loop in a program archive. Every edit prompt carries the parent program plus a few "inspiration" programs from the archive.
+
+These systems report budgets in generations, hours, or dollars, and none of the systems that the authors compare reports tokens. [1] The paper keeps one ledger per problem with the input, output, and reasoning tokens of every call, including calls that never produce a program, such as notes or novelty checks. Each program is stamped with the tokens spent when it returned. One run can then be read at any smaller budget, and it gives the token price of a tested program: the budget divided by the programs tested within it.
+
+{{L36}}
+
+{{L38}}
+
+Best-of-N writes a fresh program on every call. It tests 96 programs in 600k tokens and edits none of them. Archive evolution sends the parent and the inspiration programs with every prompt. In the authors' port of ShinkaEvolve at its defaults, inspiration programs fill almost half of each prompt, and 600k tokens test only 27 programs. [1] The paper's probe, FlashEvolve, has no archive. Each prompt carries at most two programs, the current best and the latest failed attempt, plus per-case status and errors. An attempt from the best program stops after two rounds without progress. If it sets no new high, the next attempt restarts and must try a different algorithm. These rules read only public results and need no extra model calls.
+
+OpenEvolve v0.4.1's default `PromptSampler`, with an archive of the seven PFSP solvers that Agentic-AAD publishes, assembles a prompt that contains all 7 code bodies in full: the parent, 3 top programs, 2 diverse programs, and the inspirations. This takes no model call.
+
+{{L44}}
+
+{{L46}}
+
+That prompt is 17,278 tokens, and 63.1% of it is archive. [4] The share depends on length and configuration. The paper reports "almost half" on its ShinkaEvolve port. Either way, every archived program is reread, and paid for, on every call.
+
+## Results: more editing won, more sampling did not
+
+The preregistered fourth batch uses Claude Sonnet 4.6, 600k tokens per problem, ALE-Bench's 5 official public cases and official scoring, and 3 runs per search. FlashEvolve beats the ShinkaEvolve port by 140 points (27 wins of 40, Holm-corrected p = 0.002) and best-of-N by 116 (29 wins, p = 0.014). Independent refinement, where each attempt starts from the statement alone, is 158 and 133 points above the same two. In the fifth batch, a port of OpenEvolve v0.4.1 tests 26 programs per problem. Under the authors' judge it scores 194 points below FlashEvolve and 207 below independent refinement, and it loses on 35 and 36 of the 40 problems. [1]
+
+{{L54}}
+
+{{L56}}
+
+{{L58}}
+
+{{L60}}
+
+Best-of-N tests the most programs and is not at the top. The archive port tests the fewest and is not at the top either. The top cluster is all refinement. The paper gives two reasons. The first is price: in the third batch the port spent 480k tokens on its first 20 programs, and FlashEvolve spent 298k. The second is yield: at 1.2M tokens the port tested 47 programs, more than the 39 that FlashEvolve tested within 600k, and it still scored 108 points lower. [1] So each archived program costs more and also brings less progress.
+
+The ablations point at refinement itself. No rule that FlashEvolve adds to independent refinement separates on its own. Starting from the best program leads by 41 points, inside the 47 points that five runs can resolve. Notes are adopted 39% to 54% of the time, and removing them does not lower the score. Feedback detail does matter for repair. Without per-case status and errors, the share of partly failing programs that the next turn makes fully valid falls from 52% to 36% for independent refinement, although final scores at 600k do not separate. [1]
+
+The authors state the limits plainly. Three matter most:
+
+- The lead over best-of-N separates only on ALE-Bench. It is 4.6 points on 36 CO-Bench problems and 2.3 points on 10 contests held after the model's knowledge cutoff, and neither separates. With GPT-5.2 or Gemini 3 Flash it does not separate on either model alone. Pooled over 84 problems from the three suites, it is 0.65 within-problem standard deviations.
+- Under official rules with 5 cases, the lead rests on the 10 problems used during development: 260 points there and 67 on the other 30 (p = 0.17).
+- The archive search is the authors' port of ShinkaEvolve v0.0.7 at its defaults, and it still gains 54 points from 600k to 1.2M tokens. ShinkaEvolve v0.0.8 shipped on November 13. The repository that the paper names, `WujiangXu/flashevolve`, returns 404, so FlashEvolve itself has not been rerun.
+
+The accurate claim is narrow. When tokens are priced and search starts cold from the statement, archive evolution has not shown that it is worth its price, and repeated refinement does at least as well. That does not refute AlphaEvolve's discoveries, which used much larger budgets and strong starting programs.
+
+## Coding agents that choose where to edit
+
+The second paper gives a general coding agent a solver codebase that people refined for years, with no fixed evolutionary procedure and no target function. The SUSTech team picked five combinatorial optimization problems: permutation flow shop scheduling (PFSP), the traveling salesman problem (TSP) on 21,215 to 47,608 cities, and the ROADEF/EURO 2018, 2020, and 2022 industrial challenges. The agents are Codex (GPT-6-Astra), Kimi-code (KIMI-K3), Zcode (GLM-5.3), and DeepSeek Harness (DeepSeek-V4-Flash). The controls are the fixed-procedure ReEvo and OpenEvolve, plus human reference solvers. [2]
+
+{{L78}}
+
+{{L80}}
+
+Acceptance here is clean. The agent gets the statement, training instances, and a checker. Its frozen program is rerun on larger held-out instances under a fixed time budget: 180 PFSP instances with 300 to 800 jobs, and 21 TSP instances, each run 10 times, an hour per TSP run. [2]
+
+On PFSP, the four agents bring the human iterated greedy (IG) solver from a mean held-out gap of 2.05% down to between 0.45% and 1.08%. With the same DeepSeek model, OpenEvolve reaches 0.91%, better than DeepSeek Harness at 1.08%. The three solvers written from scratch reach −0.46% to −0.22%, which beats the benchmark's fixed upper bounds. The paper reads the code. GPT combined adaptive destruction with late acceptance, and GLM changed neighborhood evaluation, intensification, perturbation, and the acceptance criterion together. These are mechanism changes. [2]
+
+TSP is different. The human GA-EAX solver uses a population of 300 and has a held-out mean gap of 2.24%. The four agents bring it down to between 0.014% and 0.073%, which looks like two orders of magnitude. The authors added one control: change the population from 300 to 100 and touch no code. That control reaches 0.014315%, slightly below the best agent, Kimi-code, at 0.014367%. [2]
+
+{{L88}}
+
+{{L90}}
+
+The runner `problems/tsp/runtime/run_eax.py` shows why. It sets the population for each agent's program. Kimi starts at 100 above 14,000 cities and, after each restart, raises it by the remaining time, up to 300. DeepSeek and GPT use 100. GLM keeps 300, but stops initialization when a tenth of the budget is gone and keeps the individuals already built, at least 40. Ignoring whitespace, the agents add 19 to 202 lines to the EAX C++ source, mostly in the entropy exponent of crossover scoring, stage switching, and restart limits. All four keep the EAX crossover itself. [2][5]
+
+@@TSP_PARAGRAPH@@
+
+@@PFSP_PARAGRAPH@@
+
+## Acceptance has a bill too: BranchCert
+
+The loop has a second bill. Every round, the candidates and the current program (the parent) are scored on a batch of tasks before the loop decides what to keep. Full evaluation is the safest and the most expensive. A minibatch is cheap and often wrong. GEPA's default compares parent and candidate on 3 tasks and accepts a candidate only if it is strictly better.
+
+BranchCert reads only part of the score table, but its verdict is valid whenever it stops. All candidates and the parent read tasks in one shared random order, so the parent's row is paid once and the tasks read form a uniform random sample. Confidence sequences for sampling without replacement bound each candidate's paired difference with the parent, and reading stops as soon as one interval decides. The verdict is one of three: accept a candidate, none better, or budget spent. The stronger variant, Σ+H, uses scores paid in earlier rounds to predict each candidate's difference on each task before the round starts, and it bets only on the residual. The prediction is fixed in advance, so the guarantee holds whatever its quality. A good prediction only means fewer reads. [3]
+
+On 6 chains in which Qwen3.5-9B rewrites its own system prompt, Σ+H decides every round after reading 19.4% of the score table on average, with no wrong verdict. The exact certificate, which bounds unread scores only by their extremes, reads 39.9%. The authors replay GEPA's rule with an added control minibatch. The three-task gate wrongly accepts in 57.8% of 384 runs, and 10-task and 30-task minibatches wrongly accept in 78.6% and 77.1%. GEPA's full pipeline never wrongly accepts. But in 40 of the 56 runs whose round holds a qualifying candidate, it returns "none better", because the minibatch rejected every qualifying candidate first. [3]
+
+{{L108}}
+
+{{L110}}
+
+In running loops the difference compounds. With 108,000 score cells per loop, the Σ+H loop reaches 92.4% on MATH. Full evaluation affords 4 rounds and reaches 86.5%. The three-task minibatch loop accepts 22 candidates, 18 of them non-qualifying, and ends below its initial prompt. In a stream of 135 SWE-bench Verified submissions ordered by date, the minibatch gate accepts a non-qualifying agent in 26.4% of runs, and the certificates make no wrong verdict in 8,704 runs. [3]
+
+The code and records are public and run on a CPU. The reproduction script matches all 18 groups of paper numbers and both physical re-executions of complete score tables. The minibatch-gate replay reproduces all 1,920 recorded runs in under a second. [3]
+
+{{L116}}
+
+{{L118}}
+
+The certificate answers one question: does this candidate beat the parent by the required margin on this pool of tasks? Last issue, SealedLoop's gate on the skill ledger still passed the LiveMath shortcut. BranchCert is the same: if the pool has a shortcut, it certifies that shortcut efficiently.
+
+## Other evidence from the same week
+
+Many papers this week put "recursive self-improvement" or "self-evolving" in the title or abstract, often on robotics, video, or 3D. These bear on the two bills:
+
+- **RSI-Atlas** (arXiv:2611.38294, Nov 27) finds 1,236 citation chains among 7,317 papers in which a later paper names a limit of an earlier one, and turns a link into a task with the later paper as the hidden reference. In a 20-task pilot, Codex with GPT-6-Astra beat the start on 12 tasks and Claude Code with Opus 5 on 10. Cost tasks succeeded in 16 of 18 submissions, quality tasks in 8 of 18. When the reference was more than 10% better than the start, 7 of 8 succeeded. When it was less than 4% better, none of 6 did. On the two chains with agent-run ablations, 3 of 12 improvements came with an ablation that contradicted the stated mechanism. [6] As with TSP, the metric rose and the explanation can still be wrong.
+- **TAME** (arXiv:2611.40416, Nov 30, Tulane) describes acceptance rules with four parts: per-category tolerance, an anchor, a margin on the mean, and the evaluation data. With no anchor, a Reasoning Gym prompt-editing loop lost a category at some deployed version in 13 of 30 runs while the mean rose, and the final version never showed it. With the start or the best-so-far as the anchor, this happened in none of 30. [7]
+- **Where self-evolving memory loses its gains** (arXiv:2611.39847, Nov 29, CASIA). Re-evaluating an unchanged system changes its set of failed questions, and at least half of accepted single-step gains fall inside that noise. Edits break questions they do not target, and repairs decline to the level of answer flips. Verified feedback, repair rounds, and paired acceptance add about 3 to 5 held-out points with much less run-to-run variation. [8]
+- **Self-Regression-Test** (arXiv:2611.36802, Nov 27) gives each skill a versioned regression suite synthesized from past trajectories. An edit that fails the suite is repaired or rolled back. Across four operators and three benchmarks, retained accuracy rises 8.3 to 11.4 points at a 0.8 to 1.5 point adaptation cost and about 14% overhead. [9]
+- **FantasticML** (arXiv:2612.03329, Dec 2) has 48 expert-verified frontier ML tasks, each with competing methods reproduced to the current state of the art. Frontier models beat the best human method on almost every task, but experts judged most methods broad rather than deep. [10]
+
+## Open questions from last issue
+
+SealedLoop is still at `ce76572`, and its training scripts are still "coming soon". The Which Failure repository added a citation file on November 30 (HEAD `7088cf4`), and arXiv posted its v2 on December 2. The Resolution Hypothesis still has no code, and ELITE is v1. TransHarness v2 (November 28) is mostly citations. The repeat count asked about last time is already in the v1 appendix: three DeepSWE v1.1 runs gained 0.0 to 6.2 points, 95% interval [−2.4, 8.8], which crosses zero. [11] SkillOpt-Lite main is still `4cb4eee`. OpenEvolve is still v0.4.1, and GEPA v0.1.4.
+
+## My take
+
+The survey on this site says that archives plus search beat hill climbing. I now add a condition. When tokens are priced, search starts cold, and the budget is a few hundred thousand tokens, no evidence shows that the archive is worth its price. The archive buys diversity, and every prompt pays for it. When the model already reads an error and fixes one spot well, that price uses up the gain. AlphaEvolve's long runs from strong programs are a different regime, and this week's evidence does not reach it.
+
+The second paper says to take a gain apart before you credit it. On TSP, two orders of magnitude turned out to be one parameter. The evaluation was not gamed, and the gain holds on held-out instances. The agent just did not design it. RSI-Atlas's 3 of 12 makes the same point. When I read that an AI improved a solver, I look first for a tuned human control, the changed lines, and an ablation of the stated mechanism.
+
+BranchCert is the easiest to adopt. If your loop uses a GEPA-style minibatch gate, swap in a certificate that shares the parent's row and reads in random order. On the authors' six chains it decided every round from about a fifth of the table, with no wrong verdict. It does not fix the evaluation, but it bounds wrong verdicts in writing.
+
+Next week: FlashEvolve's code, a token-priced rerun of long AlphaEvolve-style search, BranchCert in GEPA or OpenEvolve, the SealedLoop training scripts, and code for the Resolution Hypothesis and ELITE.
+
+@@FOOTNOTES@@
+

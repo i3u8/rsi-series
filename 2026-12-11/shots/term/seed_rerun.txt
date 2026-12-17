@@ -1,0 +1,30 @@
+$ sh confirm_seed.sh r24 919127
+...
+mech fresh held-out 1203 -> 2572
+drawn7 fresh held-out 283 -> 408
+metric777001 fresh held-out 345 -> 1952
+drawn11 fresh held-out 287 -> 425
+drawn13 fresh held-out 328 -> 377
+metric555001 fresh held-out 335 -> 2059
+str7 fresh held-out 4834 -> 6221
+1 language +40 + model g=6 pw=3 from 96 worlds + prior ok
+...
+12 model g=8 pw=2 from 480 worlds + prior ok
+meta {'knob': 'patience', 'before': 4, 'after': 2, ...} adopted ok
+{"name": "r24", "passed": true, "policy_ok": true, "meta_ok": true, ...}
+
+real    91m38.775s
+
+# r24 vs committed c24 (seed 919127)
+ledger records: committed c24 101, rerun r24 93
+identical for records 0-2; first difference at record 3 (area mech, op prove)
+kept changes: c24 12, r24 12
+
+area            c24 start->carried   r24 start->carried
+mech              1203 -> 2242         1203 -> 2572
+drawn7             283 -> 402           283 -> 408
+metric777001       302 -> 1652          345 -> 1952
+drawn11            287 -> 374           287 -> 425
+drawn13            328 -> 343           328 -> 377
+metric555001       352 -> 1315          335 -> 2059
+str7              4834 -> 6194         4834 -> 6221

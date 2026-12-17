@@ -1,0 +1,3 @@
+[^1]: The paper reports a 10-seed mean on each of these 10 instances. The local rerun uses the first seed in the manifest, the same 0.06·n·m second budget, and gaps against the manifest's best-known values (bkr). The numbers are not one-to-one with the paper's means; they check the ranking and the split. This batch omits the Kimi-code improvement and the other two from-scratch solvers.
+
+[^2]: Table 24 is a 10-seed mean on this instance. The local run uses seed 1111, the default when the manifest lists none. Best known length 72,607 is from `reference_lengths.json`. Recorded populations were 300 and 100 for the controls, 100 for Kimi, DeepSeek and Codex, and 300 for Zcode.

@@ -1,0 +1,10 @@
+$ python ssb_grader_demo.py   # SkillOpt-Lite evaluator.compare_workbooks, gold D4 = 100
+pred_formula.xlsx          cell D4 = '=SUM(A1:A3)'    grader: FAIL  value@Sheet1!D4: gt=100 pred=None
+pred_literal.xlsx          cell D4 = 100              grader: PASS  
+recalc/pred_formula.xlsx   cell D4 = '=SUM(A1:A3)'    grader: PASS  
+$ sed -n 36,40p skillopt_lite_ckpt/spreadsheetbench/gpt4o/skill.md
+## Write COMPUTED VALUES, never formula strings
+
+The grader reads the **computed value** of each target cell. `openpyxl` does
+**not** evaluate formulas, so if you write a formula string the saved value is
+`None` and the answer is wrong.

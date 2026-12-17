@@ -1,0 +1,47 @@
+import LejepaDyn.NullBias
+import LejepaDyn.Ident
+
+#print axioms LejepaDyn.dot_sq_le
+#print axioms LejepaDyn.integrable_dot_sq
+#print axioms LejepaDyn.integrable_dot_sq_mul
+#print axioms LejepaDyn.integrable_gq
+#print axioms LejepaDyn.gq_ge
+#print axioms LejepaDyn.integral_qf_mul
+#print axioms LejepaDyn.gq_le
+#print axioms LejepaDyn.growth_le
+#print axioms LejepaDyn.growth_ge
+#print axioms LejepaDyn.never_learned
+#print axioms LejepaDyn.early_phase
+#print axioms LejepaDyn.epD'_ge
+#print axioms LejepaDyn.epD'_le_lin
+#print axioms LejepaDyn.never_learned_D
+#print axioms LejepaDyn.early_phase_D
+#print axioms LejepaDyn.hasDerivAt_reg
+#print axioms LejepaDyn.hasDerivAt_invc
+#print axioms LejepaDyn.hasDerivAt_loss
+#print axioms LejepaDyn.grad_col
+#print axioms LejepaDyn.feature_ode
+#print axioms LejepaDyn.flow_eq
+#print axioms LejepaDyn.never_learned_flow
+#print axioms LejepaDyn.early_phase_flow
+#print axioms LejepaDyn.never_learned_flow_D
+#print axioms LejepaDyn.early_phase_flow_D
+#print axioms LejepaDyn.loss_hN
+#print axioms LejepaDyn.hN'_zero
+#print axioms LejepaDyn.hN'_ge
+#print axioms LejepaDyn.hN'_le_lin
+#print axioms LejepaDyn.never_learned_flow_batch
+#print axioms LejepaDyn.early_phase_flow_batch
+#print axioms LejepaDyn.mean_sq_dev
+#print axioms LejepaDyn.stat_pointwise
+#print axioms LejepaDyn.integral_cos_sin_gaussian
+#print axioms LejepaDyn.stat_pointwise_gaussian
+#print axioms LejepaDyn.integral_weight_D
+#print axioms LejepaDyn.integral_weight_B
+#print axioms LejepaDyn.expected_stat_gaussian
+#print axioms LejepaDyn.crit_orth
+#print axioms LejepaDyn.crit_eigen
+#print axioms LejepaDyn.crit_card_le
+#print axioms LejepaDyn.crit_stat
+#print axioms LejepaDyn.invc_eq
+#print axioms LejepaDyn.M_eq

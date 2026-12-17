@@ -1,0 +1,23 @@
+$ python analysis/ledger_audit.py | sed -n '/^\[3\]/,$p'
+[3] same cell, same tasks, temperature 0: how often does a task's score change between repeats?
+    GPT-5.6    tasks whose score differs across the 3 repeats:  9.6%
+    Qwen3.5-9B tasks whose score differs across the 3 repeats: 10.2%
+    Sonnet 4.6 tasks whose score differs across the 3 repeats:  6.8%
+    Sonnet 5   tasks whose score differs across the 3 repeats: 11.2%
+    cell-level SD of the 3 repeat means: median 0.81 pts, 90th pct 2.23 pts, max 10.22
+
+[4] 384 skill-vs-NoSkill contrasts (3 skills x 4 models x 8 benchmarks x H0-H3), paired 95% bootstrap CI
+verdict      gain  loss  unresolved  All
+skill                                   
+Direct         20    32          76  128
+SkillOpt       21    39          68  128
+Trace2Skill    42    13          73  128
+All            83    84         217  384
+
+    by target model:
+verdict                      gain  loss  unresolved
+own                                                
+built-on model (Qwen3.5-9B)    27    18          51
+transferred (3 API models)     56    66         166
+
+    median |delta| among unresolved: 1.33 pts; median CI width among unresolved: 5.33 pts

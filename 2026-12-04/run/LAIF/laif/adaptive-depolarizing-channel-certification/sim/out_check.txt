@@ -1,0 +1,7 @@
+1 ok: GUE* covariance -0.0195354993399408 -0.01994072542603835
+2 ok: weighted Isserlis sum and recursion 0.9998527617682574 0.9998715963035759
+3 ok: Haar fourth moment 0.045373376644712804 0.0454920938845311
+4 ok: channel CPTP, diamond >= eps/10, step ratio 1 + eps c x'Gx
+5 ok: ancilla identity (1), martingale identity, Lambda' bound, step ratio, Haar averages of c_f
+6 ok: Haar tail of c_f (rank 1 and 3, m = 60, 200)
+7 ok: t-copy linearization, refinement to single-copy statistics, chi^2 per step

@@ -1,0 +1,9 @@
+warning: `VIRTUAL_ENV=/workspace/rsi-series/2026-12-04/run/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+qualifying on the complete table: ['b']
+BranchCert-Sigma    accept b after 1172 of 4000 cells
+BranchCert-Sigma+H  accept b after 984 of 4000 cells
+Exact certificate   accept b after 2502 of 4000 cells
+
+real	0m0.678s
+user	0m0.451s
+sys	0m0.060s

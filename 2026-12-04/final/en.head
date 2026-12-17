@@ -1,0 +1,12 @@
+---
+title: "Is evolution worth its tokens? On the same budget, refining one program beat archive-based evolution"
+seoTitle: "Is AlphaEvolve-style evolutionary search worth it? FlashEvolve's token-fair study, coding agents editing solvers, and BranchCert acceptance"
+description: "RSI Frontier, issue 3. arXiv:2611.40326 puts LLM program search on one token ledger: across 40 ALE-Bench problems, repeatedly refining one program beats ShinkaEvolve-style archive evolution by 140 points and OpenEvolve by about 200. arXiv:2611.36339 lets coding agents edit mature solvers, and on TSP the best agent edit is matched by changing the population from 300 to 100. arXiv:2611.41181 (BranchCert) decides acceptance after reading about a fifth of the score table, while a GEPA-style three-task minibatch gate accepts a non-qualifying candidate in 57.8% of replayed runs. This post reruns the public code and data of the second and third papers, and measures the archive share of an OpenEvolve prompt."
+pubDate: 2026-12-04T09:00:00+08:00
+author: "Remy"
+tags: ["rsi", "ai-agents", "agent-loop", "evaluation", "algorithm-discovery"]
+lang: "en"
+translatedFrom: "evolution-vs-refinement-token-budget"
+series: rsi
+---
+

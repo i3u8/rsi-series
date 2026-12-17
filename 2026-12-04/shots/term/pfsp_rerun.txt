@@ -1,0 +1,15 @@
+$ ./pfsp_batch.sh   # Agentic-AAD 3174b58, held-out VFR300_20, 1 seed, 360 s per run
+10:16:47 done pfsp_improve_glm VFR300_20_9 {"valid":true,"makespan":16455,"n":300,"m":20}
+10:20:43 done pfsp_from_scratch_glm VFR300_20_9 {"valid":true,"makespan":16388,"n":300,"m":20}
+...
+ALLDONE  (70 of 70 runs valid)
+$ python pfsp_table.py
+VFR300_20 held-out, 10 instances x 1 seed, 360 s each; gap % vs bkr in manifest
+solver                       local gap  wins vs IG   paper (10-run mean)
+IG baseline (human)             1.464%           -                1.644%
+ReEvo (DeepSeek)                1.428%        4/10                1.717%
+OpenEvolve (DeepSeek)           0.479%       10/10                0.682%
+DeepSeek Harness improve        0.567%       10/10                0.948%
+Codex (GPT) improve             0.282%       10/10                0.518%
+Zcode (GLM) improve             0.368%       10/10                0.396%
+Zcode (GLM) from scratch       -0.121%       10/10               -0.084%

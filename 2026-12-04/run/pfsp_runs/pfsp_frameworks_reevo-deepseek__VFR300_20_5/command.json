@@ -1,0 +1,13 @@
+[
+  "/usr/bin/python3",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/pfsp/runtime/run_python.py",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/solvers/pfsp/frameworks/reevo-deepseek",
+  "--instance",
+  "/workspace/rsi-series/2026-12-04/run/Agentic-AAD/problems/pfsp/test/data/VFR300_20_5_Gap.txt",
+  "--output",
+  "/workspace/rsi-series/2026-12-04/run/pfsp_runs/pfsp_frameworks_reevo-deepseek__VFR300_20_5/solution",
+  "--time-limit",
+  "360",
+  "--seed",
+  "928000160"
+]

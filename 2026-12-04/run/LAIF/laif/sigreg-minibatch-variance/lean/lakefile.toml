@@ -1,0 +1,16 @@
+name = "SigregVar"
+defaultTargets = ["SigregVar"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d875a8de5222f62cf1c2fafc7984588adadc990a"
+
+[[lean_lib]]
+name = "SigregDim"
+
+[[lean_lib]]
+name = "LejepaDyn"
+
+[[lean_lib]]
+name = "SigregVar"

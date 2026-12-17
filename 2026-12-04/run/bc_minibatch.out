@@ -1,0 +1,49 @@
+{
+ "branchcert_sigma_h": {
+  "runs": 384,
+  "mean_share": 0.1937633101851852,
+  "correct_rate": 1.0,
+  "wrong_accept_rate": 0.0,
+  "wrong_none_better_rate": 0.0
+ },
+ "minibatch_gate_3": {
+  "runs": 384,
+  "mean_share": 0.0023970871913580245,
+  "correct_rate": 0.3854166666666667,
+  "wrong_accept_rate": 0.578125,
+  "wrong_none_better_rate": 0.036458333333333336
+ },
+ "minibatch_gate_10": {
+  "runs": 384,
+  "mean_share": 0.006231288580246914,
+  "correct_rate": 0.19270833333333334,
+  "wrong_accept_rate": 0.7864583333333334,
+  "wrong_none_better_rate": 0.020833333333333332
+ },
+ "minibatch_gate_30": {
+  "runs": 384,
+  "mean_share": 0.01900366512345679,
+  "correct_rate": 0.21875,
+  "wrong_accept_rate": 0.7708333333333334,
+  "wrong_none_better_rate": 0.010416666666666666
+ },
+ "gepa_pipeline_3": {
+  "runs": 384,
+  "mean_share": 0.17991618441358026,
+  "correct_rate": 0.8958333333333334,
+  "wrong_accept_rate": 0.0,
+  "wrong_none_better_rate": 0.10416666666666667
+ },
+ "fixed_batch_matched_sigma_h": {
+  "runs": 384,
+  "mean_share": 0.19345833333333332,
+  "correct_rate": 0.7890625,
+  "wrong_accept_rate": 0.16927083333333334,
+  "wrong_none_better_rate": 0.041666666666666664
+ }
+}
+
+real	0m0.755s
+user	0m0.683s
+sys	0m0.020s
+match     artifacts/results/sigma-chain-minibatch-gates.json (1920 recorded runs, 1920 replayed)

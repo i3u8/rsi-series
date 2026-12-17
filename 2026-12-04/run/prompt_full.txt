@@ -1,0 +1,1911 @@
+You are an expert software developer tasked with iteratively improving a codebase.
+Your goal is to maximize the FITNESS SCORE while exploring diverse solutions across feature dimensions.
+The system maintains a collection of diverse programs - both high fitness AND diversity are valuable.
+# Current Program Information
+- Fitness: 0.9000
+- Feature coordinates: 
+- Focus areas: - Fitness improved: 0.7500 → 0.9000
+- Consider simplifying - code length exceeds 500 characters
+
+## Last Execution Output
+
+### stderr
+```
+
+```
+
+### stdout
+```
+instance VFR100_20_1 makespan 6245 valid
+instance VFR100_20_1 makespan 6245 valid
+instance VFR100_20_1 makespan 6245 valid
+instance VFR100_20_1 makespan 6245 valid
+instance VFR100_20_1 makespan 6245 valid
+
+```
+
+# Program Evolution History
+## Previous Attempts
+
+### Attempt 3
+- Changes: Unknown changes
+- Metrics: combined_score: 0.7500
+- Outcome: Improvement in all metrics
+
+### Attempt 2
+- Changes: Unknown changes
+- Metrics: combined_score: 0.8000
+- Outcome: Improvement in all metrics
+
+### Attempt 1
+- Changes: Unknown changes
+- Metrics: combined_score: 0.8500
+- Outcome: Improvement in all metrics
+
+## Top Performing Programs
+
+### Program 1 (Score: 0.8500)
+```python
+import numpy as np
+from typing import List, Tuple
+import math
+import random
+import time
+import os
+import sys
+from pathlib import Path
+
+try:
+    from .._sequence_validation import validate_destroy_result, validate_solution_sequence
+except (ImportError, ValueError):
+    problems_dir = str(Path(__file__).resolve().parents[1])
+    if problems_dir not in sys.path:
+        sys.path.insert(0, problems_dir)
+    from _sequence_validation import validate_destroy_result, validate_solution_sequence
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+
+
+def read_instance(file_path):
+    """读取实例文件"""
+    with open(file_path, 'r') as f:
+        # 读取第一行获取作业数和机器数
+        n_jobs, n_machines = map(int, f.readline().strip().split())
+
+        # 初始化处理时间矩阵
+        processing_times = np.zeros((n_jobs, n_machines), dtype=int)
+
+        # 读取每个工件的处理时间
+        for i in range(n_jobs):
+            # 读取一行数据，每行包含机器-时间对
+            pairs = list(map(int, f.readline().strip().split()))
+            # 将机器-时间对转换为处理时间数组
+            for j in range(0, len(pairs), 2):
+                machine = pairs[j]
+                time = pairs[j + 1]
+                processing_times[i][machine] = time
+
+    return processing_times, n_jobs, n_machines
+
+
+class IG(object):
+    def __init__(self, processing_times: np.ndarray, n_jobs: int, n_machines: int,
+                 d_max: int = 4, max_iterations: int = 50):
+        self.processing_times = processing_times
+        self.n_jobs = n_jobs
+        self.n_machines = n_machines
+        self.d_max = d_max
+        self.max_iterations = max_iterations
+
+    def calculate_objectives(self, sequence: List[int]) -> Tuple[float, List[List[Tuple[float, float]]]]:
+        """计算makespan和调度信息，只在算法的最终结果返回时使用"""
+        # 直接调用calculate_makespan计算makespan
+        makespan = self.calculate_makespan(sequence)
+
+        # 以下仅计算详细调度信息
+        schedules = []
+        machine_completion = [0] * self.n_machines
+
+        for job in sequence:
+            job_schedule = []
+            for m in range(self.n_machines):
+                start_time = machine_completion[m]
+                if m > 0:
+                    start_time = max(start_time, job_schedule[m - 1][1])
+                end_time = start_time + self.processing_times[job][m]
+                job_schedule.append((start_time, end_time))
+                machine_completion[m] = end_time
+            schedules.append(job_schedule)
+
+        return makespan, schedules
+
+    def calculate_makespan(self, sequence: List[int]) -> float:
+        """计算makespan"""
+        n_jobs = len(sequence)
+        n_machines = self.n_machines
+
+        # 初始化评估矩阵
+        e = np.zeros((n_jobs+1, n_machines+1))
+
+        # 计算e值（最早完成时间）
+        for i in range(1, n_jobs+1):
+            for j in range(1, n_machines+1):
+                e[i, j] = max(e[i, j-1], e[i-1, j]) + self.processing_times[sequence[i-1]][j-1]
+
+        makespan = e[n_jobs, n_machines]
+        return makespan
+
+    def _compute_forward_times(self, sequence):
+        """计算前向完成时间 E[i][j] = 前i个工件在机器j上的完成时间"""
+        k = len(sequence)
+        m = self.n_machines
+        E = np.zeros((k + 1, m + 1))  # E[0][j] = 0, E[i][0] = 0
+
+        for i in range(1, k + 1):
+            job = sequence[i - 1]  # 第i个位置的工件（0-based索引）
+            for j in range(1, m + 1):
+                # E[i][j] = max(前一个工件在当前机器的完成时间, 当前工件在前一台机器的完成时间) + 当前处理时间
+                E[i][j] = max(E[i - 1][j], E[i][j - 1]) + self.processing_times[job][j - 1]
+        return E
+
+    def _compute_backward_times(self, sequence):
+        """计算反向尾部时间 Q[i][j] = 从位置i开始到序列结束在机器j上需要的时间"""
+        k = len(sequence)
+        m = self.n_machines
+        # Q[k+1][j] = 0 (序列结束), Q[i][m+1] = 0 (最后一台机器之后)
+        Q = np.zeros((k + 2, m + 2))
+
+        # 从后往前计算
+        for i in range(k, 0, -1):
+            job = sequence[i - 1]  # 位置i对应的工件
+            for j in range(m, 0, -1):
+                # Q[i][j] = max(下一个位置在当前机器的时间, 当前位置在下一台机器的时间) + 当前处理时间
+                Q[i][j] = max(Q[i + 1][j], Q[i][j + 1]) + self.processing_times[job][j - 1]
+        return Q
+
+    def _insert_and_evaluate(self, E, Q, sequence, job_to_insert, insert_pos):
+        """评估在指定位置插入工件后的makespan"""
+        m = self.n_machines
+        # F[j] = 插入工件在机器j上的完成时间
+        F = np.zeros(m + 1)
+
+        # 计算插入工件在每台机器上的完成时间
+        for j in range(1, m + 1):
+            # max(前面工件在当前机器的完成时间, 当前工件在前一台机器的完成时间) + 处理时间
+            F[j] = max(E[insert_pos][j], F[j - 1]) + self.processing_times[job_to_insert][j - 1]
+
+        # 计算makespan = max(插入工件的完成时间 + 后续工件的尾部时间)
+        makespan = 0
+        for j in range(1, m + 1):
+            # 添加边界检查
+            if insert_pos + 1 < Q.shape[0]:
+                makespan = max(makespan, F[j] + Q[insert_pos + 1][j])
+            else:
+                makespan = max(makespan, F[j])  # 如果插在最后，没有尾部时间
+        return makespan
+
+    def neh_heuristic(self) -> Tuple[List[int], float]:
+        """使用NEH启发式算法"""
+        # 按总处理时间降序排列作业
+        job_order = np.argsort(-self.processing_times.sum(axis=1)).tolist()
+        sequence = [job_order[0]]
+
+        # 初始序列只有一个工件，计算其makespan
+        final_makespan = self.calculate_makespan(sequence)
+
+        for k in range(1, self.n_jobs):
+            job = job_order[k]
+            best_makespan = float('inf')
+            best_position = 0
+
+            # 计算当前序列的前向完成时间和反向尾部时间
+            E = self._compute_forward_times(sequence)
+            Q = self._compute_backward_times(sequence)
+
+            # 尝试所有可能的插入位置
+            for i in range(len(sequence) + 1):
+                ms = self._insert_and_evaluate(E, Q, sequence, job, i)
+                if ms < best_makespan:
+                    best_makespan = ms
+                    best_position = i
+
+            sequence.insert(best_position, job)
+            final_makespan = best_makespan  # 更新最终makespan
+
+        return sequence, final_makespan
+
+    def destruction_phase(self, sequence: List[int]) -> Tuple[List[int], List[int]]:
+        """破坏阶段：随机移除d_max个工件"""
+        # 固定破坏 d_max 个工件
+        d = self.d_max
+        # 确保破坏数量不超过序列长度
+        d = min(d, len(sequence))
+        # 随机选择 d 个位置
+        positions = random.sample(range(len(sequence)), d)
+        # 移除选中的工件
+        removed_jobs = [sequence[p] for p in sorted(positions, reverse=True)]
+        remaining_sequence = sequence.copy()
+        for p in sorted(positions, reverse=True):
+            remaining_sequence.pop(p)
+        return remaining_sequence, removed_jobs
+
+    def construction_phase(self, sequence: List[int], candidates: List[int], start_time=None, actual_time_limit=None, fallback_sequence=None) -> List[int]:
+        """
+        构造阶段：使用插入法重新构建序列，增加时间检查。
+        超时时直接返回 fallback_sequence（即破坏前的完整解）。
+        """
+        seq = sequence.copy()
+        for job in candidates:
+            # 时间检查
+            if actual_time_limit is not None and start_time is not None:
+                if (time.time() - start_time) >= actual_time_limit:
+                    # 超时，直接返回破坏前的完整解
+                    return fallback_sequence if fallback_sequence is not None else seq
+            best_makespan = float('inf')
+            best_position = 0
+            E = self._compute_forward_times(seq)
+            Q = self._compute_backward_times(seq)
+            for i in range(len(seq) + 1):
+                ms = self._insert_and_evaluate(E, Q, seq, job, i)
+                if ms < best_makespan:
+                    best_makespan = ms
+                    best_position = i
+            seq.insert(best_position, job)
+        return seq
+
+    def local_search_insertion(self, sequence: List[int], start_time=None, actual_time_limit=None) -> List[int]:
+        seq = sequence.copy()
+        E = self._compute_forward_times(seq)
+        current_makespan = E[len(seq)][self.n_machines]
+        for i in range(len(seq)):
+            # 时间检查
+            if actual_time_limit is not None and start_time is not None:
+                if (time.time() - start_time) >= actual_time_limit:
+                    return seq  # 这里 seq 一定是完整的
+            job = seq[i]
+            seq.pop(i)
+            E_removed = self._compute_forward_times(seq)
+            Q_removed = self._compute_backward_times(seq)
+            best_pos = i
+            best_makespan = current_makespan
+            for j in range(len(seq) + 1):
+                makespan = self._insert_and_evaluate(E_removed, Q_removed, seq, job, j)
+                if makespan < best_makespan:
+                    best_makespan = makespan
+                    best_pos = j
+            seq.insert(best_pos, job)
+            if best_makespan < current_makespan:
+                return seq
+        return seq
+
+    def solve(self, start_time=None, time_limit=None, instance_name="unknown") -> Tuple[List[int], float, List[List[Tuple[float, float]]]]:
+        """
+        求解 PFSP 问题
+        """
+        start_time = time.time() if start_time is None else start_time
+        if time_limit is None:
+            time_limit = self.n_jobs * self.n_machines * 0.03
+        actual_time_limit = time_limit * 0.99
+        temperature_factor = 0.4
+        total_processing_time = float(self.processing_times.sum())
+        temperature = temperature_factor * (
+            total_processing_time / (self.n_jobs * self.n_machines * 10.0)
+        )
+        current_sequence, current_makespan = self.neh_heuristic()
+        current_sequence = self.local_search_insertion(current_sequence, start_time, actual_time_limit)
+        current_sequence = validate_solution_sequence(
+            current_sequence, self.n_jobs, context="PFSP initial solution"
+        )
+        current_makespan = self.calculate_makespan(current_sequence)
+        best_sequence = current_sequence.copy()
+        best_makespan = current_makespan
+        iteration = 0
+        while True:
+            if actual_time_limit is not None:
+                current_time = time.time()
+                if (current_time - start_time) >= actual_time_limit:
+                    break
+            #破坏
+            current_sequence = validate_solution_sequence(
+                current_sequence, self.n_jobs, context="PFSP pre-destroy solution"
+            )
+            destroy_result = self.destruction_phase(current_sequence)
+            remaining_sequence, removed_jobs = validate_destroy_result(
+                current_sequence, destroy_result, context="PFSP destruction_phase"
+            )
+            #构造，传入破坏前的 current_sequence 作为 fallback
+            new_sequence = self.construction_phase(remaining_sequence, removed_jobs, start_time, actual_time_limit, fallback_sequence=current_sequence)
+            new_sequence = validate_solution_sequence(
+                new_sequence, self.n_jobs, context="PFSP reconstructed solution"
+            )
+            #局部搜索
+            new_sequence = self.local_search_insertion(new_sequence, start_time, actual_time_limit)
+            new_sequence = validate_solution_sequence(
+                new_sequence, self.n_jobs, context="PFSP local-search solution"
+            )
+            makespan = self.calculate_makespan(new_sequence)
+            delta = makespan - current_makespan
+            improved = makespan < best_makespan
+            if delta <= 0:
+                current_sequence = new_sequence.copy()
+                current_makespan = makespan
+                if improved:
+                    best_sequence = new_sequence.copy()
+                    best_makespan = makespan
+            else:
+                acceptance_probability = math.exp(-delta / temperature)
+                if random.random() < acceptance_probability:
+                    current_sequence = new_sequence.copy()
+                    current_makespan = makespan
+            iteration += 1
+        best_sequence = validate_solution_sequence(
+            best_sequence, self.n_jobs, context="PFSP final solution"
+        )
+        _, best_schedules = self.calculate_objectives(best_sequence)
+        return best_sequence, best_makespan, best_schedules
+
+
+def plot_gantt_chart(
+    sequence: List[int],
+    schedules: List[List[Tuple[float, float]]],
+    makespan: float,
+    output_path: str,
+    title: str = "PFSP Gantt Chart",
+) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    n_machines = len(schedules[0]) if schedules else 0
+    fig_width = max(10, min(18, makespan / 80))
+    fig_height = max(4, 1.0 + n_machines * 0.7)
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
+    colors = plt.get_cmap("tab20", max(len(sequence), 1))
+
+    for seq_idx, job in enumerate(sequence):
+        for machine_idx, (start_time, end_time) in enumerate(schedules[seq_idx]):
+            duration = end_time - start_time
+            ax.barh(
+                machine_idx,
+                duration,
+                left=start_time,
+                height=0.62,
+                color=colors(seq_idx % colors.N),
+                edgecolor="black",
+                linewidth=0.6,
+            )
+            if duration > makespan * 0.025:
+                ax.text(
+                    start_time + duration / 2,
+                    machine_idx,
+                    f"J{job}",
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="black",
+                )
+
+    ax.set_title(f"{title} | Cmax={makespan:.0f}")
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Machine")
+    ax.set_yticks(range(n_machines))
+    ax.set_yticklabels([f"M{idx}" for idx in range(n_machines)])
+    ax.set_xlim(0, makespan * 1.02 if makespan > 0 else 1)
+    ax.grid(axis="x", linestyle="--", linewidth=0.5, alpha=0.45)
+    ax.invert_yaxis()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=180)
+    plt.close(fig)
+
+
+def main() -> None:
+    # Configuration
+    instance_path = "/data/lyf/problems/nwpfsp/VRF_Instances/Small/VFR20_5_1_Gap.txt"
+    output_path = "/data/lyf/problems/nwpfsp/VFR20_5_1_Gap_ig_v0_pfsp_gantt.png"
+    random_seed = 0
+
+    random.seed(random_seed)
+    np.random.seed(random_seed)
+
+    processing_times, n_jobs, n_machines = read_instance(instance_path)
+    time_limit = n_jobs * n_machines * 0.03
+    solver = IG(processing_times, n_jobs, n_machines)
+    sequence, makespan, schedules = solver.solve(time_limit=time_limit)
+
+    plot_gantt_chart(
+        sequence,
+        schedules,
+        makespan,
+        output_path,
+        title=os.path.basename(instance_path),
+    )
+    print(f"instance: {instance_path}")
+    print(f"time_limit: {time_limit:.3f}s")
+    print(f"sequence: {sequence}")
+    print(f"makespan: {makespan:.0f}")
+    print(f"gantt_chart: {output_path}")
+
+
+if __name__ == "__main__":
+    main()
+
+```
+Key features: Metric: combined_score (0.8500)
+
+### Program 2 (Score: 0.8000)
+```python
+"""v057: more frequent stagnation kicks (K=50).
+
+Builds on v056 (current best). One knob change: the stagnation threshold
+drops from 100 to 100/2 = 50 iterations, doubling kick frequency. The
+K=100 direction was positive (-0.0025), so probe denser triggering.
+Contract: solve(processing, seed, time_limit) -> permutation of range(n).
+"""
+import math
+import random
+import time
+
+DESTRUCTION = 4
+TEMP_FACTOR = 0.8
+
+
+class FastEnv:
+    __slots__ = ('p', 'n', 'm', 'deadline', 'total', 'mean',
+                 '_head', '_tail', '_vals', '_hF', '_tF', '_hW', '_tW')
+
+    def __init__(self, processing, deadline):
+        p = [list(map(int, row)) for row in processing]
+        self.p = p
+        self.n = len(p)
+        self.m = len(p[0])
+        self.deadline = deadline
+        self.total = [sum(row) for row in p]
+        self.mean = sum(self.total) / (self.n * self.m)
+        n, m = self.n, self.m
+        self._head = [[0] * m for _ in range(n + 1)]
+        self._tail = [[0] * m for _ in range(n + 1)]
+        self._vals = [0] * (n + 1)
+        self._hF = [[0] * m for _ in range(n + 1)]
+        self._tF = [[0] * m for _ in range(n + 1)]
+        self._hW = [[0] * m for _ in range(n + 1)]
+        self._tW = [[0] * m for _ in range(n + 1)]
+
+    def expired(self):
+        return time.monotonic() >= self.deadline
+
+    def cost(self, seq):
+        p = self.p
+        m = self.m
+        end = [0] * m
+        for job in seq:
+            row = p[job]
+            t = 0
+            for j in range(m):
+                ej = end[j]
+                t = t + row[j] if t >= ej else ej + row[j]
+                end[j] = t
+        return end[-1]
+
+    def insert_costs(self, seq, job):
+        p = self.p
+        m = self.m
+        head = self._head
+        tail = self._tail
+        k = len(seq)
+        for i in range(k):
+            prev = head[i]
+            cur = head[i + 1]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m):
+                pj = prev[j]
+                t = t + row[j] if t >= pj else pj + row[j]
+                cur[j] = t
+        tk = tail[k]
+        for j in range(m):
+            tk[j] = 0
+        for i in range(k - 1, -1, -1):
+            after = tail[i + 1]
+            cur = tail[i]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m - 1, -1, -1):
+                aj = after[j]
+                t = t + row[j] if t >= aj else aj + row[j]
+                cur[j] = t
+        vals = self._vals
+        row = p[job]
+        for i in range(k + 1):
+            h = head[i]
+            q = tail[i]
+            t = 0
+            value = 0
+            for j in range(m):
+                hj = h[j]
+                t = t + row[j] if t >= hj else hj + row[j]
+                s = t + q[j]
+                if s > value:
+                    value = s
+            vals[i] = value
+        return vals[:k + 1]
+
+    def insert(self, seq, job):
+        costs = self.insert_costs(seq, job)
+        best = min(costs)
+        at = costs.index(best)
+        return seq[:at] + [job] + seq[at:], best
+
+    def neh(self, rng=None, random_ties=False, order=None):
+        if order is None:
+            order = sorted(range(self.n), key=lambda j: -self.total[j])
+        seq = []
+        for at, job in enumerate(order):
+            if self.expired():
+                seq += order[at:]
+                break
+            if random_ties:
+                costs = self.insert_costs(seq, job)
+                b = min(costs)
+                pos = rng.choice([i for i, v in enumerate(costs) if v == b])
+                seq = seq[:pos] + [job] + seq[pos:]
+            else:
+                seq, _ = self.insert(seq, job)
+        return seq, self.cost(seq)
+
+    def rebuild(self, partial, removed):
+        seq = partial[:]
+        for at, job in enumerate(removed):
+            if self.expired():
+                seq += removed[at:]
+                break
+            seq, _ = self.insert(seq, job)
+        return seq, self.cost(seq)
+
+    def _build_ht(self, seq):
+        p = self.p
+        m = self.m
+        hF = self._hF
+        tF = self._tF
+        n = len(seq)
+        for i in range(n):
+            prev = hF[i]
+            cur = hF[i + 1]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m):
+                pj = prev[j]
+                t = t + row[j] if t >= pj else pj + row[j]
+                cur[j] = t
+        tn = tF[n]
+        for j in range(m):
+            tn[j] = 0
+        for i in range(n - 1, -1, -1):
+            after = tF[i + 1]
+            cur = tF[i]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m - 1, -1, -1):
+                aj = after[j]
+                t = t + row[j] if t >= aj else aj + row[j]
+                cur[j] = t
+
+    def move_costs(self, seq, pos, job):
+        """insert_costs(seq without seq[pos], job) via cached head/tail of seq."""
+        p = self.p
+        m = self.m
+        hF = self._hF
+        tF = self._tF
+        hW = self._hW
+        tW = self._tW
+        k = len(seq) - 1
+        prev = hF[pos]
+        for i in range(pos + 1, k + 1):
+            cur = hW[i]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m):
+                pj = prev[j]
+                t = t + row[j] if t >= pj else pj + row[j]
+                cur[j] = t
+            prev = cur
+        after = tF[pos + 1]
+        for i in range(pos - 1, -1, -1):
+            cur = tW[i]
+            row = p[seq[i]]
+            t = 0
+            for j in range(m - 1, -1, -1):
+                aj = after[j]
+                t = t + row[j] if t >= aj else aj + row[j]
+                cur[j] = t
+            after = cur
+        vals = self._vals
+        row = p[job]
+        for i in range(k + 1):
+            if i <= pos:
+                h = hF[i]
+                q = tF[i + 1] if i == pos else tW[i]
+            else:
+                h = hW[i]
+                q = tF[i + 1]
+            t = 0
+            value = 0
+            for j in range(m):
+                hj = h[j]
+                t = t + row[j] if t >= hj else hj + row[j]
+                s = t + q[j]
+                if s > value:
+                    value = s
+            vals[i] = value
+        return vals[:k + 1]
+
+    def descent(self, seq, rng):
+        seq = seq[:]
+        value = self.cost(seq)
+        jobs = seq[:]
+        rng.shuffle(jobs)
+        self._build_ht(seq)
+        for job in jobs:
+            if self.expired():
+                return seq, value
+            pos = seq.index(job)
+            costs = self.move_costs(seq, pos, job)
+            b = min(costs)
+            if b < value:
+                at = costs.index(b)
+                partial = seq[:pos] + seq[pos + 1:]
+                seq = partial[:at] + [job] + partial[at:]
+                value = b
+                self._build_ht(seq)
+        return seq, value
+
+
+def solve(processing, seed, time_limit):
+    rng = random.Random(seed)
+    deadline = time.monotonic() + max(0.0, 0.995 * time_limit) - 0.02
+    env = FastEnv(processing, deadline)
+
+    starts = []
+    s0, v0 = env.neh()
+    starts.append((v0, s0))
+    base_order = sorted(range(env.n), key=lambda j: -env.total[j])
+    for _ in range(19):
+        if env.expired():
+            break
+        order = base_order[:]
+        i = 0
+        while i < len(order) - 1:
+            if rng.random() < 0.8:
+                order[i], order[i + 1] = order[i + 1], order[i]
+                i += 2
+            else:
+                i += 1
+        alt, alt_value = env.neh(rng, random_ties=True, order=order)
+        starts.append((alt_value, alt))
+    starts.sort(key=lambda t: t[0])
+    seq, value = None, None
+    for raw_v, raw_s in starts[:3]:
+        if env.expired():
+            if seq is None:
+                seq, value = raw_s, raw_v
+            break
+        des_s, des_v = env.descent(raw_s, rng)
+        if seq is None or des_v < value:
+            seq, value = des_s, des_v
+    best, best_value = seq[:], value
+    temperature = TEMP_FACTOR * env.mean / 10.0
+    m = env.m
+    crit = [[0] * m for _ in range(env.n + 1)]
+    crit_cl = None
+
+    stagnant = 0
+    while not env.expired():
+        d = min(DESTRUCTION, len(seq) - 1)
+        if stagnant >= 50:
+            selected = set(rng.sample(seq, d))
+            partial = [j for j in seq if j not in selected]
+            removed = [j for j in seq if j in selected]
+            removed.sort(key=lambda j: -env.total[j])
+            cand, cand_value = env.rebuild(partial, removed)
+            cand, cand_value = env.descent(cand, rng)
+            delta = cand_value - value
+            if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+                seq, value = cand, cand_value
+                crit_cl = None
+                if value < best_value:
+                    best, best_value = seq[:], value
+            stagnant = 0
+            continue
+        if rng.random() < 0.9:
+            if crit_cl is None:
+                prev = crit[0]
+                for i, job in enumerate(seq):
+                    cur = crit[i + 1]
+                    row = env.p[job]
+                    t = 0
+                    for j in range(m):
+                        pj = prev[j]
+                        t = t + row[j] if t >= pj else pj + row[j]
+                        cur[j] = t
+                    prev = cur
+                critpos = set()
+                i = len(seq)
+                j = m - 1
+                while i > 0:
+                    up = crit[i - 1][j]
+                    left = crit[i][j - 1] if j > 0 else -1
+                    if up >= left:
+                        i -= 1
+                    else:
+                        critpos.add(i - 1)
+                        j -= 1
+                crit_cl = list(critpos)
+            if crit_cl:
+                c = rng.choice(crit_cl)
+                start = c - rng.randrange(d)
+                start = max(0, min(start, len(seq) - d))
+            else:
+                start = rng.randrange(len(seq) - d + 1)
+        else:
+            start = rng.randrange(len(seq) - d + 1)
+        removed = seq[start:start + d]
+        partial = seq[:start] + seq[start + d:]
+        removed.sort(key=lambda j: -env.total[j])
+        cand, cand_value = env.rebuild(partial, removed)
+        cand, cand_value = env.descent(cand, rng)
+        delta = cand_value - value
+        if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+            seq, value = cand, cand_value
+            crit_cl = None
+            if value < best_value:
+                best, best_value = seq[:], value
+        stagnant = 0 if delta < 0 else stagnant + 1
+    return best
+
+```
+Key features: Metric: combined_score (0.8000)
+
+### Program 3 (Score: 0.7500)
+```python
+"""v038 - v027 with fixed-cadence kick perturbations.
+
+Hypothesis (eval 044, pre-registered): the failed v009 ladder spent sustained
+phases at high d; rare single kicks are the untested alternative - every 400
+stalled iterations one iteration destroys d=6 then returns to d=3
+immediately. Supported if mean gap < 0.9889% beyond noise; falsified
+otherwise.
+
+Kernel: pfsp_math.py (frozen); hot insertion path is candidate-local arithmetic
+(taillard head/tail, equivalence-checked against the kernel)."""
+import math
+import random
+import time
+
+from pfsp_math import PFSP
+
+LAST_STATS = {}
+
+
+def _insert_best(p, m, rev, seq, job, rng):
+    """Insert `job` (not in `seq`) at its best position; ties broken randomly."""
+    k = len(seq)
+    prow = p[job]
+
+    L = [[0] * m]
+    prev = L[0]
+    append_row = L.append
+    for x in seq:
+        t = 0
+        cur = []
+        ap = cur.append
+        for pv, lv in zip(p[x], prev):
+            if lv > t:
+                t = lv
+            t += pv
+            ap(t)
+        append_row(cur)
+        prev = cur
+
+    R = [[0] * m]
+    nxt = R[0]
+    append_row = R.append
+    for x in reversed(seq):
+        t = 0
+        cur = []
+        ap = cur.append
+        for pv, rv in zip(rev[x], nxt[::-1]):
+            if rv > t:
+                t = rv
+            t += pv
+            ap(t)
+        cur.reverse()
+        append_row(cur)
+        nxt = cur
+    R.reverse()
+
+    best = -1
+    spots = []
+    for i in range(k + 1):
+        t = 0
+        v = 0
+        for lv, rv, pv in zip(L[i], R[i], prow):
+            if lv > t:
+                t = lv
+            t += pv
+            w = t + rv
+            if w > v:
+                v = w
+        if best < 0 or v < best:
+            best = v
+            spots = [i]
+        elif v == best:
+            spots.append(i)
+    at = rng.choice(spots)
+    return seq[:at] + [job] + seq[at:], best
+
+
+def _reinsert_best(p, m, rev, seq, job, rng):
+    """Remove `job` from `seq` and reinsert it at its best position."""
+    pos = seq.index(job)
+    s = seq[:pos] + seq[pos + 1:]
+    return _insert_best(p, m, rev, s, job, rng)
+
+
+def _targeted_polish(p, m, rev, seq, val, rng, moved_jobs, f, max_sweeps=4):
+    n = len(seq)
+    targets = set(moved_jobs)
+    for job in moved_jobs:
+        pos = seq.index(job)
+        for offset in (-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6):
+            targets.add(seq[(pos + offset) % n])
+    order = list(targets)
+    rng.shuffle(order)
+    moves = 0
+    for _ in range(max_sweeps):
+        if f.expired():
+            return seq, val, moves
+        improved = False
+        for job in order:
+            if f.expired():
+                return seq, val, moves
+            seq, new_val = _reinsert_best(p, m, rev, seq, job, rng)
+            if new_val <= val:
+                if new_val < val:
+                    improved = True
+                val = new_val
+            moves += 1
+        if not improved:
+            break
+    return seq, val, moves
+
+
+def solve(matrix, seed, time_limit):
+    processing = [list(map(int, row)) for row in matrix]
+    rng = random.Random(seed)
+    deadline = time.monotonic() + 0.99 * time_limit
+    f = PFSP(processing, deadline, rng)
+    p = f.p
+    m = f.m
+    rev = [row[::-1] for row in p]
+
+    seq, value = f.neh(random_ties=True)
+    seq, value = f.descent(seq, passes=1)
+    best, best_value = seq[:], value
+    cur, cur_value = seq, value
+
+    d = 3
+    temp = 0.3 * f.mean
+    stall_limit = 2 * f.n
+    stall = 0
+    iterations = 0
+    restarts = 0
+    polish_moves = 0
+
+    while not f.expired():
+        iterations += 1
+        step_d = 6 if stall and stall % 400 == 0 else d
+        partial, removed = f.remove(cur, step_d)
+        removed.sort(key=lambda j: -f.total[j])
+        cand = partial[:]
+        cand_value = 0
+        for job in removed:
+            cand, cand_value = _insert_best(p, m, rev, cand, job, rng)
+        cand, cand_value, mv = _targeted_polish(p, m, rev, cand, cand_value,
+                                                rng, removed, f)
+        polish_moves += mv
+        if cand_value < cur_value or rng.random() < math.exp(-(cand_value - cur_value) / temp):
+            cur, cur_value = cand, cand_value
+        if cand_value < best_value:
+            best, best_value = cand[:], cand_value
+            stall = 0
+        else:
+            stall += 1
+            if stall >= stall_limit:
+                cur, cur_value = best[:], best_value
+                stall = 0
+                restarts += 1
+
+    reported = f.cost(best)
+    LAST_STATS.update(iterations=iterations, restarts=restarts,
+                      polish_moves=polish_moves, best_makespan=reported)
+    return best, reported
+
+```
+Key features: Metric: combined_score (0.7500)
+
+
+
+## Diverse Programs
+
+### Program D1 (Score: 0.7000)
+```python
+"""Independent IG search with twelve-slot memory for larger instances."""
+import random
+import math
+import time
+from pfsp_math import PFSP
+LAST_STATS = {}
+
+def solve(matrix, seed, time_limit):
+    global LAST_STATS
+    begin = time.monotonic()
+    rng = random.Random(seed)
+    pf = PFSP(matrix, begin + .99*time_limit, rng)
+    n, m = pf.n, pf.m
+    high = 2*m >= n
+    levels = (2,3,4,6) if n <= 100 else (3,4,6,8)
+    rank = [float(t) for t in pf.total]
+    if high:
+        for j in range(n):
+            mu = pf.total[j]/m
+            rank[j] += m*math.sqrt(sum((t-mu)**2 for t in pf.p[j])/m)
+
+    def scan(seq):
+        seq = list(seq)
+        objective = pf.cost(seq)
+        schedule = seq[:]
+        rng.shuffle(schedule)
+        for j in schedule:
+            if pf.expired():
+                break
+            old = seq.index(j)
+            base = seq[:old]+seq[old+1:]
+            values = pf.insert_costs(base,j)
+            minimum = min(values)
+            if minimum > objective:
+                continue
+            positions = [k for k,v in enumerate(values) if v == minimum]
+            if minimum == objective and len(positions)>1:
+                positions = [k for k in positions if k != old]
+            at = rng.choice(positions)
+            seq = base[:at]+[j]+base[at:]
+            objective = minimum
+        return seq,objective
+
+    def pick_critical(seq, d):
+        table = [[0]*(m+1) for _ in range(n+1)]
+        for i,j in enumerate(seq,1):
+            for k in range(1,m+1):
+                table[i][k] = max(table[i-1][k],table[i][k-1])+pf.p[j][k-1]
+        scores = dict.fromkeys(seq,1.0)
+        i,k = n,m
+        while i>0 and k>0:
+            scores[seq[i-1]] += pf.p[seq[i-1]][k-1]
+            if table[i-1][k] >= table[i][k-1]:
+                i -= 1
+            else:
+                k -= 1
+        left = seq[:]
+        selected = set()
+        for _ in range(d):
+            draw = rng.random()*sum(scores[j] for j in left)
+            chosen = left[-1]
+            for j in left:
+                draw -= scores[j]
+                if draw <= 0:
+                    chosen = j
+                    break
+            selected.add(chosen)
+            left.remove(chosen)
+        return selected
+
+    seq, cost = pf.neh(random_ties=True)
+    seq, cost = pf.descent(seq,passes=2,random_ties=True)
+    record, record_cost = seq[:],cost
+    thresholds = [cost]*(24 if n <= 100 else 12)
+    iteration = accepted = improved = polished = polish_records = 0
+    finishing = False
+    before_polish = cost
+    switch = .8 if 10*m <= n else (.95 if 5*m >= 2*n else .9)
+    while not pf.expired():
+        if not finishing and time.monotonic()-begin >= switch*time_limit:
+            finishing = True
+            seq,cost = record[:],record_cost
+            before_polish = cost
+        if finishing:
+            seq,cost = scan(seq)
+            polished += 1
+            if cost < record_cost:
+                record,record_cost = seq[:],cost
+                polish_records += 1
+            continue
+        d = min(rng.choice(levels),n-1)
+        if high and rng.random()<.5:
+            pivot = rng.choice(seq)
+            pool = [j for j in seq if j != pivot]
+            rng.shuffle(pool)
+            pool.sort(key=lambda j:sum(abs(a-b) for a,b in zip(pf.p[j],pf.p[pivot])))
+            selected = set([pivot]+pool[:d-1])
+        elif n <= 100 and 2*m < n and rng.random()<.5:
+            selected = pick_critical(seq,d)
+        else:
+            selected = set(rng.sample(seq,d))
+        keep = [j for j in seq if j not in selected]
+        removed = [j for j in seq if j in selected]
+        rng.shuffle(removed)
+        removed.sort(key=lambda j:-rank[j])
+        trial, trial_cost = pf.rebuild(keep,removed,random_ties=True)
+        trial, trial_cost = scan(trial)
+        if trial_cost < record_cost:
+            record,record_cost = trial[:],trial_cost
+            improved += 1
+        slot = iteration%len(thresholds)
+        if trial_cost <= cost or trial_cost <= thresholds[slot]:
+            seq,cost = trial,trial_cost
+            accepted += 1
+        thresholds[slot] = cost
+        iteration += 1
+    LAST_STATS = dict(iterations=iteration,accepted=accepted,improvements=improved,
+                      polish_passes=polished,polish_records=polish_records,
+                      polish_gain=before_polish-record_cost if finishing else 0,
+                      elapsed=time.monotonic()-begin)
+    return record,record_cost
+
+```
+Key features: Alternative approach to combined_score
+
+### Program D2 (Score: 0.6500)
+```python
+"""v029: two perturbation rounds per descent pass.
+
+Candidate under test versus v007_warm_start.py (reference; three-stream mean
+1.694353%, se 0.0050pp).
+
+Why this idea: the phase-cost probe showed the descent pass accounts for essentially
+the entire round cost (1.150s of a 1.250s round at 200x60, and 0.104s vs 0.004s at
+100x20), which makes local repair the scarce resource. Round 3 spent *more* on repair
+(driving descent to convergence) and lost 0.071pp; the subset idea (repair less of
+the sequence) was screened and came out worse. The untested trade is the opposite:
+perturb the structure twice and repair it once, so a single descent amortises over a
+larger structural change.
+
+Screening evidence: on the fixed 6-instance subset at a reduced budget, this variant
+scored 2.01080 against the reference's 2.02459 -- the only one of four screened ideas
+that did not lose to the reference (alternating scales 2.14795, swap probe 2.17540,
+combination 2.39857). The subset gap of -0.014 is well inside screening noise
+(sd about 0.1pp), so this official round is the real test of the idea -- and also a
+test of whether the screening harness can predict official outcomes.
+
+Change (one lever only, relative to v007): each round performs PAIRS = 2 successive
+destroy-rebuild steps before the single descent pass. Warm start keeps its frozen
+configuration (WARM_FRACTION = 0.05, WARM_MAX_ATTEMPTS = 3, randomized-order
+constructions). Everything else identical: DESTRUCTION = 4, random removal,
+random-order reconstruction, fixed simulated-annealing temperature
+0.4 * mean / 10, stopping just before the deadline.
+
+Contract: solve(processing, seed, time_limit) -> permutation of range(n).
+Pure Python, standard library only, no external files, no instance identity,
+no environment access, stops before 0.99 * time_limit.
+"""
+import math
+import random
+import time
+
+from pfsp_math import PFSP
+
+DESTRUCTION = 4
+TEMP_FACTOR = 0.4
+WARM_FRACTION = 0.05
+WARM_MAX_ATTEMPTS = 3
+PAIRS = 2
+
+
+def solve(processing, seed, time_limit):
+    rng = random.Random(seed)
+    budget = max(0.0, 0.99 * time_limit) - 0.02
+    start = time.monotonic()
+    deadline = start + budget
+    env = PFSP(processing, deadline, rng)
+
+    seq, value = env.neh()
+    seq, value = env.descent(seq)
+    best, best_value = seq[:], value
+    warm_deadline = start + WARM_FRACTION * budget
+    attempts = 1
+    while attempts < WARM_MAX_ATTEMPTS and time.monotonic() < warm_deadline:
+        order = list(range(env.n))
+        rng.shuffle(order)
+        cand, cand_value = env.neh(order=order, random_ties=True)
+        cand, cand_value = env.descent(cand)
+        attempts += 1
+        if cand_value < best_value:
+            best, best_value = cand[:], cand_value
+    seq, value = best[:], best_value
+
+    temperature = TEMP_FACTOR * env.mean / 10.0
+    while not env.expired():
+        cand, cand_value = seq[:], value
+        for _ in range(PAIRS):
+            partial, removed = env.remove(cand, DESTRUCTION)
+            cand, cand_value = env.rebuild(partial, removed)
+            if env.expired():
+                break
+        cand, cand_value = env.descent(cand)
+        delta = cand_value - value
+        if delta <= 0 or rng.random() < math.exp(-delta / temperature):
+            seq, value = cand, cand_value
+            if value < best_value:
+                best, best_value = seq[:], value
+    return best
+
+```
+Key features: Alternative approach to combined_score
+
+## Inspiration Programs
+
+These programs represent diverse approaches and creative solutions that may inspire new ideas:
+
+### Inspiration 1 (Score: 0.6000, Type: Alternative)
+```python
+def destroy_v2(sequence: list, processing_times: list) -> tuple[list, list]:
+    import random
+
+    n = len(sequence)
+    if n == 0:
+        return [], []
+    if n == 1:
+        return [], sequence[:]
+
+    # Favor very small, mostly contiguous removals.
+    # Core behavior: k = 3 or 4, occasionally 2 or 5, rare 1 or up to 6.
+    r = random.random()
+    if n <= 4:
+        k = random.randint(1, n - 1)
+    elif r < 0.72:
+        k = random.randint(3, 4)
+    elif r < 0.94:
+        k = random.randint(2, 5)
+    elif r < 0.985:
+        k = 1
+    else:
+        k = random.randint(5, min(6, n - 1))
+
+    if k >= n:
+        k = n - 1
+    if k < 1:
+        k = 1
+
+    positions = set()
+
+    # Strongly prefer a single contiguous block. No middle bias and no jitter.
+    if k == 1 or random.random() < 0.94:
+        start = random.randrange(n - k + 1)
+        for p in range(start, start + k):
+            positions.add(p)
+    else:
+        # Rarely split into two very short nearby blocks.
+        first_len = max(1, k // 2)
+        second_len = k - first_len
+
+        start1 = random.randrange(n - first_len + 1)
+        for p in range(start1, start1 + first_len):
+            positions.add(p)
+
+        if second_len > 0:
+            low = max(0, start1 - second_len - 1)
+            high = min(n - second_len, start1 + first_len + 1)
+            if low <= high:
+                start2 = random.randint(low, high)
+            else:
+                start2 = random.randrange(n - second_len + 1)
+            for p in range(start2, start2 + second_len):
+                positions.add(p)
+
+    # Normalize to exactly k positions.
+    if len(positions) > k:
+        positions = set(random.sample(list(positions), k))
+    elif len(positions) < k:
+        available = [p for p in range(n) if p not in positions]
+        need = k - len(positions)
+        positions.update(random.sample(available, need))
+
+    if len(positions) >= n:
+        positions = set(random.sample(range(n), n - 1))
+    if not positions:
+        positions.add(random.randrange(n))
+
+    sorted_positions = sorted(positions, reverse=True)
+    removed = [sequence[p] for p in sorted_positions]
+    remaining = sequence.copy()
+    for p in sorted_positions:
+        remaining.pop(p)
+
+    return remaining, removed
+```
+Unique approach: Comprehensive implementation
+
+# Current Program
+```python
+import numpy as np
+from typing import List, Tuple
+import math
+import random
+import time
+import os
+import sys
+from pathlib import Path
+
+try:
+    from .._sequence_validation import validate_destroy_result, validate_solution_sequence
+except (ImportError, ValueError):
+    problems_dir = str(Path(__file__).resolve().parents[1])
+    if problems_dir not in sys.path:
+        sys.path.insert(0, problems_dir)
+    from _sequence_validation import validate_destroy_result, validate_solution_sequence
+
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
+
+
+def read_instance(file_path):
+    """读取实例文件"""
+    with open(file_path, 'r') as f:
+        # 读取第一行获取作业数和机器数
+        n_jobs, n_machines = map(int, f.readline().strip().split())
+
+        # 初始化处理时间矩阵
+        processing_times = np.zeros((n_jobs, n_machines), dtype=int)
+
+        # 读取每个工件的处理时间
+        for i in range(n_jobs):
+            # 读取一行数据，每行包含机器-时间对
+            pairs = list(map(int, f.readline().strip().split()))
+            # 将机器-时间对转换为处理时间数组
+            for j in range(0, len(pairs), 2):
+                machine = pairs[j]
+                time = pairs[j + 1]
+                processing_times[i][machine] = time
+
+    return processing_times, n_jobs, n_machines
+
+
+class IG(object):
+    def __init__(self, processing_times: np.ndarray, n_jobs: int, n_machines: int,
+                 d_max: int = 4, max_iterations: int = 50):
+        self.processing_times = processing_times
+        # Pure-Python list-of-lists copy: far faster than NumPy for the tiny
+        # per-insertion work that dominates the IG loop.
+        if hasattr(processing_times, "tolist"):
+            self.p = processing_times.tolist()
+        else:
+            self.p = [list(map(int, row)) for row in processing_times]
+        self.n_jobs = int(n_jobs)
+        self.n_machines = int(n_machines)
+        self.d_max = d_max
+        self.max_iterations = max_iterations
+
+    def calculate_objectives(self, sequence: List[int]) -> Tuple[float, List[List[Tuple[float, float]]]]:
+        """计算makespan和调度信息，只在算法的最终结果返回时使用"""
+        # 直接调用calculate_makespan计算makespan
+        makespan = self.calculate_makespan(sequence)
+
+        # 以下仅计算详细调度信息
+        schedules = []
+        machine_completion = [0] * self.n_machines
+
+        for job in sequence:
+            job_schedule = []
+            for m in range(self.n_machines):
+                start_time = machine_completion[m]
+                if m > 0:
+                    start_time = max(start_time, job_schedule[m - 1][1])
+                end_time = start_time + self.processing_times[job][m]
+                job_schedule.append((start_time, end_time))
+                machine_completion[m] = end_time
+            schedules.append(job_schedule)
+
+        return makespan, schedules
+
+    def calculate_makespan(self, sequence: List[int]) -> int:
+        """计算makespan - pure Python lists for speed on small arrays."""
+        m = self.n_machines
+        if m == 0:
+            return 0
+        p = self.p
+        comp = [0] * m
+        for job in sequence:
+            pt = p[job]
+            prev = 0
+            for j in range(m):
+                v = comp[j]
+                if prev > v:
+                    v = prev
+                v += pt[j]
+                comp[j] = v
+                prev = v
+        return comp[m - 1]
+
+    def _forward(self, seq):
+        m = self.n_machines
+        p = self.p
+        k = len(seq)
+        E = [[0] * (m + 1) for _ in range(k + 1)]
+        for i in range(1, k + 1):
+            job = seq[i - 1]
+            prev = E[i - 1]
+            cur = E[i]
+            pt = p[job]
+            left = 0
+            for j in range(1, m + 1):
+                v = prev[j]
+                if left > v:
+                    v = left
+                left = v + pt[j - 1]
+                cur[j] = left
+        return E
+
+    def _backward(self, seq):
+        m = self.n_machines
+        p = self.p
+        k = len(seq)
+        Q = [[0] * (m + 2) for _ in range(k + 1)]
+        for i in range(k - 1, -1, -1):
+            job = seq[i]
+            nxt = Q[i + 1]
+            cur = Q[i]
+            pt = p[job]
+            right = 0
+            for j in range(m, 0, -1):
+                v = nxt[j]
+                if right > v:
+                    v = right
+                right = v + pt[j - 1]
+                cur[j] = right
+        return Q
+
+    def _best_insertion(self, seq, job, E=None, Q=None):
+        if E is None:
+            E = self._forward(seq)
+        if Q is None:
+            Q = self._backward(seq)
+        m = self.n_machines
+        pt = self.p[job]
+        k = len(seq)
+        best_ms = 10**18
+        best_pos = 0
+        for pos in range(k + 1):
+            e = E[pos]
+            q = Q[pos]
+            left = 0
+            ms = 0
+            for j in range(1, m + 1):
+                v = e[j]
+                if left > v:
+                    v = left
+                left = v + pt[j - 1]
+                val = left + q[j]
+                if val > ms:
+                    ms = val
+            if ms < best_ms:
+                best_ms = ms
+                best_pos = pos
+            elif ms == best_ms and random.random() < 0.2:
+                best_pos = pos
+        return best_pos, best_ms
+
+    def neh(self, randomized=False):
+        n = self.n_jobs
+        p = self.p
+        if randomized:
+            order = sorted(range(n), key=lambda job: (-sum(p[job]), random.random()))
+        else:
+            order = sorted(range(n), key=lambda job: -sum(p[job]))
+        seq = []
+        for job in order:
+            pos, _ = self._best_insertion(seq, job)
+            seq.insert(pos, job)
+        return seq
+
+    def local_search(self, sequence, deadline, check=None, current=None):
+        seq = sequence[:]
+        n = len(seq)
+        if current is None:
+            current = self.calculate_makespan(seq)
+        if n < 2:
+            return seq, current
+        forward = self._forward
+        backward = self._backward
+        best_ins = self._best_insertion
+        now = time.time
+        # ``check[job]`` is True when that job's best re-insertion may have
+        # changed.  Seeding it with only the perturbed jobs (+ neighbours) makes
+        # one local-search pass cost O(d) rather than O(n): this is the single
+        # biggest throughput win of the IG loop, because the vast majority of
+        # jobs were already locally optimal before the destruction step.
+        if check is None:
+            check = [True] * n
+        while True:
+            jobs = [job for job in seq if check[job]]
+            if not jobs:
+                break
+            random.shuffle(jobs)
+            improved = False
+            for job in jobs:
+                if now() >= deadline:
+                    return seq, current
+                if not check[job]:
+                    continue
+                idx = seq.index(job)
+                base = seq[:idx] + seq[idx + 1:]
+                E = forward(base)
+                Q = backward(base)
+                pos, ms = best_ins(base, job, E, Q)
+                check[job] = False
+                if ms < current:
+                    base.insert(pos, job)
+                    lo = min(idx, pos)
+                    hi = max(idx, pos)
+                    for k in range(lo, hi + 1):
+                        check[base[k]] = True
+                    check[job] = False
+                    seq = base
+                    current = ms
+                    improved = True
+            if not improved:
+                break
+        return seq, current
+
+    def _construct(self, remaining, removed):
+        # Return the exact makespan too: the last best-insertion evaluation
+        # already yields it, so callers avoid a redundant O(n*m) evaluation.
+        seq = remaining[:]
+        ms = 0
+        for job in removed:
+            pos, ms = self._best_insertion(seq, job)
+            seq.insert(pos, job)
+        return seq, ms
+
+    def _compute_forward_times(self, sequence):
+        """计算前向完成时间 E[i][j] = 前i个工件在机器j上的完成时间"""
+        k = len(sequence)
+        m = self.n_machines
+        E = np.zeros((k + 1, m + 1))  # E[0][j] = 0, E[i][0] = 0
+
+        for i in range(1, k + 1):
+            job = sequence[i - 1]  # 第i个位置的工件（0-based索引）
+            for j in range(1, m + 1):
+                # E[i][j] = max(前一个工件在当前机器的完成时间, 当前工件在前一台机器的完成时间) + 当前处理时间
+                E[i][j] = max(E[i - 1][j], E[i][j - 1]) + self.processing_times[job][j - 1]
+        return E
+
+    def _compute_backward_times(self, sequence):
+        """计算反向尾部时间 Q[i][j] = 从位置i开始到序列结束在机器j上需要的时间"""
+        k = len(sequence)
+        m = self.n_machines
+        # Q[k+1][j] = 0 (序列结束), Q[i][m+1] = 0 (最后一台机器之后)
+        Q = np.zeros((k + 2, m + 2))
+
+        # 从后往前计算
+        for i in range(k, 0, -1):
+            job = sequence[i - 1]  # 位置i对应的工件
+            for j in range(m, 0, -1):
+                # Q[i][j] = max(下一个位置在当前机器的时间, 当前位置在下一台机器的时间) + 当前处理时间
+                Q[i][j] = max(Q[i + 1][j], Q[i][j + 1]) + self.processing_times[job][j - 1]
+        return Q
+
+    def _insert_and_evaluate(self, E, Q, sequence, job_to_insert, insert_pos):
+        """评估在指定位置插入工件后的makespan"""
+        m = self.n_machines
+        # F[j] = 插入工件在机器j上的完成时间
+        F = np.zeros(m + 1)
+
+        # 计算插入工件在每台机器上的完成时间
+        for j in range(1, m + 1):
+            # max(前面工件在当前机器的完成时间, 当前工件在前一台机器的完成时间) + 处理时间
+            F[j] = max(E[insert_pos][j], F[j - 1]) + self.processing_times[job_to_insert][j - 1]
+
+        # 计算makespan = max(插入工件的完成时间 + 后续工件的尾部时间)
+        makespan = 0
+        for j in range(1, m + 1):
+            # 添加边界检查
+            if insert_pos + 1 < Q.shape[0]:
+                makespan = max(makespan, F[j] + Q[insert_pos + 1][j])
+            else:
+                makespan = max(makespan, F[j])  # 如果插在最后，没有尾部时间
+        return makespan
+
+    def neh_heuristic(self) -> Tuple[List[int], float]:
+        """使用NEH启发式算法"""
+        # 按总处理时间降序排列作业
+        job_order = np.argsort(-self.processing_times.sum(axis=1)).tolist()
+        sequence = [job_order[0]]
+
+        # 初始序列只有一个工件，计算其makespan
+        final_makespan = self.calculate_makespan(sequence)
+
+        for k in range(1, self.n_jobs):
+            job = job_order[k]
+            best_makespan = float('inf')
+            best_position = 0
+
+            # 计算当前序列的前向完成时间和反向尾部时间
+            E = self._compute_forward_times(sequence)
+            Q = self._compute_backward_times(sequence)
+
+            # 尝试所有可能的插入位置
+            for i in range(len(sequence) + 1):
+                ms = self._insert_and_evaluate(E, Q, sequence, job, i)
+                if ms < best_makespan:
+                    best_makespan = ms
+                    best_position = i
+
+            sequence.insert(best_position, job)
+            final_makespan = best_makespan  # 更新最终makespan
+
+        return sequence, final_makespan
+
+    def destruction_phase(self, sequence: List[int]) -> Tuple[List[int], List[int]]:
+        """破坏阶段：随机移除d_max个工件"""
+        # 固定破坏 d_max 个工件
+        d = self.d_max
+        # 确保破坏数量不超过序列长度
+        d = min(d, len(sequence))
+        # 随机选择 d 个位置
+        positions = random.sample(range(len(sequence)), d)
+        # 移除选中的工件
+        removed_jobs = [sequence[p] for p in sorted(positions, reverse=True)]
+        remaining_sequence = sequence.copy()
+        for p in sorted(positions, reverse=True):
+            remaining_sequence.pop(p)
+        return remaining_sequence, removed_jobs
+
+    def construction_phase(self, sequence: List[int], candidates: List[int], start_time=None, actual_time_limit=None, fallback_sequence=None) -> List[int]:
+        """
+        构造阶段：使用插入法重新构建序列，增加时间检查。
+        超时时直接返回 fallback_sequence（即破坏前的完整解）。
+        """
+        seq = sequence.copy()
+        for job in candidates:
+            # 时间检查
+            if actual_time_limit is not None and start_time is not None:
+                if (time.time() - start_time) >= actual_time_limit:
+                    # 超时，直接返回破坏前的完整解
+                    return fallback_sequence if fallback_sequence is not None else seq
+            best_makespan = float('inf')
+            best_position = 0
+            E = self._compute_forward_times(seq)
+            Q = self._compute_backward_times(seq)
+            for i in range(len(seq) + 1):
+                ms = self._insert_and_evaluate(E, Q, seq, job, i)
+                if ms < best_makespan:
+                    best_makespan = ms
+                    best_position = i
+            seq.insert(best_position, job)
+        return seq
+
+    def local_search_insertion(self, sequence: List[int], start_time=None, actual_time_limit=None) -> List[int]:
+        seq = sequence.copy()
+        E = self._compute_forward_times(seq)
+        current_makespan = E[len(seq)][self.n_machines]
+        for i in range(len(seq)):
+            # 时间检查
+            if actual_time_limit is not None and start_time is not None:
+                if (time.time() - start_time) >= actual_time_limit:
+                    return seq  # 这里 seq 一定是完整的
+            job = seq[i]
+            seq.pop(i)
+            E_removed = self._compute_forward_times(seq)
+            Q_removed = self._compute_backward_times(seq)
+            best_pos = i
+            best_makespan = current_makespan
+            for j in range(len(seq) + 1):
+                makespan = self._insert_and_evaluate(E_removed, Q_removed, seq, job, j)
+                if makespan < best_makespan:
+                    best_makespan = makespan
+                    best_pos = j
+            seq.insert(best_pos, job)
+            if best_makespan < current_makespan:
+                return seq
+        return seq
+
+    def solve(self, start_time=None, time_limit=None, instance_name="unknown"):
+        if start_time is None:
+            start_time = time.time()
+        if time_limit is None:
+            time_limit = self.n_jobs * self.n_machines * 0.03
+        deadline = start_time + max(0.001, time_limit * 0.985 - 0.01)
+        total_budget = max(1e-3, deadline - start_time)
+        # Tail of the budget is spent intensifying around the incumbent.
+        intens_start = start_time + total_budget * 0.72
+        # Keep a small slice for one final full local-search polish.
+        loop_deadline = deadline - total_budget * 0.02
+        # Reserve only ~5% of the budget for NEH restarts.
+        restart_deadline = min(deadline, start_time + total_budget * 0.05)
+
+        # --- Initialization: best of several (randomized) NEH restarts ---
+        best_init = None
+        best_init_ms = 10**18
+        seq = self.neh()
+        ms = self.calculate_makespan(seq)
+        if ms < best_init_ms:
+            best_init, best_init_ms = seq, ms
+        for _ in range(20):
+            if time.time() >= restart_deadline:
+                break
+            seq = self.neh(randomized=True)
+            ms = self.calculate_makespan(seq)
+            if ms < best_init_ms:
+                best_init, best_init_ms = seq, ms
+        seq = best_init
+        cur = best_init_ms
+
+        if time.time() < deadline:
+            seq, cur = self.local_search(seq, deadline)
+
+        best = seq[:]
+        best_ms = cur
+
+        total_pt = 0
+        for row in self.p:
+            total_pt += sum(row)
+        temp0 = 0.4 * total_pt / (max(1, self.n_jobs * self.n_machines) * 10.0)
+        if temp0 < 1e-9:
+            temp0 = 1e-9
+
+        n = len(best)
+        if n <= 1:
+            return best, best_ms, None
+
+        base_d = max(4, min(8, n // 60))
+        stagnation = 0
+        stag_limit = max(50, n // 2)
+        intens_done = False
+
+        while True:
+            now = time.time()
+            if now >= loop_deadline:
+                break
+            # Linear cooling: exploration early, exploitation late.
+            frac = min(1.0, (now - start_time) / total_budget)
+            temp = temp0 * (1.0 - 0.65 * frac)
+            if temp < 1e-9:
+                temp = 1e-9
+
+            in_intens = now >= intens_start
+            if in_intens and not intens_done:
+                seq = best[:]
+                cur = best_ms
+                stagnation = 0
+                intens_done = True
+
+            if stagnation >= stag_limit:
+                # Escape plateau: restart from incumbent with an extra-large
+                # destruction (large during exploration, small when intensifying).
+                seq = best[:]
+                cur = best_ms
+                stagnation = 0
+                if in_intens:
+                    dd = min(n - 1, base_d + random.randint(1, 3))
+                    force_accept = False
+                else:
+                    dd = min(n - 1, base_d + random.randint(6, 10))
+                    force_accept = True
+            else:
+                if in_intens:
+                    dd = base_d if random.random() < 0.85 else min(n - 1, base_d + 2)
+                else:
+                    if random.random() < 0.7:
+                        dd = base_d
+                    else:
+                        dd = random.randint(base_d + 1, min(base_d + 4, n - 1))
+                force_accept = False
+            dd = min(dd, n - 1)
+            if dd <= 0:
+                break
+
+            positions = random.sample(range(n), dd)
+            pos_set = set(positions)
+            remaining = [seq[i] for i in range(n) if i not in pos_set]
+            removed = [seq[i] for i in positions]
+            random.shuffle(removed)
+
+            candidate, cand_ms = self._construct(remaining, removed)
+            # Seed the dirty mask with the perturbed jobs and their immediate
+            # neighbours; the rest of the sequence was locally optimal before
+            # destruction, so a cheap O(d) pass is enough to re-optimise.
+            check = [False] * n
+            for job in removed:
+                idx = candidate.index(job)
+                check[job] = True
+                if idx > 0:
+                    check[candidate[idx - 1]] = True
+                if idx + 1 < n:
+                    check[candidate[idx + 1]] = True
+            candidate, cand_ms = self.local_search(candidate, loop_deadline, check, cand_ms)
+
+            if force_accept:
+                seq = candidate
+                cur = cand_ms
+            else:
+                delta = cand_ms - cur
+                if delta <= 0:
+                    seq = candidate
+                    cur = cand_ms
+                elif not in_intens and random.random() < math.exp(-delta / temp):
+                    seq = candidate
+                    cur = cand_ms
+
+            if cand_ms < best_ms:
+                best = candidate[:]
+                best_ms = cand_ms
+                stagnation = 0
+            else:
+                stagnation += 1
+
+        # Final polish: run a full insertion local search on the incumbent to
+        # make it a true local optimum, then keep perturbing + re-optimising
+        # while the reserved tail budget lasts.  A single full LS converges in a
+        # small fraction of the tail, so most of it would otherwise be idle;
+        # reinvesting it can only improve the incumbent (updates are monotone).
+        if time.time() < deadline:
+            best, best_ms = self.local_search(best, deadline, [True] * n, best_ms)
+        while time.time() < deadline:
+            dd = min(n - 1, random.randint(2, 6))
+            if dd <= 0:
+                break
+            positions = random.sample(range(n), dd)
+            pos_set = set(positions)
+            remaining = [best[i] for i in range(n) if i not in pos_set]
+            removed = [best[i] for i in positions]
+            random.shuffle(removed)
+            trial, tms = self._construct(remaining, removed)
+            check = [False] * n
+            for job in removed:
+                idx = trial.index(job)
+                check[job] = True
+                if idx > 0:
+                    check[trial[idx - 1]] = True
+                if idx + 1 < n:
+                    check[trial[idx + 1]] = True
+            trial, tms = self.local_search(trial, deadline, check, tms)
+            if tms < best_ms:
+                best, best_ms = trial, tms
+        best_ms = self.calculate_makespan(best)
+        return best, best_ms, None
+
+
+def plot_gantt_chart(
+    sequence: List[int],
+    schedules: List[List[Tuple[float, float]]],
+    makespan: float,
+    output_path: str,
+    title: str = "PFSP Gantt Chart",
+) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    n_machines = len(schedules[0]) if schedules else 0
+    fig_width = max(10, min(18, makespan / 80))
+    fig_height = max(4, 1.0 + n_machines * 0.7)
+    fig, ax = plt.subplots(figsize=(fig_width, fig_height))
+    colors = plt.get_cmap("tab20", max(len(sequence), 1))
+
+    for seq_idx, job in enumerate(sequence):
+        for machine_idx, (start_time, end_time) in enumerate(schedules[seq_idx]):
+            duration = end_time - start_time
+            ax.barh(
+                machine_idx,
+                duration,
+                left=start_time,
+                height=0.62,
+                color=colors(seq_idx % colors.N),
+                edgecolor="black",
+                linewidth=0.6,
+            )
+            if duration > makespan * 0.025:
+                ax.text(
+                    start_time + duration / 2,
+                    machine_idx,
+                    f"J{job}",
+                    ha="center",
+                    va="center",
+                    fontsize=8,
+                    color="black",
+                )
+
+    ax.set_title(f"{title} | Cmax={makespan:.0f}")
+    ax.set_xlabel("Time")
+    ax.set_ylabel("Machine")
+    ax.set_yticks(range(n_machines))
+    ax.set_yticklabels([f"M{idx}" for idx in range(n_machines)])
+    ax.set_xlim(0, makespan * 1.02 if makespan > 0 else 1)
+    ax.grid(axis="x", linestyle="--", linewidth=0.5, alpha=0.45)
+    ax.invert_yaxis()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=180)
+    plt.close(fig)
+
+
+def main() -> None:
+    # Configuration
+    instance_path = "/data/lyf/problems/nwpfsp/VRF_Instances/Small/VFR20_5_1_Gap.txt"
+    output_path = "/data/lyf/problems/nwpfsp/VFR20_5_1_Gap_ig_v0_pfsp_gantt.png"
+    random_seed = 0
+
+    random.seed(random_seed)
+    np.random.seed(random_seed)
+
+    processing_times, n_jobs, n_machines = read_instance(instance_path)
+    time_limit = n_jobs * n_machines * 0.03
+    solver = IG(processing_times, n_jobs, n_machines)
+    sequence, makespan, schedules = solver.solve(time_limit=time_limit)
+
+    plot_gantt_chart(
+        sequence,
+        schedules,
+        makespan,
+        output_path,
+        title=os.path.basename(instance_path),
+    )
+    print(f"instance: {instance_path}")
+    print(f"time_limit: {time_limit:.3f}s")
+    print(f"sequence: {sequence}")
+    print(f"makespan: {makespan:.0f}")
+    print(f"gantt_chart: {output_path}")
+
+
+
+if __name__ == "__main__":
+    import argparse, json
+    p=argparse.ArgumentParser()
+    p.add_argument('--instance',required=True);p.add_argument('--output',required=True)
+    p.add_argument('--time-limit',type=float,required=True);p.add_argument('--seed',type=int,required=True)
+    a=p.parse_args();random.seed(a.seed);np.random.seed(a.seed % (2**32))
+    matrix,n,m=read_instance(a.instance)
+    sequence,makespan,_=IG(matrix,n,m).solve(time_limit=a.time_limit)
+    Path(a.output).write_text(json.dumps({'permutation':[int(j) for j in sequence],'makespan':int(makespan)}))
+
+```
+
+# Task
+Suggest improvements to the program that will improve its FITNESS SCORE.
+The system maintains diversity across these dimensions: None
+Different solutions with similar fitness but different features are valuable.
+
+You MUST use the exact SEARCH/REPLACE diff format shown below to indicate changes:
+
+<<<<<<< SEARCH
+# Original code to find and replace (must match exactly)
+=======
+# New replacement code
+>>>>>>> REPLACE
+
+Example of valid diff format:
+<<<<<<< SEARCH
+for i in range(m):
+    for j in range(p):
+        for k in range(n):
+            C[i, j] += A[i, k] * B[k, j]
+=======
+# Reorder loops for better memory access pattern
+for i in range(m):
+    for k in range(n):
+        for j in range(p):
+            C[i, j] += A[i, k] * B[k, j]
+>>>>>>> REPLACE
+
+You can suggest multiple changes. Each SEARCH section must exactly match code in the current program.
+Be thoughtful about your changes and explain your reasoning thoroughly.
+
+IMPORTANT: Do not rewrite the entire program - focus on targeted improvements.

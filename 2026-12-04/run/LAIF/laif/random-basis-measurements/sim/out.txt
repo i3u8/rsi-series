@@ -1,0 +1,29 @@
+1. codimension count: rank d - m - 1 for d = 2..8 and every dark count m, so the blind bases of a fixed (psi, u) have codimension d - 1 + m
+2. three uniformly random bases, least squares from 40 starts per instance:
+   K = 3, d = 3: zero at a regular state in 10/10 instances; residual of the best point between 2.1e-16 and 6.7e-16
+   K = 3, d = 4: zero at a regular state in 10/10 instances; residual of the best point between 2.2e-16 and 6.7e-16
+   K = 3, d = 5: zero at a regular state in 10/10 instances; residual of the best point between 2.2e-16 and 6.7e-16
+   K = 3, d = 6: zero at a regular state in 10/10 instances; residual of the best point between 8.2e-17 and 8.9e-16
+   K = 3, d = 8: zero at a regular state in 10/10 instances; residual of the best point between 8.0e-17 and 8.9e-16
+   K = 3, d = 10: zero at a regular state in 10/10 instances; residual of the best point between 1.2e-16 and 8.9e-16
+   K = 3, d = 12: zero at a regular state in 10/10 instances; residual of the best point between 2.2e-16 and 3.3e-14
+3. exact certificates:
+   d = 3: h = 1.6e-14 < 1/2, root within 2.1e-16 (infinity norm), smallest outcome probability 1.1e-02: certified
+   d = 4: h = 4.4e-13 < 1/2, root within 4.4e-16 (infinity norm), smallest outcome probability 1.1e-02: certified
+   d = 5: h = 4.9e-13 < 1/2, root within 7.7e-16 (infinity norm), smallest outcome probability 7.2e-05: certified
+   d = 6: h = 3.5e-13 < 1/2, root within 7.2e-16 (infinity norm), smallest outcome probability 2.8e-03: certified
+   d = 7: h = 3.6e-13 < 1/2, root within 5.1e-16 (infinity norm), smallest outcome probability 4.9e-05: certified
+   d = 8: h = 4.4e-13 < 1/2, root within 4.2e-16 (infinity norm), smallest outcome probability 4.1e-04: certified
+   d = 9: h = 2.2e-12 < 1/2, root within 9.1e-16 (infinity norm), smallest outcome probability 1.1e-04: certified
+   d = 10: h = 1.9e-12 < 1/2, root within 6.5e-16 (infinity norm), smallest outcome probability 9.7e-05: certified
+   d = 11: h = 4.2e-13 < 1/2, root within 2.1e-16 (infinity norm), smallest outcome probability 9.4e-04: certified
+   d = 12: h = 6.6e-12 < 1/2, root within 9.3e-16 (infinity norm), smallest outcome probability 2.2e-03: certified
+4. four uniformly random bases:
+   K = 4, d = 3: zero at a regular state in 0/5 instances; residual of the best point between 4.4e-02 and 1.1e-01
+   K = 4, d = 4: zero at a regular state in 0/5 instances; residual of the best point between 5.1e-03 and 1.4e-02
+   K = 4, d = 5: zero at a regular state in 0/5 instances; residual of the best point between 2.1e-03 and 6.0e-03
+   K = 4, d = 6: zero at a regular state in 0/5 instances; residual of the best point between 9.9e-04 and 2.5e-03
+5. 3n <= 4n - 2 alpha(n) + eps(n) for n = 2 and every 4 <= n < 10^5 (not for n = 3): three bases excluded for d = 3 and d >= 5
+   top degree of the mod 2 dual class verified for n < 200; three bases are excluded (3n < 2n + 2 i(n)) for d = [5, 9, 10, 17, 18, 19, 20, 21, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85]
+   three mutually unbiased bases in d = 5: zero with residual 2.2e-16 at smallest outcome probability 3.8e-05
+all checks passed

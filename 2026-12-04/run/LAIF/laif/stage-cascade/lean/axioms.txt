@@ -1,0 +1,6 @@
+'StageCascade.M_mulVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageCascade.web_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageCascade.browsing_rises_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageCascade.one_species_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageCascade.det_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StageCascade.slope_pos' depends on axioms: [propext, Classical.choice, Quot.sound]

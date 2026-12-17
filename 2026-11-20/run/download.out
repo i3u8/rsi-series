@@ -1,0 +1,3 @@
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/train/items.json  (36 rows)
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/val/items.json  (35 rows)
+  wrote data/ablation_splits/livemathematicianbench/2-2-6_seed42/test/items.json  (106 rows)

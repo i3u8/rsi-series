@@ -1,0 +1,10 @@
+name = "FifoNetwork"
+defaultTargets = ["FifoNetwork"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "master"
+
+[[lean_lib]]
+name = "FifoNetwork"
