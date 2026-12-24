@@ -1,0 +1,13 @@
+{
+  "_doc": "USD per million tokens. in = uncached input, cache_write = 5-minute write. Used to pre-reserve a hard per-call ceiling and to price runs that do not meter their own cost. OpenRouter's metered usage.cost overrides when present. A model missing here is UNPRICED: every paid call to it is refused (fail closed).",
+  "claude-opus-5-5": {"in": 4.0, "out": 20.0, "cache_read": 0.2, "cache_write": 5.0, "source": "platform.claude.com pricing 2026-09-23"},
+  "anthropic/claude-opus-5.5": {"in": 4.0, "out": 20.0, "cache_read": 0.2, "cache_write": 5.0, "source": "OpenRouter list 2026-11-06 (keys-openrouter preflight); cache rates as direct"},
+  "claude-sonnet-5-5": {"in": 2.0, "out": 10.0, "cache_read": 0.1, "cache_write": 2.5, "source": "platform.claude.com pricing 2026-11-18"},
+  "claude-haiku-5-5": {"in": 0.5, "out": 2.5, "cache_read": 0.05, "cache_write": 0.625, "source": "platform.claude.com pricing 2026-11-18; the dearer tier (prompts over 100,000 tokens) as the bound, the tier up to 100,000 tokens is one fifth of it"},
+  "claude-opus-4-8": {"in": 5.0, "out": 25.0, "cache_read": 0.5, "cache_write": 6.25, "source": "OpenRouter list 2026-11-06; cache rates assumed 0.1x / 1.25x"},
+  "anthropic/claude-opus-4.8": {"in": 5.0, "out": 25.0, "cache_read": 0.5, "cache_write": 6.25, "source": "OpenRouter list 2026-11-06; cache rates assumed 0.1x / 1.25x"},
+  "kimi-k3": {"in": 3.0, "out": 15.0, "cache_read": 0.3, "cache_write": 3.0, "source": "vendor list price, as of 2026-11"},
+  "gpt-6-sol": {"in": 10.0, "out": 50.0, "cache_read": 1.0, "cache_write": 10.0, "assumed_upper_bound": true, "source": "no published rate on record; priced at the highest GPT rate on record as a conservative bound. Replace with the real rate."},
+  "z-ai/glm-5": {"in": 1.0, "out": 3.2, "cache_read": 1.0, "cache_write": 1.0, "source": "OpenRouter list 2026-11-06"},
+  "openai/gpt-oss-120b": {"in": 0.35, "out": 0.6, "cache_read": 0.35, "cache_write": 0.35, "source": "OpenRouter list 2026-11-06 (highest host input rate)"}
+}

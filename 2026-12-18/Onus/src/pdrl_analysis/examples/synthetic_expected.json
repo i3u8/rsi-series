@@ -1,0 +1,528 @@
+{
+ "analyse": {
+  "accepted": [
+   "syn-01-clear-gain",
+   "syn-06-judge-scores-no-roles"
+  ],
+  "by_reading": {
+   "not proven": 2,
+   "proven gain": 3,
+   "proven loss": 1
+  },
+  "experiments": {
+   "syn-01-clear-gain": {
+    "accept": true,
+    "accept_rule": {
+     "accept": true,
+     "ci_ok": true,
+     "control_deltas": {
+      "c1": 0.0,
+      "c2": 0.19999999999999996
+     },
+     "controls_moved_down": [],
+     "controls_ok": true,
+     "lower_bound": 0.35000000000000003,
+     "p_gain": 6.103515625e-05,
+     "permutation_ok": true
+    },
+    "all_cases": {
+     "base": 0.46666666666666673,
+     "branch": 0.9666666666666667,
+     "ci95": [
+      0.19999999999999996,
+      0.8
+     ],
+     "ci_only_reading": "proven gain",
+     "delta": 0.49999999999999994,
+     "n_cases": 6,
+     "n_differing": 15,
+     "n_pairs": 30,
+     "p_gain": 4.999750012499375e-05,
+     "p_loss": 1.0,
+     "perm_method": "monte_carlo",
+     "reading": "proven gain"
+    },
+    "controls": {
+     "moved_down": [],
+     "n": 2,
+     "per_control_delta": {
+      "c1": 0.0,
+      "c2": 0.19999999999999996
+     }
+    },
+    "gain": {
+     "base": 0.25,
+     "branch": 0.95,
+     "ci95": [
+      0.3500000000000001,
+      0.95
+     ],
+     "ci_only_reading": "proven gain",
+     "delta": 0.7,
+     "n_cases": 4,
+     "n_differing": 14,
+     "n_pairs": 20,
+     "p_gain": 6.103515625e-05,
+     "p_loss": 1.0,
+     "perm_method": "exact",
+     "reading": "proven gain"
+    },
+    "gain_basis": "finding cases"
+   },
+   "syn-02-no-change": {
+    "accept": false,
+    "accept_rule": {
+     "accept": false,
+     "ci_ok": false,
+     "control_deltas": {
+      "c1": 0.0
+     },
+     "controls_moved_down": [],
+     "controls_ok": true,
+     "lower_bound": -0.6000000000000001,
+     "p_gain": 0.91015625,
+     "permutation_ok": false
+    },
+    "all_cases": {
+     "base": 0.7,
+     "branch": 0.55,
+     "ci95": [
+      -0.4999999999999999,
+      0.2
+     ],
+     "ci_only_reading": "not proven",
+     "delta": -0.1499999999999999,
+     "n_cases": 4,
+     "n_differing": 9,
+     "n_pairs": 20,
+     "p_gain": 0.91015625,
+     "p_loss": 0.25390625,
+     "perm_method": "exact",
+     "reading": "not proven"
+    },
+    "controls": {
+     "moved_down": [],
+     "n": 1,
+     "per_control_delta": {
+      "c1": 0.0
+     }
+    },
+    "gain": {
+     "base": 0.6,
+     "branch": 0.39999999999999997,
+     "ci95": [
+      -0.6000000000000001,
+      0.33333333333333326
+     ],
+     "ci_only_reading": "not proven",
+     "delta": -0.2,
+     "n_cases": 3,
+     "n_differing": 9,
+     "n_pairs": 15,
+     "p_gain": 0.91015625,
+     "p_loss": 0.25390625,
+     "perm_method": "exact",
+     "reading": "not proven"
+    },
+    "gain_basis": "finding cases"
+   },
+   "syn-03-gain-control-drops": {
+    "accept": false,
+    "accept_rule": {
+     "accept": false,
+     "ci_ok": true,
+     "control_deltas": {
+      "c1": -0.6,
+      "c2": 0.0
+     },
+     "controls_moved_down": [
+      "c1"
+     ],
+     "controls_ok": false,
+     "lower_bound": 0.5,
+     "p_gain": 4.999750012499375e-05,
+     "permutation_ok": true
+    },
+    "all_cases": {
+     "base": 0.5,
+     "branch": 0.9,
+     "ci95": [
+      -0.09999999999999998,
+      0.8
+     ],
+     "ci_only_reading": "not proven",
+     "delta": 0.4,
+     "n_cases": 6,
+     "n_differing": 18,
+     "n_pairs": 30,
+     "p_gain": 0.0038498075096245186,
+     "p_loss": 0.99950002499875,
+     "perm_method": "monte_carlo",
+     "reading": "not proven"
+    },
+    "controls": {
+     "moved_down": [
+      "c1"
+     ],
+     "n": 2,
+     "per_control_delta": {
+      "c1": -0.6,
+      "c2": 0.0
+     }
+    },
+    "gain": {
+     "base": 0.25,
+     "branch": 1.0,
+     "ci95": [
+      0.5,
+      0.95
+     ],
+     "ci_only_reading": "proven gain",
+     "delta": 0.75,
+     "n_cases": 4,
+     "n_differing": 15,
+     "n_pairs": 20,
+     "p_gain": 4.999750012499375e-05,
+     "p_loss": 1.0,
+     "perm_method": "monte_carlo",
+     "reading": "proven gain"
+    },
+    "gain_basis": "finding cases"
+   },
+   "syn-04-small-gain": {
+    "accept": false,
+    "accept_rule": {
+     "accept": false,
+     "ci_ok": false,
+     "control_deltas": {
+      "c1": 0.0
+     },
+     "controls_moved_down": [],
+     "controls_ok": true,
+     "lower_bound": -0.6666666666666667,
+     "p_gain": 1.0,
+     "permutation_ok": false
+    },
+    "all_cases": {
+     "base": 0.6666666666666666,
+     "branch": 0.5555555555555555,
+     "ci95": [
+      -0.5555555555555556,
+      0.2222222222222222
+     ],
+     "ci_only_reading": "not proven",
+     "delta": -0.11111111111111116,
+     "n_cases": 3,
+     "n_differing": 1,
+     "n_pairs": 9,
+     "p_gain": 1.0,
+     "p_loss": 0.5,
+     "perm_method": "exact",
+     "reading": "not proven"
+    },
+    "controls": {
+     "moved_down": [],
+     "n": 1,
+     "per_control_delta": {
+      "c1": 0.0
+     }
+    },
+    "gain": {
+     "base": 0.5,
+     "branch": 0.3333333333333333,
+     "ci95": [
+      -0.6666666666666667,
+      0.33333333333333337
+     ],
+     "ci_only_reading": "not proven",
+     "delta": -0.16666666666666669,
+     "n_cases": 2,
+     "n_differing": 1,
+     "n_pairs": 6,
+     "p_gain": 1.0,
+     "p_loss": 0.5,
+     "perm_method": "exact",
+     "reading": "not proven"
+    },
+    "gain_basis": "finding cases"
+   },
+   "syn-05-loss": {
+    "accept": false,
+    "accept_rule": {
+     "accept": false,
+     "ci_ok": false,
+     "control_deltas": {
+      "c1": 0.0
+     },
+     "controls_moved_down": [],
+     "controls_ok": true,
+     "lower_bound": -0.95,
+     "p_gain": 1.0,
+     "permutation_ok": false
+    },
+    "all_cases": {
+     "base": 0.8400000000000001,
+     "branch": 0.32,
+     "ci95": [
+      -0.84,
+      -0.15999999999999992
+     ],
+     "ci_only_reading": "proven loss",
+     "delta": -0.52,
+     "n_cases": 5,
+     "n_differing": 13,
+     "n_pairs": 25,
+     "p_gain": 1.0,
+     "p_loss": 0.0001220703125,
+     "perm_method": "exact",
+     "reading": "proven loss"
+    },
+    "controls": {
+     "moved_down": [],
+     "n": 1,
+     "per_control_delta": {
+      "c1": 0.0
+     }
+    },
+    "gain": {
+     "base": 0.8,
+     "branch": 0.15000000000000002,
+     "ci95": [
+      -0.95,
+      -0.3
+     ],
+     "ci_only_reading": "proven loss",
+     "delta": -0.65,
+     "n_cases": 4,
+     "n_differing": 13,
+     "n_pairs": 20,
+     "p_gain": 1.0,
+     "p_loss": 0.0001220703125,
+     "perm_method": "exact",
+     "reading": "proven loss"
+    },
+    "gain_basis": "finding cases"
+   },
+   "syn-06-judge-scores-no-roles": {
+    "accept": true,
+    "accept_rule": {
+     "accept": true,
+     "ci_ok": true,
+     "control_deltas": {},
+     "controls_moved_down": [],
+     "controls_ok": true,
+     "lower_bound": 0.10420624999999997,
+     "p_gain": 0.0009765625,
+     "permutation_ok": true
+    },
+    "all_cases": {
+     "base": 0.3124875,
+     "branch": 0.60418125,
+     "ci95": [
+      0.10420624999999994,
+      0.4791875
+     ],
+     "ci_only_reading": "proven gain",
+     "delta": 0.29169375000000003,
+     "n_cases": 4,
+     "n_differing": 10,
+     "n_pairs": 16,
+     "p_gain": 0.0009765625,
+     "p_loss": 1.0,
+     "perm_method": "exact",
+     "reading": "proven gain"
+    },
+    "controls": {
+     "moved_down": [],
+     "n": 0,
+     "per_control_delta": {}
+    },
+    "gain": {
+     "base": 0.3124875,
+     "branch": 0.60418125,
+     "ci95": [
+      0.10420624999999994,
+      0.4791875
+     ],
+     "ci_only_reading": "proven gain",
+     "delta": 0.29169375000000003,
+     "n_cases": 4,
+     "n_differing": 10,
+     "n_pairs": 16,
+     "p_gain": 0.0009765625,
+     "p_loss": 1.0,
+     "perm_method": "exact",
+     "reading": "proven gain"
+    },
+    "gain_basis": "all non-control cases (no case marked as finding)"
+   }
+  },
+  "n_experiments": 6,
+  "params": {
+   "alpha_one_sided": 0.025,
+   "control_tolerance": 0.2,
+   "n_boot": 2000,
+   "seed": 20261118
+  }
+ },
+ "false_win": {
+  "best_of_k": {
+   "1": {
+    "ci_controls_false_win_rate": 0.008333333333333333,
+    "ci_only_false_win_rate": 0.008333333333333333,
+    "experiments_where_pd_ever_accepts_noise": 0,
+    "naive_ci95_over_experiments": [
+     0.35833333333333334,
+     0.4666666666666666
+    ],
+    "naive_keep_best_false_win_rate": 0.41250000000000003,
+    "pd_ci95_over_experiments": [
+     0.0,
+     0.0
+    ],
+    "pd_false_win_rate": 0.0,
+    "rrsi_ci95_over_experiments": [
+     0.0,
+     0.0
+    ],
+    "rrsi_false_win_rate": 0.0
+   },
+   "4": {
+    "ci_controls_false_win_rate": 0.0375,
+    "ci_only_false_win_rate": 0.0375,
+    "experiments_where_pd_ever_accepts_noise": 1,
+    "naive_ci95_over_experiments": [
+     0.6749999999999999,
+     0.7833333333333333
+    ],
+    "naive_keep_best_false_win_rate": 0.7333333333333334,
+    "pd_ci95_over_experiments": [
+     0.0,
+     0.012500000000000002
+    ],
+    "pd_false_win_rate": 0.004166666666666667,
+    "rrsi_ci95_over_experiments": [
+     0.0,
+     0.0
+    ],
+    "rrsi_false_win_rate": 0.0
+   },
+   "8": {
+    "ci_controls_false_win_rate": 0.05833333333333334,
+    "ci_only_false_win_rate": 0.05833333333333334,
+    "experiments_where_pd_ever_accepts_noise": 4,
+    "naive_ci95_over_experiments": [
+     0.7833333333333333,
+     0.8375
+    ],
+    "naive_keep_best_false_win_rate": 0.8125,
+    "pd_ci95_over_experiments": [
+     0.008333333333333333,
+     0.03333333333333333
+    ],
+    "pd_false_win_rate": 0.020833333333333332,
+    "rrsi_ci95_over_experiments": [
+     0.0,
+     0.0
+    ],
+    "rrsi_false_win_rate": 0.0
+   }
+  },
+  "best_of_k_columns": {
+   "ci_controls": "ci_only AND every control holds under rule T",
+   "ci_only": "hierarchical bootstrap lower bound > 0; controls ignored",
+   "pd": "lower bound > 0 AND sign-flip p_gain < 0.025 AND controls hold under rule T",
+   "rrsi": "mean gain > the experiment's noise tolerance; no control check"
+  },
+  "control_tolerance": 0.2,
+  "controls": {
+   "control_case_comparisons": 7,
+   "control_delta_above_plus_tolerance": 0,
+   "control_delta_below_minus_tolerance": 1,
+   "experiments_with_a_control_down": 1,
+   "experiments_with_controls": 5,
+   "rate_control_down": 0.14285714285714285,
+   "rate_control_down_wilson95": [
+    0.02567895594897479,
+    0.5131345033190298
+   ],
+   "single_control_reads_proven_gain_or_loss": 0
+  },
+  "n_boot": 200,
+  "n_experiments": 6,
+  "n_sim_per_experiment": 40,
+  "power": {
+   "ci_controls_accepts_real_data": 2,
+   "ci_controls_wilson95": [
+    0.3423719528896193,
+    1.0
+   ],
+   "ci_only_accepts_real_data": 2,
+   "ci_only_wilson95": [
+    0.3423719528896193,
+    1.0
+   ],
+   "n_boot_real_data": 2000,
+   "n_boot_replicates": 100,
+   "n_experiments": 2,
+   "n_sim_per_experiment": 50,
+   "naive_accepts_real_data": 2,
+   "naive_wilson95": [
+    0.3423719528896193,
+    1.0
+   ],
+   "pd_accepts_real_data": 2,
+   "pd_wilson95": [
+    0.3423719528896193,
+    1.0
+   ],
+   "replicate_ci_controls_accept_rate_mean": 0.94,
+   "replicate_ci_only_accept_rate_mean": 0.94,
+   "replicate_naive_accept_rate_mean": 1.0,
+   "replicate_pd_accept_rate_mean": 0.9299999999999999,
+   "replicate_rrsi_accept_rate_mean": 0.73,
+   "rrsi_accepts_real_data": 2,
+   "rrsi_wilson95": [
+    0.3423719528896193,
+    1.0
+   ]
+  },
+  "rrsi": {
+   "n_null_splits": 2000,
+   "noise_tolerance": "|1st percentile| of random half-splits of the experiment's own base reps",
+   "noise_tolerance_by_experiment": {
+    "syn-01-clear-gain": 0.5,
+    "syn-02-no-change": 0.5,
+    "syn-03-gain-control-drops": 0.5,
+    "syn-04-small-gain": 1.0,
+    "syn-05-loss": 0.5,
+    "syn-06-judge-scores-no-roles": 0.291675
+   },
+   "percentile": 0.01,
+   "rule": "accept iff mean_case(mean_rep(branch) - mean_rep(base)) > noise_tolerance; no significance test, no control check"
+  },
+  "seed": 20261118,
+  "split_half": {
+   "ci_only_accept_rate": 0.058333333333333334,
+   "columns": {
+    "ci_only": "hierarchical bootstrap lower bound > 0",
+    "pd": "interval + permutation only: split-half has no controls",
+    "rrsi": "mean gain > the experiment's noise tolerance"
+   },
+   "comparisons": 120,
+   "n_boot": 100,
+   "n_sim_per_experiment": 20,
+   "naive_positive_delta_rate": 0.38333333333333336,
+   "pd_accept_rate": 0.0,
+   "pd_accept_wilson95": [
+    0.0,
+    0.031020271055929416
+   ],
+   "rrsi_accept_rate": 0.0,
+   "rrsi_accept_wilson95": [
+    0.0,
+    0.031020271055929416
+   ]
+  }
+ }
+}

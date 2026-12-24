@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.ruff_cache/
+.venv
+.env
+.DS_Store
+# Harbor job folders and chain run folders, at the top only: a task folder may hold folders of these names
+/jobs/
+/runs/

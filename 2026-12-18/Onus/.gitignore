@@ -1,0 +1,40 @@
+# Python / tooling
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Run outputs: they live OUTSIDE the repo ($PDRL_STORE, default ~/pdrl-runs). These patterns
+# catch a run store pointed inside the tree by mistake.
+runs/
+*-[0-9]*-[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]/
+index.jsonl
+_fleet/
+_fleet_state/
+_preflight/
+_cage_checks/
+_oracle/
+_ext_bench_root/
+_dryrun*/
+_results/
+transcripts/
+
+# Secrets and fleet state (never committed)
+.env
+.env.*
+*.env
+keys/
+fleet/keys/
+fleet/vms/
+*.ip
+*.provision.log
+known_hosts
+*_ed25519
+*_ed25519.pub
+*.pem
+*-sa.json
+model_keys.env

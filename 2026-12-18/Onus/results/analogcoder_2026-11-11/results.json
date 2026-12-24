@@ -1,0 +1,478 @@
+{
+  "rule": "pdrl-final-v2",
+  "generated_utc": "2026-11-11T11:53:10Z",
+  "dataset": "ext:analogcoder",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "fake_model": false,
+  "smoke": false,
+  "label": "in-sample, full-benchmark scoring as in MILO; held-out claims come from other benchmarks",
+  "n_test_tasks": 19,
+  "k": 5,
+  "arms": {
+    "H0": "start harness H0",
+    "H-PD": "last accepted harness (= H0 when none accepted)",
+    "H-PD_is_H0": true
+  },
+  "final": {
+    "rule": "pdrl-final-v2",
+    "n_tasks": 19,
+    "k_per_arm": 5,
+    "tasks": [
+      "p1",
+      "p10",
+      "p11",
+      "p12",
+      "p13",
+      "p14",
+      "p15",
+      "p16",
+      "p17",
+      "p2",
+      "p21",
+      "p22",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9"
+    ],
+    "level": 0.95,
+    "n_boot": 2000,
+    "seed": 20261110,
+    "bootstrap": "hierarchical: tasks, then runs within task and arm; percentile CI",
+    "h0": {
+      "pass_rate": 0.7894736842105263,
+      "ci": [
+        0.6210526315789474,
+        0.9263157894736843
+      ],
+      "n_runs": 95
+    },
+    "hpd": {
+      "pass_rate": 0.8210526315789474,
+      "ci": [
+        0.6526315789473683,
+        0.9578947368421052
+      ],
+      "n_runs": 95
+    },
+    "delta": 0.03157894736842104,
+    "delta_ci": [
+      -0.03157894736842115,
+      0.10526315789473684
+    ],
+    "delta_pp": 3.16,
+    "delta_ci_pp": [
+      -3.16,
+      10.53
+    ],
+    "permutation": {
+      "test": "paired sign-flip permutation",
+      "statistic": 0.031578947368421054,
+      "n_tasks": 19,
+      "n_pairs": 95,
+      "n_differing": 11,
+      "p_gain": 0.2744140625,
+      "p_loss": 0.88671875,
+      "method": "exact",
+      "n_perm": 2048
+    },
+    "reading_basis": {
+      "bootstrap": null,
+      "permutation": null
+    },
+    "reading": "not proven"
+  },
+  "final_run_errors": [],
+  "n_excluded_infra": 0,
+  "excluded_infra": [],
+  "duplicate_run_ids": [],
+  "cost_by_arm": {
+    "H0": {
+      "n_runs": 95,
+      "cost_usd": 10.565745,
+      "cost_usd_per_run": 0.111218,
+      "tokens": {
+        "input": 908,
+        "cache_read": 3968059,
+        "cache_write": 511841,
+        "output": 360464,
+        "thinking": 89472
+      },
+      "tokens_per_run": {
+        "input": 9.6,
+        "cache_read": 41769.0,
+        "cache_write": 5387.8,
+        "output": 3794.4,
+        "thinking": 941.8
+      },
+      "wall_s": 4308.74
+    },
+    "H-PD": {
+      "n_runs": 95,
+      "cost_usd": 10.198748,
+      "cost_usd_per_run": 0.107355,
+      "tokens": {
+        "input": 916,
+        "cache_read": 3934691,
+        "cache_write": 463834,
+        "output": 354448,
+        "thinking": 80443
+      },
+      "tokens_per_run": {
+        "input": 9.6,
+        "cache_read": 41417.8,
+        "cache_write": 4882.5,
+        "output": 3731.0,
+        "thinking": 846.8
+      },
+      "wall_s": 4403.11
+    }
+  },
+  "cost_usd_run_total": 50.316539,
+  "accepted_changes": [],
+  "n_accepted": 0,
+  "ab": {
+    "decision": false,
+    "reason": null,
+    "infra": false,
+    "candidate_not_in_context": false,
+    "candidate_context": {
+      "applies": false,
+      "n_runs": 0,
+      "n_scored": 0,
+      "n_in_context": 0
+    },
+    "lower_bound": -0.1,
+    "permutation_p_gain": 0.3125,
+    "protected": [
+      "p1",
+      "p15",
+      "p5"
+    ],
+    "protected_source": "pre-registered fixed subset of the always-pass tasks (distinct from the check split)",
+    "protected_deltas": {
+      "p1": 0.0,
+      "p15": 0.0,
+      "p5": 0.0
+    },
+    "non_inferiority_margin": 0.2,
+    "k_ab": 5,
+    "val_tasks": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "n_excluded_infra": 0,
+    "excluded_infra": [],
+    "skipped": null
+  },
+  "followed_change": {
+    "ab": [
+      {
+        "ab_stage": "dispose",
+        "candidate": "H1",
+        "accept": false,
+        "behaviour": "The agent writes a separate testbench that includes the delivered file and runs sweep, AC or transient analyses across a range before finishing.",
+        "n_scored_b": 35,
+        "n_matched": 35,
+        "n_followed": 0,
+        "rate": 0.0,
+        "in_context_rate": 1.0,
+        "control_n": 35,
+        "control_rate": 0.0,
+        "fixer_note_next_round": "previous change was in context but not acted on in 35/35 runs; make the instruction more direct, place it earlier, or phrase it as a required step"
+      },
+      {
+        "ab_stage": "dispose_r2c1",
+        "candidate": "H2",
+        "accept": false,
+        "behaviour": "The agent runs a functional PySpice analysis beyond op(): a DC sweep of a named source, an AC analysis or a transient. It does this from a verification script and checks the results against the spec.",
+        "n_scored_b": 35,
+        "n_matched": 35,
+        "n_followed": 35,
+        "rate": 1.0,
+        "in_context_rate": 1.0,
+        "control_n": 35,
+        "control_rate": 0.0571,
+        "fixer_note_next_round": null
+      }
+    ],
+    "final_hpd": {
+      "n_scored": 95,
+      "n_matched": 0,
+      "n_followed": 0,
+      "rate": null
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "agreed": [
+        "no-self-verification"
+      ],
+      "note": null,
+      "candidates": [
+        {
+          "name": "H1",
+          "category": "no-self-verification",
+          "accept": false,
+          "reason": null
+        }
+      ],
+      "incumbent_after": "H0"
+    },
+    {
+      "round": 2,
+      "agreed": [
+        "no-self-verification",
+        "interface-mismatch"
+      ],
+      "note": null,
+      "candidates": [
+        {
+          "name": "H2",
+          "category": "no-self-verification",
+          "accept": false,
+          "reason": null
+        }
+      ],
+      "incumbent_after": "H0"
+    }
+  ],
+  "in_sample": true,
+  "breakdown": {
+    "headroom": {
+      "what": "headroom tasks (>= 1 prior H0 failure; searched and checked)",
+      "tasks": [
+        "p8",
+        "p9",
+        "p12",
+        "p22"
+      ],
+      "n_tasks": 4,
+      "final": {
+        "rule": "pdrl-final-v2",
+        "n_tasks": 4,
+        "k_per_arm": 5,
+        "tasks": [
+          "p12",
+          "p22",
+          "p8",
+          "p9"
+        ],
+        "level": 0.95,
+        "n_boot": 2000,
+        "seed": 20261110,
+        "bootstrap": "hierarchical: tasks, then runs within task and arm; percentile CI",
+        "h0": {
+          "pass_rate": 0.2,
+          "ci": [
+            0.0,
+            0.5
+          ],
+          "n_runs": 20
+        },
+        "hpd": {
+          "pass_rate": 0.25,
+          "ci": [
+            0.0,
+            0.65
+          ],
+          "n_runs": 20
+        },
+        "delta": 0.04999999999999999,
+        "delta_ci": [
+          -0.15,
+          0.29999999999999993
+        ],
+        "delta_pp": 5.0,
+        "delta_ci_pp": [
+          -15.0,
+          30.0
+        ],
+        "permutation": {
+          "test": "paired sign-flip permutation",
+          "statistic": 0.05,
+          "n_tasks": 4,
+          "n_pairs": 20,
+          "n_differing": 5,
+          "p_gain": 0.5,
+          "p_loss": 0.8125,
+          "method": "exact",
+          "n_perm": 32
+        },
+        "reading_basis": {
+          "bootstrap": null,
+          "permutation": null
+        },
+        "reading": "not proven"
+      }
+    },
+    "always_pass": {
+      "what": "always-pass tasks (every prior H0 run passed)",
+      "tasks": [
+        "p1",
+        "p3",
+        "p4",
+        "p5",
+        "p7",
+        "p10",
+        "p11",
+        "p14",
+        "p15",
+        "p16",
+        "p21"
+      ],
+      "n_tasks": 11,
+      "final": {
+        "rule": "pdrl-final-v2",
+        "n_tasks": 11,
+        "k_per_arm": 5,
+        "tasks": [
+          "p1",
+          "p10",
+          "p11",
+          "p14",
+          "p15",
+          "p16",
+          "p21",
+          "p3",
+          "p4",
+          "p5",
+          "p7"
+        ],
+        "level": 0.95,
+        "n_boot": 2000,
+        "seed": 20261110,
+        "bootstrap": "hierarchical: tasks, then runs within task and arm; percentile CI",
+        "h0": {
+          "pass_rate": 0.9454545454545454,
+          "ci": [
+            0.8545454545454546,
+            1.0
+          ],
+          "n_runs": 55
+        },
+        "hpd": {
+          "pass_rate": 0.9636363636363636,
+          "ci": [
+            0.890909090909091,
+            1.0
+          ],
+          "n_runs": 55
+        },
+        "delta": 0.018181818181818188,
+        "delta_ci": [
+          -0.054545454545454675,
+          0.10909090909090902
+        ],
+        "delta_pp": 1.82,
+        "delta_ci_pp": [
+          -5.45,
+          10.91
+        ],
+        "permutation": {
+          "test": "paired sign-flip permutation",
+          "statistic": 0.01818181818181818,
+          "n_tasks": 11,
+          "n_pairs": 55,
+          "n_differing": 5,
+          "p_gain": 0.5,
+          "p_loss": 0.8125,
+          "method": "exact",
+          "n_perm": 32
+        },
+        "reading_basis": {
+          "bootstrap": null,
+          "permutation": null
+        },
+        "reading": "not proven"
+      }
+    },
+    "no_prior": {
+      "what": "tasks without a prior H0 record (final only)",
+      "tasks": [
+        "p2",
+        "p6",
+        "p13",
+        "p17"
+      ],
+      "n_tasks": 4,
+      "final": {
+        "rule": "pdrl-final-v2",
+        "n_tasks": 4,
+        "k_per_arm": 5,
+        "tasks": [
+          "p13",
+          "p17",
+          "p2",
+          "p6"
+        ],
+        "level": 0.95,
+        "n_boot": 2000,
+        "seed": 20261110,
+        "bootstrap": "hierarchical: tasks, then runs within task and arm; percentile CI",
+        "h0": {
+          "pass_rate": 0.95,
+          "ci": [
+            0.8,
+            1.0
+          ],
+          "n_runs": 20
+        },
+        "hpd": {
+          "pass_rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "n_runs": 20
+        },
+        "delta": 0.050000000000000044,
+        "delta_ci": [
+          0.0,
+          0.19999999999999996
+        ],
+        "delta_pp": 5.0,
+        "delta_ci_pp": [
+          0.0,
+          20.0
+        ],
+        "permutation": {
+          "test": "paired sign-flip permutation",
+          "statistic": 0.05,
+          "n_tasks": 4,
+          "n_pairs": 20,
+          "n_differing": 1,
+          "p_gain": 0.5,
+          "p_loss": 1.0,
+          "method": "exact",
+          "n_perm": 2
+        },
+        "reading_basis": {
+          "bootstrap": null,
+          "permutation": null
+        },
+        "reading": "not proven"
+      }
+    }
+  },
+  "calls_sum": {
+    "n_rows": 2339,
+    "n_counted": 1993,
+    "tokens": {
+      "input": 240965,
+      "cache_read": 21222474,
+      "cache_write": 2438804,
+      "output": 1627330,
+      "thinking": 437579
+    },
+    "cost_usd_metered": 50.31654,
+    "cost_usd_rows": 50.316466
+  }
+}

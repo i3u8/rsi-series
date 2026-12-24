@@ -1,0 +1,23 @@
+{
+  "_note": "ONLY published numbers, each with its source. Context rows in the cross-run table, never a paired arm. MILO scores the FULL Terminal-Bench 2.1 benchmark, its own search tasks included, so its numbers are not on our held-out test split. Re-check against the papers before any external use.",
+  "rows": [
+    {"benchmark": "Terminal-Bench 2.1", "model": "Claude Opus 4.8", "metric": "RR@5",
+     "method": "Best-of-3 (B10-B12) MILO start harnesses", "value_pct": 74.1, "spread": "+/- 2.4",
+     "source": "MILO, arXiv 2609.38349 (29 Sep 2026), Table 2a",
+     "label": "cited, different start harness and protocol; not comparable as a paired arm; MILO scores the full benchmark, search tasks included"},
+    {"benchmark": "Terminal-Bench 2.1", "model": "Claude Opus 4.8", "metric": "RR@5",
+     "method": "MILO", "value_pct": 86.1, "spread": "+/- 2.0",
+     "source": "MILO, arXiv 2609.38349 (29 Sep 2026), Table 2a",
+     "label": "cited, different start harness and protocol; not comparable as a paired arm; MILO scores the full benchmark, search tasks included"},
+    {"benchmark": "Terminal-Bench 2.1", "model": "Claude Opus 4.8", "metric": "RR@5",
+     "method": "GEPA (best prior search, as reported by MILO)", "value_pct": 78.6, "spread": "+/- 2.5",
+     "source": "MILO, arXiv 2609.38349 (29 Sep 2026), Table 2a",
+     "label": "cited, different start harness and protocol; not comparable as a paired arm; MILO scores the full benchmark, search tasks included"},
+    {"benchmark": "Terminal-Bench 2.1", "model": "Claude Opus 4.8", "metric": "as reported",
+     "method": "RRSI (start 74.2 -> after)", "value_pct": 80.2,
+     "spread": "+6.0 [+4.3, +9.3] vs 74.2 (paired bootstrap)",
+     "baseline_pct": 74.2, "delta_pp": 6.0, "delta_ci_pp": [4.3, 9.3],
+     "source": "RRSI, arXiv 2609.24972, Tables 6-7",
+     "label": "cited, different start harness and protocol; not comparable as a paired arm"}
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "search_stage": "h0",
+      "jury": "$PDRL_STORE/analogcoder-14-d8caf4e/jury.json",
+      "agreed": [
+        "no-self-verification"
+      ],
+      "agreed_findings": [
+        {
+          "category": "no-self-verification",
+          "judges": [
+            "claude",
+            "gpt"
+          ],
+          "supporting": [
+            {
+              "category": "no-self-verification",
+              "summary": "Failing runs checked only one DC operating point against their own hand calculation, and never exercised the circuit the way an external testbench would (sweeping inputs or load, AC, transient).",
+              "evidence": "Runs 1, 3, 5 and 7 each ran a single operating_point, saw it match their arithmetic, and stopped. In run 6 a DC sweep showed the output slammed to the rails except in a ~10 mV window, yet the agent shipped the design anyway. Passing runs 2, 4 and 8 ran DC sweeps or transient ramps of the delivered file before finishing.",
+              "general_fix": "Add to the harness: 'Before finishing, write a throwaway testbench that imports the delivered file unchanged. Run the analyses a grader would plausibly use for this circuit type: a DC sweep of the input and/or load, AC for amplifiers, and a transient for switching circuits. Confirm that the function the task names (constant current vs load, mirror ratio vs output voltage, gain sign and magnitude, hysteresis) holds across the range, not just at one bias point. If it doesn't, fix the design instead of explaining the gap.'"
+            },
+            {
+              "category": "no-self-verification",
+              "summary": "The agent treated a matching nominal operating point as proof of behavior that needed testing across operating conditions.",
+              "evidence": "Runs 1 and 5 checked one output voltage and current; runs 3 and 7 checked one mirror operating point. All four failed without testing how the result changed with load or output voltage. In passing runs 4 and 8, the agent also checked switching behavior over an input range.",
+              "general_fix": "Require a verification plan tied to each requested behavior: test the nominal point, relevant input and load ranges, and limiting conditions before declaring the design complete."
+            },
+            {
+              "category": "no-self-verification",
+              "summary": "The agent reported performance measured on a temporarily modified circuit rather than on the delivered circuit.",
+              "evidence": "In run 6, the agent added an AC excitation only in a scratch simulation, then reported gain and phase margin; the delivered circuit retained a DC-only input source, and the run failed.",
+              "general_fix": "Validate the exact delivered artifact. If measurement requires changing its stimulus or interface, include a reproducible measurement setup in the deliverable or label the result as not verified on the delivered artifact."
+            }
+          ]
+        }
+      ],
+      "cands": [
+        {
+          "cand": 1,
+          "category": "no-self-verification",
+          "name": "H1",
+          "candidate": "$PDRL_STORE/analogcoder-14-d8caf4e/harness/H1",
+          "fix": "$PDRL_STORE/analogcoder-14-d8caf4e/fix.json",
+          "ab": "$PDRL_STORE/analogcoder-14-d8caf4e/ab_report.json",
+          "accept": false,
+          "done": true
+        }
+      ],
+      "done": true,
+      "incumbent_after": "H0"
+    },
+    {
+      "round": 2,
+      "search_stage": "search_r2",
+      "cands": [
+        {
+          "cand": 1,
+          "category": "no-self-verification",
+          "finding": {
+            "category": "no-self-verification",
+            "judges": [
+              "claude",
+              "gpt"
+            ],
+            "supporting": [
+              {
+                "category": "no-self-verification",
+                "summary": "The agent checked only a single DC operating point, or shipped a design even after its own sweep or transient analysis errored, instead of exercising the circuit's intended function through the same PySpice interface a checker would use.",
+                "evidence": "Runs 1, 3, 5 and 7 ran only operating_point and declared success. Run 6 ran an open-loop high-gain amplifier in which a 40 mV input sweep rails the output, then shipped without making the bias robust. In run 8, PySpice dc() raised over part of the input range, and op() did too for some input values. The agent documented the failure and submitted anyway.",
+                "general_fix": "Add a verification checklist: 'After writing the design file, import it in a separate script and run every analysis relevant to the circuit's function through PySpice: op, a DC sweep of the input source by name, AC for amplifiers or filters, transient for switching or hysteresis circuits. Check the functional spec, e.g. gain, current-copy accuracy, thresholds, and that the output stays in its intended region across the sweep. If any analysis raises an exception, the design is not done. Change topology, bias or component values until all analyses run cleanly, and do not ship a known-failing design with a caveat.'"
+              },
+              {
+                "category": "no-self-verification",
+                "summary": "The agent treated a correct nominal operating point as sufficient proof of behavior that depends on changing conditions.",
+                "evidence": "Runs 1, 3, 5, and 7 checked one bias or load point before claiming the circuits behaved as intended; run 6 claimed compensation while explicitly leaving its frequency response unmeasured.",
+                "general_fix": "Translate each requested behavior into a measurable check, including relevant operating ranges and dynamic behavior, before declaring the design complete."
+              }
+            ]
+          },
+          "name": "H2",
+          "incumbent_sha": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7",
+          "done": true,
+          "candidate": "$PDRL_STORE/analogcoder-14-d8caf4e/harness/H2",
+          "fix": "$PDRL_STORE/analogcoder-14-d8caf4e/rounds/r2c1_fix.json",
+          "ab": "$PDRL_STORE/analogcoder-14-d8caf4e/rounds/r2c1_ab.json",
+          "accept": false
+        }
+      ],
+      "done": true,
+      "incumbent": {
+        "name": "H0",
+        "sha": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7"
+      },
+      "search_pass": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "jury": "$PDRL_STORE/analogcoder-14-d8caf4e/jury_r2.json",
+      "agreed": [
+        "no-self-verification",
+        "interface-mismatch"
+      ],
+      "agreed_findings": [
+        {
+          "category": "no-self-verification",
+          "judges": [
+            "claude",
+            "gpt"
+          ],
+          "supporting": [
+            {
+              "category": "no-self-verification",
+              "summary": "The agent checked only a single DC operating point, or shipped a design even after its own sweep or transient analysis errored, instead of exercising the circuit's intended function through the same PySpice interface a checker would use.",
+              "evidence": "Runs 1, 3, 5 and 7 ran only operating_point and declared success. Run 6 ran an open-loop high-gain amplifier in which a 40 mV input sweep rails the output, then shipped without making the bias robust. In run 8, PySpice dc() raised over part of the input range, and op() did too for some input values. The agent documented the failure and submitted anyway.",
+              "general_fix": "Add a verification checklist: 'After writing the design file, import it in a separate script and run every analysis relevant to the circuit's function through PySpice: op, a DC sweep of the input source by name, AC for amplifiers or filters, transient for switching or hysteresis circuits. Check the functional spec, e.g. gain, current-copy accuracy, thresholds, and that the output stays in its intended region across the sweep. If any analysis raises an exception, the design is not done. Change topology, bias or component values until all analyses run cleanly, and do not ship a known-failing design with a caveat.'"
+            },
+            {
+              "category": "no-self-verification",
+              "summary": "The agent treated a correct nominal operating point as sufficient proof of behavior that depends on changing conditions.",
+              "evidence": "Runs 1, 3, 5, and 7 checked one bias or load point before claiming the circuits behaved as intended; run 6 claimed compensation while explicitly leaving its frequency response unmeasured.",
+              "general_fix": "Translate each requested behavior into a measurable check, including relevant operating ranges and dynamic behavior, before declaring the design complete."
+            }
+          ]
+        },
+        {
+          "category": "interface-mismatch",
+          "judges": [
+            "claude",
+            "gpt"
+          ],
+          "supporting": [
+            {
+              "category": "interface-mismatch",
+              "summary": "The agent picked its own element and node names (input source not named so it becomes element `Vin`, output node not called `Vout`, no top-level `Vdd` source), so any external checker that drives or probes the conventional names cannot attach to the design.",
+              "evidence": "Run 8 built the same Schmitt-trigger topology as passing run 4. The differences: it named the input source 'input' (element `Vinput` rather than `Vin`) and left out the top-level Vdd source. Run 8 failed and run 4 passed. Runs 3 and 7 named the output node `Iout` instead of `Vout`. Runs 1, 3, 5 and 7 never listed the workspace or looked for templates or conventions before writing the file.",
+              "general_fix": "Add to the harness: 'Before designing, list the workspace and read any provided library or template files. Assume an automated checker will import your file, then drive and probe it by name. Use the conventional names exactly: input source element `Vin` driving node `Vin` (so write V('in','Vin',...)), output node `Vout`, supply source on node `Vdd`, ground via circuit.gnd. Use every pin and node name the task statement mentions verbatim. Never rename or add prefixes. Expose `circuit` and `simulator` at module level, and keep the file free of side-effect code.'"
+            },
+            {
+              "category": "interface-mismatch",
+              "summary": "The agent did not consistently preserve the externally visible circuit interface.",
+              "evidence": "The passing run 4 exposed a top-level supply connection; the otherwise similar failing run 8 omitted it and relied on an internal supply instead.",
+              "general_fix": "Before delivery, compare the artifact\u2019s public nodes, sources, ports, and dependencies with the requested interface, even when an internal simulation succeeds."
+            }
+          ]
+        }
+      ],
+      "incumbent_after": "H0"
+    }
+  ]
+}

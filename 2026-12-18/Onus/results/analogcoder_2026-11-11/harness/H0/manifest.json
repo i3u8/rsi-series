@@ -1,0 +1,13 @@
+{
+  "name": "H0",
+  "parent": null,
+  "sha256": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7",
+  "start_harness": {
+    "used": "ext-bench bare claude -p driver",
+    "name": "open-start-eda",
+    "reason": "plan v3.1: own open start harness; MILO base not used (CC BY-NC-ND)",
+    "base_prompt": {
+      "source": "benchmarks.ext_common.bare_driver.NEUTRAL_SYSTEM_PROMPT"
+    }
+  }
+}

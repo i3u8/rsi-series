@@ -1,0 +1,42 @@
+== analogcoder: results/analogcoder_2026-11-11: every number from runs.csv and model_calls.csv.
+PASS  results/analogcoder_2026-11-11: rebuild-results --published: 39/39 checks match the published files
+PASS  docs/results/analogcoder_2026-11-11.md: headline: '78.9%'
+PASS  docs/results/analogcoder_2026-11-11.md: headline: '82.1%'
+PASS  docs/results/analogcoder_2026-11-11.md: headline: '+3.2 points'
+PASS  docs/results/analogcoder_2026-11-11.md: headline: '-3.2 to +10.5'
+PASS  docs/reproduce/analogcoder_2026-11-11.md: headline: '78.9%'
+PASS  docs/reproduce/analogcoder_2026-11-11.md: headline: '82.1%'
+PASS  docs/reproduce/analogcoder_2026-11-11.md: headline: '+3.2 points'
+PASS  docs/reproduce/analogcoder_2026-11-11.md: headline: '-3.2 to +10.5'
+PASS  results/analogcoder_2026-11-11/README.md: headline: '78.9%'
+PASS  results/analogcoder_2026-11-11/README.md: headline: '82.1%'
+PASS  results/analogcoder_2026-11-11/README.md: headline: '+3.2 points'
+PASS  results/analogcoder_2026-11-11/README.md: headline: '-3.2 to +10.5'
+PASS  README.md: headline: '+3.2 points'
+PASS  README.md: headline: '-3.2 to +10.5'
+PASS  docs/results/analogcoder_2026-11-11.md: spend: '$50.32'
+PASS  docs/reproduce/analogcoder_2026-11-11.md: spend: '$50.32'
+PASS  docs/experiments.md: spend: '$50.32'
+== oracle_records: results/oracle_2026-11-11: the README counts from the records.
+PASS  results/oracle_2026-11-11/oracle_analogcoder.json: n_candidates / n_pass / failed = [22, 19, ['p18', 'p19', 'p20']]
+PASS  results/oracle_2026-11-11/oracle_analogcoder.json: README row = ['22', '19', 'p18, p19, p20']
+PASS  results/analogcoder_2026-11-11/oracle_analogcoder.json: pool of the paper run (pass / failed) = [19, ['p18', 'p19', 'p20']]
+== preregs: Every config that pins a pre-registration: the document still has the pinned sha256.
+PASS  src/pdrl_loop/configs/paper_analogcoder_claude.json: sha256 of prereg/analogcoder_2026-11-10.md = 42a148b822b3c51da537e86a64bbe6fb5bbf612c8874672849e8365ce749c489
+PASS  src/pdrl_loop/configs/paper_analogcoder_claude.json: prereg-check exit 0
+== plans: The $0 plan (dry run) of every shipped config on every benchmark it is meant for.
+PASS  src/pdrl_loop/configs: configs without a plan check = []
+PASS  plan screen_claude ext:analogcoder: expected : screen 38 + search 0 + A/B 0 + final 0 = 38 runs; 5 LLM calls; $6.68-$15.42; cap needed $8.96-$17.47
+PASS  plan smoke_v2 ext:analogcoder: expected : screen 3 + search 0 + A/B 12 + final 12 = 27 runs; 5 LLM calls; $2.50-$2.50; cap needed $4.89-$4.89
+PASS  plan full_claude ext:analogcoder: expected : screen 5 + search 15 + A/B 160 + final 60 = 240 runs; 20 LLM calls; $36.40-$91.60; cap needed $58.92-$100.09
+PASS  plan full_analogcoder ext:analogcoder: expected : screen 5 + search 15 + A/B 160 + final 60 = 240 runs; 20 LLM calls; $41.20-$41.20; cap needed $54.70-$54.70
+PASS  plan paper_analogcoder_claude ext:analogcoder: expected : screen 8 + search 8 + A/B 140 + final 190 = 346 runs; 10 LLM calls; $49.98-$74.20; cap needed $108.98-$119.83
+PASS  plan paper_analogcoder_claude ext:analogcoder: documented plan numbers: 'screen 8 + search 8 + A/B 140 + final 190 = 346 runs'
+PASS  plan paper_analogcoder_claude ext:analogcoder: documented plan numbers: 'cap needed $108.98-$119.83'
+== remote_oracles: The oracle check of the pinned benchmark clone: needs a VM (listed, never run here).
+SKIP  oracle analogcoder: needs the pinned benchmark clone and graders on a VM ($0 model, VM time): bash scripts/run_experiment.sh analogcoder verify
+== analysis_example: src/pdrl_analysis: the synthetic example regenerates (seeded generator, then analysis).
+PASS  src/pdrl_analysis/examples: synthetic_pairs.csv and synthetic_expected.json regenerate
+
+reproduce check: 32 passed, 0 failed, 1 skipped ($0, no model call)
+  SKIP  oracle analogcoder: needs the pinned benchmark clone and graders on a VM ($0 model, VM time): bash scripts/run_experiment.sh analogcoder verify

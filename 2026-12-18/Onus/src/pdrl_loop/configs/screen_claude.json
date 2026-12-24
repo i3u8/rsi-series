@@ -1,0 +1,22 @@
+{
+  "_note": "H0 SCREEN, plain Claude, any adapter (docs/experiments.md). Every oracle-valid task is tried screen_k = 2 times with the start harness H0 (stage h0) and the run stops: no jury, fix, A/B or final (--screen-only). Output: split.json (per-task H0 pass rate, headroom = any failure, saturated = all passed) and runs.jsonl; the screen of a dataset is the prior H0 record a later prior / full_benchmark / held_out run registers.",
+  "_cap_sizing": "Cap = tasks x screen_k x the measured per-run cost, plus the reservation of the last run (run ceiling + one worst-case call, about $2.39 EDA). Measured (Opus 5.5 high): AnalogCoder 19 tasks about $4.2 (mean $0.11). Suggested cap: analogcoder 15. The dry run prints the exact arithmetic.",
+  "profile": "screen-bare",
+  "agent": "bare",
+  "model": {"ext": "claude-opus-5-5"},
+  "effort": "high",
+  "split_mode": "screen",
+  "screen_only": true,
+  "screen_k": 2,
+  "full_pool": true,
+  "search_from_h0_fails": false,
+  "timeout_s": 1800,
+  "max_turns": 60,
+  "run_ceiling_usd": {"ext": 0.75},
+  "est_run_usd": {
+    "ext:analogcoder": 0.11
+  },
+  "est_run_usd_range": {
+    "ext:analogcoder": "0.11,0.34"
+  }
+}

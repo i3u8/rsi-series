@@ -1,0 +1,18 @@
+{
+  "name": "H2",
+  "parent": {
+    "name": "H0",
+    "sha256": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7"
+  },
+  "sha256": "2f71878b15273559d1fe25d23eb6dfdc550861be41d2a5fb35f26b6cb2b58da2",
+  "start_harness": {
+    "used": "ext-bench bare claude -p driver",
+    "name": "open-start-eda",
+    "reason": "plan v3.1: own open start harness; MILO base not used (CC BY-NC-ND)",
+    "base_prompt": {
+      "source": "benchmarks.ext_common.bare_driver.NEUTRAL_SYSTEM_PROMPT"
+    }
+  },
+  "edited_file": "system_prompt.md",
+  "base_root": "$PDRL_STORE/analogcoder-14-d8caf4e/harness/H0"
+}

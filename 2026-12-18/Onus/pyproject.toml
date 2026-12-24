@@ -1,0 +1,46 @@
+[project]
+name = "pdrl"
+version = "0.2.0"
+description = "PD-RL: a propose/dispose loop that improves an agent's harness text on a benchmark, with pre-registered splits, paired A/B statistics and leak guards."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*"]
+requires-python = ">=3.11"
+# The loop itself is stdlib only (it is copied to the run VMs as-is).
+dependencies = []
+
+[project.optional-dependencies]
+# Graders run in their own venvs ($EXT_BENCH_PYTHON); these are for running the benchmark
+# adapters' own tests locally (they skip when a clone or a grader venv is absent).
+bench = ["numpy>=1.26"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pdrl = "pdrl_loop.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdrl_loop", "src/pdrl_bench", "src/pdrl_analysis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src/pdrl_bench"]
+pythonpath = ["src", "tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+# field_study/: frozen paper-analysis scripts, kept identical to the build that produced the paper numbers
+extend-exclude = ["src/pdrl_bench/*/upstream_*.py", "field_study"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["pdrl_loop", "pdrl_bench", "pdrl_analysis"]

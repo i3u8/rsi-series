@@ -1,0 +1,14 @@
+# Mini-Frontier-Lab's tasks pin the packages of their environments, tests and solutions on purpose: a task has to stay
+# exactly as it was graded, so its versions are never bumped. Dependabot opens no pull requests for them, neither
+# version updates nor security updates (`ignore` applies to both). The package's own dependencies, pyproject.toml and
+# uv.lock at the root, are not covered by this entry.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directories:
+      - "/tasks/**/*"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: "*"

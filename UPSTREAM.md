@@ -17,5 +17,8 @@
 | `2026-12-04/run/branchcert/` | https://github.com/ZenAlexa/pay-once-certify-every-round | `2638146` | Release v1.0.0 |
 | `2026-12-11/run/seed-rsi/` | https://github.com/MMWilliams/rsi | `5b34300` | Release v1.0.0 |
 | `2026-12-11/run/seed-rsi/vendor/trapdoor-loom/` | https://github.com/izzortsi/trapdoor-loom | `dd78141` | Release v1.0.0 |
+| `2026-12-18/reckless-self-improvement/` | https://github.com/centerforaisafety/reckless-self-improvement | `efcca6d` | git 仓库 |
+| `2026-12-18/Onus/` | https://github.com/AIDAChip-Inc/Onus | `c1ab29c` | git 仓库 |
+| `2026-12-18/Mini-Frontier-Lab/` | https://github.com/facebookresearch/Mini-Frontier-Lab | `25de3af` | git 仓库（不含 `tasks/`、`chains/`，可从上游该提交取回） |
 
 部分快照包含实验期间的本地改动或新增文件，例如 `seed-rsi/` 中重算后的 `analysis/review002-*.json`、`paper/table-*.tex` 和本地重跑的 `seeds/r24/`。

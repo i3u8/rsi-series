@@ -1,0 +1,39 @@
+[project]
+name = "mini-frontier-lab"
+version = "0.2.0"
+description = "Run and score the Mini-Frontier-Lab benchmark with Harbor"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "Mini-Frontier-Lab authors" }]
+dependencies = [
+    # Harbor 0.27.0 plus main: separate grader sandboxes and a network setting per phase. The two extras bring the
+    # packages of the providers that have 8-GPU machines.
+    "harbor[daytona,modal] @ git+https://github.com/harbor-framework/harbor@cf4bd0043f4e3a91847edf1b799343caf74cf182",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+mfl = "minifrontierlab.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Task folders hold the tasks' own code, which keeps its own style; so does the tool that runs inside the sandboxes.
+extend-exclude = ["tasks", "chains/*/tasks", "src/minifrontierlab/sandbox_tools/handoff.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

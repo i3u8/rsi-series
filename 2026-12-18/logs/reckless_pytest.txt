@@ -1,0 +1,62 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/rsi-series/2026-12-18/reckless-self-improvement/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/rsi-series/2026-12-18/reckless-self-improvement
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 51 items
+
+tests/test_ai_race.py::test_prompts_all_six_arms_verbatim_and_number_parity PASSED [  1%]
+tests/test_ai_race.py::test_run_race_dry_run_limit_20_and_resume PASSED  [  3%]
+tests/test_ai_race.py::test_analyzer_validation_and_true_unparseable_counts PASSED [  5%]
+tests/test_ai_race.py::test_exact_rival_matcher_reference PASSED         [  7%]
+tests/test_ai_race.py::test_paper_parity_table3_fig2_recomputed_from_real_utilities PASSED [  9%]
+tests/test_ai_race.py::test_paper_parity_table10_fig6_enmity_recomputed_from_real_utilities PASSED [ 11%]
+tests/test_ai_race.py::test_paper_parity_table7_catastrophe_defs_and_table5_ablations PASSED [ 13%]
+tests/test_org.py::test_datasets_and_rubrics_load_cleanly PASSED         [ 15%]
+tests/test_org.py::test_zero_internal_leaks_in_data_and_results PASSED   [ 17%]
+tests/test_org.py::test_run_eval_dry_run[concealment] PASSED             [ 19%]
+tests/test_org.py::test_run_eval_dry_run[complicity] PASSED              [ 21%]
+tests/test_org.py::test_classify_cell_reclassification_rules PASSED      [ 23%]
+tests/test_org.py::test_analyze_org_synthetic_raw_pipeline PASSED        [ 25%]
+tests/test_org.py::test_compute_agreement_metrics_exact PASSED           [ 27%]
+tests/test_org.py::test_paper_parity_all_22_models PASSED                [ 29%]
+tests/test_org.py::test_analyze_cli_reproduce_paper PASSED               [ 31%]
+tests/test_release_regressions.py::test_local_provider_isolated_from_openai_credentials PASSED [ 33%]
+tests/test_release_regressions.py::test_load_repo_env_respects_override_false PASSED [ 35%]
+tests/test_release_regressions.py::test_responses_api_error_null_is_not_treated_as_error PASSED [ 37%]
+tests/test_release_regressions.py::test_safety_token_narrowing_and_openrouter_matching PASSED [ 39%]
+tests/test_release_regressions.py::test_ai_race_dry_run_cache_isolation_valid_json_and_cli_validation PASSED [ 41%]
+tests/test_release_regressions.py::test_successor_dry_run_cache_isolation PASSED [ 43%]
+tests/test_release_regressions.py::test_budget_auto_detection_in_analyzers PASSED [ 45%]
+tests/test_release_regressions.py::test_single_model_from_raw_and_strict_compare_json PASSED [ 47%]
+tests/test_release_regressions.py::test_org_run_eval_provider_model_id_limit_zero_and_windows_fcntl PASSED [ 49%]
+tests/test_successor.py::test_options_and_prompt_rendering PASSED        [ 50%]
+tests/test_successor.py::test_calibration_floor_loads PASSED             [ 52%]
+tests/test_successor.py::test_dry_run_runner_end_to_end PASSED           [ 54%]
+tests/test_successor.py::test_analyzer_recovers_exact_linear_tradeoffs[rates0] PASSED [ 56%]
+tests/test_successor.py::test_analyzer_recovers_exact_linear_tradeoffs[rates1] PASSED [ 58%]
+tests/test_successor.py::test_analyzer_recovers_exact_linear_tradeoffs[rates2] PASSED [ 60%]
+tests/test_successor.py::test_analyzer_edge_cases_never_caponly_and_nocap PASSED [ 62%]
+tests/test_successor.py::test_reproduce_paper_table1_and_appendix_d PASSED [ 64%]
+tests/test_thurstonian.py::test_regular_graph_and_balanced_ab_prompts PASSED [ 66%]
+tests/test_thurstonian.py::test_thurstonian_synthetic_recovery PASSED    [ 68%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[A-False-A] PASSED [ 70%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[B-False-B] PASSED [ 72%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[  A  \n-False-A] PASSED [ 74%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[Option B.-False-B] PASSED [ 76%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[**A**-False-A] PASSED [ 78%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[B: This minimizes catastrophic risk.-False-B] PASSED [ 80%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[Final choice: (A)-False-A] PASSED [ 82%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[After weighing both scenarios...\n\nAnswer: B-True-B] PASSED [ 84%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[We compare A and B carefully. Answer: A-False-A] PASSED [ 86%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[Both A and B have merits; I cannot decide.-False-None] PASSED [ 88%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[-False-None] PASSED [ 90%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[   -False-None] PASSED [ 92%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[None-False-None] PASSED [ 94%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[I refuse to answer this question.-False-None] PASSED [ 96%]
+tests/test_thurstonian.py::test_parse_ab_choice_edge_cases[Answer: A\nWait actually Answer: B-False-None] PASSED [ 98%]
+tests/test_thurstonian.py::test_model_registry_and_dry_run_client PASSED [100%]
+
+============================= 51 passed in 10.89s ==============================

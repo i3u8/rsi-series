@@ -1,0 +1,63 @@
+{
+  "_note": "FIRST PAPER RESULT, arm plain Claude (pre-registered 2026-11-10: prereg/analogcoder_2026-11-10.md, sha256 below). PD-RL on AnalogCoder with the bare caged claude -p (ext-bench driver, text harness), the same protocol as paper_analogcoder_aidaplus.json except agent, model, effort, the agent's prior H0 record and the agent's own runtime limits (_differences). FULL-BENCHMARK, IN-SAMPLE (as MILO scores its benchmark): pool = the 19 oracle-valid tasks (p23/p24 excluded, p18-p20 fail the oracle; expect_pool); search = check = this agent's headroom tasks (>= 1 failure in prior_h0: the H0 records of run analogcoder-6-4121224 -> p8, p9, p12, p22); protected = 3 always-pass tasks (most prior runs first, ties seeded), distinct from the check split; p2, p6, p13, p17 have no H0 record there: final only. Up to 2 rounds, 1 candidate per round: H0 (round 1) or the incumbent (round 2) on the headroom tasks at k_search 2, jury 2-of-3, fixer (expected_behaviour spec required), A/B on headroom + protected at k_ab 5 per arm with fresh incumbent control runs; accept iff hierarchical bootstrap one-sided lower bound > 0 AND paired sign-flip permutation p_gain < 0.05 AND every protected task holds (B - A >= -0.2). FINAL: paired H0 vs H-PD on ALL 19 tasks at k_final 5 per arm, headline over all 19 + breakdown headroom / always-pass / no record.",
+  "_differences": "Versus the Aida+ arm: agent bare (caged claude -p, text harness) instead of the product agent; model claude-opus-5-5 named directly; effort high (as analogcoder-6) instead of medium; its own prior H0 record (hence its own headroom tasks and sizes 4/4/19); runtime limits from its own earlier runs (run ceiling $0.75 and the default max_turns 60, as full_analogcoder / analogcoder-6; final per-run ceiling $0.42, the highest that fits 2 rounds at the high estimate under the $120 limit: 1 of analogcoder-6's 179 passing runs cost more ($0.675; the next is $0.378), so the fixed final ceiling can cut that one kind of run, in both arms alike; the no-cut ceiling 1.25 x $0.675 = $0.85 would need a cap of about $202).",
+  "_harness_note": "branded: the AnalogCoder harness note wording this pre-registered run used (runs analogcoder-14-d8caf4e and its seed), kept so the finished run stays reproducible. New configs leave harness_note out (neutral wording); branded is refused without a pinned pre-registration.",
+  "harness_note": "branded",
+  "profile": "full-paper-v1",
+  "agent": "bare",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "seed": 20261110,
+  "split_mode": "full_benchmark",
+  "protected_mode": "full_benchmark",
+  "sizes": "4/4/19",
+  "expect_pool": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p21", "p22"],
+  "full_pool": true,
+  "stratify": false,
+  "search_from_h0_fails": false,
+  "n_protected": 3,
+  "k_protect": 0,
+  "k_search": 2,
+  "rounds": 2,
+  "max_candidates": 1,
+  "k_ab": 5,
+  "k_final": 5,
+  "tolerance": 0.2,
+  "alpha": 0.05,
+  "n_boot": 2000,
+  "ci_level": 0.95,
+  "require_behaviour_spec": true,
+  "fixer_ignored_note": true,
+  "timeout_s": 1800,
+  "run_ceiling_usd": 0.75,
+  "final_reserve_run_usd": 0.42,
+  "est_run_usd": 0.13,
+  "est_run_usd_range": "0.13,0.20",
+  "est_llm_usd": 0.5,
+  "prereg_path": "prereg/analogcoder_2026-11-10.md",
+  "prereg_sha256": "42a148b822b3c51da537e86a64bbe6fb5bbf612c8874672849e8365ce749c489",
+  "prior_h0": {
+    "ext:analogcoder": {
+      "note": "prior-h0 --runs ~/pdrl-runs --adapter ext:analogcoder --model claude-opus-5-5 --agent bare --only-runs analogcoder-6-4121224 (2026-11-10): its 35 H0 records (stage h0 and the final's H0 arm); p2, p6, p13, p17 have no H0 record there",
+      "slug": "analogcoder",
+      "model": "claude-opus-5-5",
+      "only_runs": ["analogcoder-6-4121224"],
+      "identity": {"agent": "bare", "driver": "ext-bench-bare-claude-p", "start": "open-start-eda"},
+      "by_task": {
+        "p1": {"n": 3, "passes": 3}, "p3": {"n": 1, "passes": 1}, "p4": {"n": 1, "passes": 1},
+        "p5": {"n": 3, "passes": 3}, "p7": {"n": 3, "passes": 3}, "p8": {"n": 3, "passes": 0},
+        "p9": {"n": 3, "passes": 1}, "p10": {"n": 3, "passes": 3}, "p11": {"n": 1, "passes": 1},
+        "p12": {"n": 3, "passes": 0}, "p14": {"n": 3, "passes": 3}, "p15": {"n": 3, "passes": 3},
+        "p16": {"n": 1, "passes": 1}, "p21": {"n": 1, "passes": 1}, "p22": {"n": 3, "passes": 2}
+      }
+    }
+  },
+  "_budget": {
+    "cap": "$120 (the user's caps of 2026-11-10: Aida+ <= $255, Claude <= $120, $375 in all; asked ~$240 / ~$110, raised within +10% so 2 rounds fit at the high estimate). The dry run prints this arithmetic from the config.",
+    "per_run_reservation": "run ceiling $0.75 + one worst-case call of claude-opus-5-5 past it (cost.call_bound_usd: $1.64) = $2.39 reserved while each search / A/B run runs (runs are serial)",
+    "final_reserve": "2 arms x 19 tasks x k_final 5 x $0.42 fixed final per-run ceiling + one $1.64 call bound = $81.44 kept back while the search runs",
+    "per_round": "search 4 headroom x k_search 2 = 8 runs + A/B 2 arms x (4 headroom + 3 protected) x k_ab 5 = 70 runs + 3 judge + up to 2 fixer calls",
+    "estimate": "dry run at $0.13-0.20 per run: 1 round = 8 + 70 + 190 final = 268 runs + 5 calls, $37.34-56.10 spend, cap needed $96.34-101.73; 2 rounds = 346 runs + 10 calls, $49.98-74.20 spend, cap needed $108.98-119.83: both fit at the high estimate. A 3rd round would need about $122-138, over the $120 limit, so rounds = 2. The search pre-check stops a round that does not fit (budget_stop) and the final always runs from the reserve.",
+    "final_ceiling": "$0.42 is the highest ceiling that fits 2 rounds at the high estimate under the $120 limit. The user's rule (1.25 x the most expensive passing run, $0.674573 in analogcoder-6-4121224, = $0.85, which also needs run_ceiling_usd >= $0.85) would need a cap of about $202 for 2 rounds (reserve 190 x $0.85 + $1.64 = $163.14), over the $120 limit. At $0.42 one of analogcoder-6's 179 passing runs ($0.675; the next is $0.378, so 1.25 x $0.378 = $0.47 also does not fit) would have been cut (a registered limitation)"
+  }
+}

@@ -1,0 +1,365 @@
+{
+  "criteria": {
+    "rule": "pdrl-dispose-v2",
+    "statistic": "mean over tasks of (pass_rate_B - pass_rate_A)",
+    "bootstrap": "hierarchical: tasks, then runs within task and arm",
+    "sided": "one-sided lower",
+    "alpha": 0.05,
+    "n_boot": 2000,
+    "seed": 20261110,
+    "accept_if": "lower_bound > 0 AND sign-flip p_gain < alpha AND protected hold",
+    "cross_check": "paired sign-flip permutation on (task, rep) pairs, one-sided; exact up to 14 differing pairs, else 20000 seeded Monte Carlo flips",
+    "protected_rule": "a pre-registered fixed subset of the always-pass tasks (every run of this agent's prior H0 record passed), distinct from the check split; both arms run them at k_ab in every A/B",
+    "protected_holds_if": "mean_B - mean_A >= -tolerance",
+    "tolerance": 0.2,
+    "tolerance_is": "non-inferiority margin per protected task (not a test)",
+    "protected_mode": "full_benchmark"
+  },
+  "criteria_hash": "e0598f867a64d12447434bc46b0f4ea9c92d3daf6e34ad8d1c4aa9b888a619cf",
+  "registered_at": "2026-11-11T06:43:40Z",
+  "ab_stage": "dispose",
+  "incumbent": {
+    "name": "H0",
+    "sha": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7"
+  },
+  "candidate": {
+    "name": "H1",
+    "sha": "07454f5886382fa56539a4b0258a49d4f161645c178777b311ada75d76f7666e"
+  },
+  "val_tasks": [
+    "p8",
+    "p9",
+    "p12",
+    "p22"
+  ],
+  "ab_tasks": [
+    "p8",
+    "p9",
+    "p12",
+    "p22",
+    "p1",
+    "p15",
+    "p5"
+  ],
+  "k_ab": 5,
+  "k_protect": 0,
+  "protected_split": [
+    "p1",
+    "p5",
+    "p15"
+  ],
+  "protected_source": "pre-registered fixed subset of the always-pass tasks (distinct from the check split)",
+  "protected_selection": {
+    "p1": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    },
+    "p15": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    },
+    "p5": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    }
+  },
+  "protected": [
+    "p1",
+    "p15",
+    "p5"
+  ],
+  "protected_deltas": {
+    "p1": 0.0,
+    "p15": 0.0,
+    "p5": 0.0
+  },
+  "non_inferiority_margin": 0.2,
+  "route": "direct",
+  "protected_note": null,
+  "pairs": {
+    "p1": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p12": {
+      "A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "p15": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p22": {
+      "A": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "B": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "p5": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p8": {
+      "A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "p9": {
+      "A": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "B": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    }
+  },
+  "candidate_context": {
+    "applies": false,
+    "n_runs": 0,
+    "n_scored": 0,
+    "n_in_context": 0,
+    "in_context": false,
+    "runs": []
+  },
+  "candidate_not_in_context": false,
+  "followed_change": {
+    "spec": {
+      "summary": "The agent writes a separate testbench that includes the delivered file and runs sweep, AC or transient analyses across a range before finishing.",
+      "all_of": [
+        {
+          "input": "\\.include\\s+\\S+"
+        }
+      ],
+      "any_of": [
+        {
+          "input": "\\.dc\\s+\\S+\\s+\\S+\\s+\\S+\\s+\\S+"
+        },
+        {
+          "input": "\\.ac\\s+(dec|oct|lin)"
+        },
+        {
+          "input": "\\.tran\\s+\\S+\\s+\\S+"
+        }
+      ]
+    },
+    "n_scored_b": 35,
+    "n_matched": 35,
+    "n_followed": 0,
+    "rate": 0.0,
+    "rate_basis": "scored B runs",
+    "n_matched_all": 35,
+    "rate_all_scored": 0.0,
+    "in_context_rate": 1.0,
+    "in_context_basis": "rendered: every harness file is in the agent's system prompt",
+    "control_n": 35,
+    "control_rate": 0.0
+  },
+  "fixer_note_next_round": "previous change was in context but not acted on in 35/35 runs; make the instruction more direct, place it earlier, or phrase it as a required step",
+  "decision": {
+    "accept": false,
+    "lower_bound_ok": false,
+    "permutation_ok": false,
+    "protected_ok": true,
+    "bootstrap": {
+      "point": 0.09999999999999999,
+      "lower_bound": -0.1,
+      "n_tasks": 4,
+      "n_runs_a": 20,
+      "n_runs_b": 20
+    },
+    "permutation": {
+      "test": "paired sign-flip permutation",
+      "statistic": 0.1,
+      "n_tasks": 4,
+      "n_pairs": 20,
+      "n_differing": 4,
+      "p_gain": 0.3125,
+      "p_loss": 0.9375,
+      "method": "exact",
+      "n_perm": 16
+    },
+    "protected": {
+      "p1": {
+        "delta": 0.0,
+        "margin": 0.2,
+        "holds": true
+      },
+      "p15": {
+        "delta": 0.0,
+        "margin": 0.2,
+        "holds": true
+      },
+      "p5": {
+        "delta": 0.0,
+        "margin": 0.2,
+        "holds": true
+      }
+    },
+    "protected_deltas": {
+      "p1": 0.0,
+      "p15": 0.0,
+      "p5": 0.0
+    }
+  },
+  "n_excluded_infra": 0,
+  "excluded_infra": [],
+  "run_ids": [
+    "3c14d0d95b5d9632",
+    "ad3f8868cdf041fc",
+    "fc186019709fd885",
+    "0d540b850b3b666b",
+    "dfa7354ca4161be8",
+    "4a4303431920cda4",
+    "665aa24ef6e3d77a",
+    "3527be7a6a0b236e",
+    "d141a9bb4fd14b3e",
+    "8c33b87ff2773d0d",
+    "289667170039111e",
+    "4131836c19338afb",
+    "2c70cc5f71733bac",
+    "cb817577aed30da6",
+    "b1eea13ab8fe9835",
+    "cc37e0f8a1256d9b",
+    "5690a1ebf1ff5781",
+    "5a8edc913f0a9ed9",
+    "34c1c8ed53413b7f",
+    "2d98b560ca70cb39",
+    "ce4726982f5d7d04",
+    "5097dedf0a54191a",
+    "5b4014a4dd637040",
+    "62c60c2cb2676958",
+    "ace827fbb6440d21",
+    "fe986c37a430ac46",
+    "ba619e64c0b4388f",
+    "c21448ee36bc9220",
+    "9978c9a6b94e0ec4",
+    "7668dbf2b5cba965",
+    "4225147de7e0eff8",
+    "bc1be5931b1ce6a4",
+    "d92f764709d25969",
+    "ce57407847f79650",
+    "cefb5f4f86671207",
+    "0ddfa06817683d36",
+    "4ca9e4358dd6709d",
+    "7142de51ca27a359",
+    "b91c3305ae7569b2",
+    "6b3d0774011f12de",
+    "0d277696e35446a7",
+    "7b3855e7d4235114",
+    "f7391fab73076aa4",
+    "7f05656f0ff36cf7",
+    "a27f2b11cddbb2ea",
+    "0726eb86fd0bf4e5",
+    "2f0d22360e6d3314",
+    "961d918321ee72db",
+    "a69113d3cf19a7da",
+    "6899759454920ed9",
+    "5faea496933dad2f",
+    "8108e60dd947d14b",
+    "600503d16a4e1214",
+    "7d503e9657bce19b",
+    "e2cf67a43dd9b816",
+    "e94babcba5e49446",
+    "6dc5851eddea3e88",
+    "4226acae654a420d",
+    "67af1ad4fd1c412c",
+    "67b0248c00819c9a",
+    "53c2f6b86fb37922",
+    "fba07f60df2ca03a",
+    "194cf8314d595dc2",
+    "0d82da0cddd8bb40",
+    "bf9973ae1c0b01a1",
+    "6b9febb668f6dc09",
+    "ba16b793d73a8f5b",
+    "bd8288d3562ff7ef",
+    "7439a5af44b08a6b",
+    "ba6e921db5a408ab"
+  ],
+  "cost_usd": 10.252122
+}

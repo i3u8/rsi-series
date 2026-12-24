@@ -1,0 +1,41 @@
+{
+  "_note": "FULL PD-RL run, plain Claude, any adapter (docs/experiments.md): the full_analogcoder protocol generalised. Seeded held-out split search 5 / val 4 / test 10 of the oracle-valid pool (stratified by category where the adapter has one); up to 4 rounds, up to 2 candidates per round, H0 / incumbent on search k=1, jury 2-of-3, A/B on val at k_ab 5 with fresh incumbent control runs (protected = val tasks the incumbent passes in >= 4 of 5); accept iff bootstrap lower bound > 0 AND sign-flip p_gain < 0.05 AND protected hold (margin 0.2). FINAL: paired H0 vs H-PD on the 10 test tasks at k_final 3. Not pre-registered: for a paper claim write a prereg and pin it (prereg_path + prereg_sha256), as paper_analogcoder_claude does.",
+  "_cap_sizing": "Runs at 4 rounds x 2 candidates (worst case): 4 x (5 search + 2 x 40 A/B) + 60 final = 400 runs + about 20 judge/fixer calls; at 1 candidate per round 240 runs. The cap must also hold the final reserve (60 x final_reserve_run_usd + one call bound) kept back from the start. The dry run prints 'cap needed' per round count; pass at least its high value. Rough worst case at the measured per-run cost: analogcoder ~$55.",
+  "profile": "full-v1",
+  "agent": "bare",
+  "model": {"ext": "claude-opus-5-5"},
+  "effort": "high",
+  "sizes": "5/4/10",
+  "full_pool": true,
+  "stratify": {"ext:analogcoder": true, "default": false},
+  "search_from_h0_fails": false,
+  "screen": 5,
+  "k_search": 1,
+  "rounds": 4,
+  "max_candidates": 2,
+  "k_ab": 5,
+  "protected_mode": "control",
+  "protected_min_passes": 4,
+  "n_protected": 0,
+  "k_protect": 0,
+  "tolerance": 0.2,
+  "alpha": 0.05,
+  "k_final": 3,
+  "n_boot": 2000,
+  "ci_level": 0.95,
+  "require_behaviour_spec": true,
+  "timeout_s": 1800,
+  "max_turns": 60,
+  "run_ceiling_usd": {"ext": 0.75},
+  "final_reserve_run_usd": {
+    "_note": "fixed per-run ceiling of every final run, about 1.25 x the most expensive run measured",
+    "ext:analogcoder": 0.42
+  },
+  "est_run_usd": {
+    "ext:analogcoder": 0.11
+  },
+  "est_run_usd_range": {
+    "ext:analogcoder": "0.11,0.34"
+  },
+  "est_llm_usd": 0.5
+}

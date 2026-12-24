@@ -1,0 +1,36 @@
+{
+  "_note": "Smoke v2 sizing (2026-11-06). Search 3 / val 3 / test 3 where oracle-valid tasks allow (shrunk round robin and recorded otherwise); search candidates H0 failed in earlier runs come first (prior_runs auto = the run store; on a VM pass --prefer-search from 'pdrl_loop prior-h0' on the Mac); up to 6 candidates screened for an H0 failure; A/B k=2 per arm on val with fresh incumbent (control) runs; 1 protected task (earlier H0 passes first) qualified by 2 fresh H0 runs that must all pass (SMOKE relaxation of the plan's k>=5 Wilson rule, recorded in the hashed criteria); FINAL = paired H0 vs H-PD on test at k=2 each. Tables are labelled SMOKE.",
+  "profile": "smoke-v2",
+  "sizes": "3/3/3",
+  "screen": 6,
+  "k_search": 1,
+  "n_protected": 1,
+  "k_protect": 2,
+  "protected_mode": "all_pass",
+  "k_ab": 2,
+  "k_final": 2,
+  "shrink_to_pool": true,
+  "prior_runs": "auto",
+  "n_boot": 2000,
+  "ci_level": 0.95,
+  "run_ceiling_usd": {
+    "_note": "Per agent run hard ceiling (the CLI's --max-budget-usd), reserved in full per run by the cost guard. Sized at about 2x the most expensive run seen in smoke v2: max $0.34 (analogcoder h0). The old default 3.0 made a small cap refuse runs after $1 of spend.",
+    "ext": 0.75
+  },
+  "est_run_usd_range": {
+    "_note": "Measured per agent run cost (low,high) for the dry run's arithmetic; --est-run-usd-range on the command line wins. None set (pass the range on the command line).",
+    "ext": null
+  },
+  "est_run_usd": {
+    "_note": "Expected cost of one agent run for the search-step budget pre-check (the mean metered run so far wins when larger) and the dry run's default. None set.",
+    "ext": null
+  },
+  "final_reserve_run_usd": {
+    "_note": "The FIXED per-run ceiling of every final-stage run (both arms), kept back from the start when set (2 arms x test tasks x k_final x the ceiling + one worst-case call). None set: each final run gets the per-run ceiling.",
+    "ext": null
+  },
+  "_cap_sizing": {
+    "_rule": "Pass --cap-usd per dataset (not in this file: a cap is a per-run decision). A run is about 36 agent runs (6 h0 screen + 2 protect + 16 A/B + 12 final) plus 3 judges and the fixer. Size the cap as the expected spend below plus margin. Every run reserves its full ceiling plus one call worst case (cost.call_bound_usd: about $1.64 at 32k output; the CLI checks its budget only after a call returns, so add it to each cap below) including in the FINAL stage, where every run of both arms gets the same FIXED ceiling (final_reserve_run_usd capped at run_ceiling_usd, Loop._final_budget; the per-run ceiling when it is null), never what is left under the cap. When final_reserve_run_usd is set, the final stage's whole reserve (2 arms x test tasks x k_final x that ceiling + one call_bound_usd overshoot) is kept back from the start, so size the cap to hold it on top of the search spend; a final run that does not fit is refused, never shrunk. Raising the cap on a resume is recorded in the manifest (cap_history); a new run started from a halted one (--seed-from) records seeded_from and the seed's caps.",
+    "ext:analogcoder": "smoke v2 spent $4.43 (analogcoder-4-e7c88eb, max run $0.34): cap 7"
+  }
+}

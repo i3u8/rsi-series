@@ -1,0 +1,101 @@
+........................................................................ [ 12%]
+.....................................................................s.. [ 25%]
+........................................................................ [ 38%]
+.............................sss........................................ [ 50%]
+........................................................................ [ 63%]
+.................................F...F.................................. [ 76%]
+........................................................................ [ 89%]
+.............................sssssssss................sss.ss..           [100%]
+=================================== FAILURES ===================================
+________________________ test_selftest_group[tracking] _________________________
+
+group = 'tracking'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-6/test_selftest_group_tracking_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2719d77700>
+
+    @pytest.mark.parametrize("group", list(GROUPS))
+    def test_selftest_group(group, tmp_path, monkeypatch):
+        # the loop records the fleet-provided repo identity when present; keep the run local
+        for k in ("PDRL_REPO_SHA", "PDRL_REPO_DIRTY", "PDRL_VM_NAME"):
+            monkeypatch.delenv(k, raising=False)
+        res: list[tuple[str, bool]] = []
+        GROUPS[group](res, tmp_path)
+        assert res, f"{group}: no checks ran"
+        bad = [n for n, ok in res if not ok]
+>       assert not bad, f"{group}: {len(bad)}/{len(res)} checks failed: {bad}"
+E       AssertionError: tracking: 1/8 checks failed: ['tracking: run dir mirrored after the stage (rsync)']
+E       assert not ['tracking: run dir mirrored after the stage (rsync)']
+
+tests/test_pdrl_loop.py:42: AssertionError
+_________________________ test_selftest_cli_entrypoint _________________________
+
+    def test_selftest_cli_entrypoint():
+        """``python -m pdrl_loop selftest`` (what provision_vm.sh runs on a VM) exits 0."""
+        env = {**os.environ, "PYTHONPATH": str(PDRL / "src")}
+        for k in ("PDRL_REPO_SHA", "PDRL_REPO_DIRTY", "PDRL_VM_NAME"):
+            env.pop(k, None)
+        p = subprocess.run(
+            [sys.executable, "-m", "pdrl_loop", "selftest"],
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=600,
+            stdin=subprocess.DEVNULL,
+        )
+>       assert p.returncode == 0, p.stdout[-3000:] + p.stderr[-3000:]
+E       AssertionError: age
+E         PASS  loop: grader logs written per run
+E         PASS  loop: jury raw replies per vendor
+E         PASS  loop: no H0 failure -> fallback to a passing task, noted
+E         PASS  loop: IsolationError -> clean halt, results.json + manifest written
+E         PASS  guard: a run with no model call settles at $0
+E         PASS  hygiene: AnalogCoder graded at concurrency 1; proxy refs map to their target
+E         PASS  final: clear gain -> proven gain, +100 pp, CI [100, 100]
+E         PASS  final: clear loss -> proven loss
+E         PASS  final: noisy small sample -> not proven; seeded bootstrap is deterministic
+E         PASS  final: arm CIs bracket the point estimates
+E         PASS  final: no paired task -> not proven, n_tasks 0
+E         PASS  criteria: plan (wilson) rule unchanged, smoke relaxation recorded in the hash
+E         PASS  protected: all_pass mode qualifies 2/2 only; wilson mode does not qualify 2/2
+E         PASS  decide: lower bound on val tasks only, protected task checked for non-inferiority
+E         PASS  fit_sizes: 6 tasks for 3/3/3 + 1 protected -> round robin; big pool -> as asked
+E         PASS  calls: every row has is_total; only the totalled agent_run is true
+E         PASS  calls: plain sum over is_total=false rows is not double counted
+E         PASS  calls: stage tokens in events.jsonl use the same rule
+E         PASS  calls: rows written before is_total are summed with the same rule
+E         PASS  split: earlier-H0 failures lead the search candidates; earlier H0 pass is the protected task
+E         PASS  dispose: protected task qualified by fresh H0 runs (all_pass), A/B on val + protected, k=2 per arm
+E         PASS  results: stage done, paired final 3 tasks x k=2, proven gain, 1 accepted change (H1)
+E         PASS  results: cost and tokens per arm from the final runs
+E         PASS  results.md: SMOKE label + the table columns + one row
+E         PASS  events: leak_check has its own event (first fake reply leaks, retry clean)
+E         PASS  events: ab has its own start + end events with the decision
+E         PASS  manifest: results reading recorded
+E         PASS  results: no accepted change -> H-PD = H0, both arms run, not proven
+E         PASS  split: 6 oracle-valid tasks -> sizes shrunk (recorded), run complete
+E         PASS  summary: a run whose stored final does not re-derive from runs.jsonl is not verified
+E         PASS  summary: latest verified-complete non-fake run per dataset (fake, halted, tampered skipped)
+E         PASS  summary: SMOKE label, the table, cited context rows with their caveat
+E         PASS  summary: fake runs only with --include-fake
+E         PASS  summary: CLI writes the .md and the .json
+E         PASS  citations: published numbers only, each with a source and the not-comparable label
+E         PASS  prior H0: fails first by fail rate; passes; fake / other model / other dataset / errors / non-H0 / other agent+driver+start ignored
+E         PASS  prior H0: CLI prints the comma list for --prefer-search
+E         PASS  config smoke_v2: run_ceiling_usd per adapter (ext 0.75)
+E         PASS  config smoke_v2: 3/3/3, k_ab 2, 1 protected (all_pass, k 2), k_final 2; CLI flags win
+E         PASS  config: unknown option refused
+E         PASS  placeholder: does not look like a key to secret scanners
+E         PASS  placeholder: no key-shaped placeholder left in the sandbox code
+E         111/112 passed
+E         WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 1 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+E         WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 3 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+E         WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 3 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/workspace/rsi-series/2026-12-18/Onus/.venv/bin/python3', '-m', 'pdrl_loop', 'selftest'], retu...his round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)\n').returncode
+
+tests/test_pdrl_loop.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pdrl_loop.py::test_selftest_group[tracking] - AssertionErro...
+FAILED tests/test_pdrl_loop.py::test_selftest_cli_entrypoint - AssertionError...
+2 failed, 546 passed, 18 skipped in 107.12s (0:01:47)

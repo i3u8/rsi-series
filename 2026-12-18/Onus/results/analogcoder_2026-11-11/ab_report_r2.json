@@ -1,0 +1,362 @@
+{
+  "criteria": {
+    "rule": "pdrl-dispose-v2",
+    "statistic": "mean over tasks of (pass_rate_B - pass_rate_A)",
+    "bootstrap": "hierarchical: tasks, then runs within task and arm",
+    "sided": "one-sided lower",
+    "alpha": 0.05,
+    "n_boot": 2000,
+    "seed": 20261110,
+    "accept_if": "lower_bound > 0 AND sign-flip p_gain < alpha AND protected hold",
+    "cross_check": "paired sign-flip permutation on (task, rep) pairs, one-sided; exact up to 14 differing pairs, else 20000 seeded Monte Carlo flips",
+    "protected_rule": "a pre-registered fixed subset of the always-pass tasks (every run of this agent's prior H0 record passed), distinct from the check split; both arms run them at k_ab in every A/B",
+    "protected_holds_if": "mean_B - mean_A >= -tolerance",
+    "tolerance": 0.2,
+    "tolerance_is": "non-inferiority margin per protected task (not a test)",
+    "protected_mode": "full_benchmark"
+  },
+  "criteria_hash": "e0598f867a64d12447434bc46b0f4ea9c92d3daf6e34ad8d1c4aa9b888a619cf",
+  "registered_at": "2026-11-11T07:57:45Z",
+  "ab_stage": "dispose_r2c1",
+  "incumbent": {
+    "name": "H0",
+    "sha": "3e61463827b4abc0806fdf423c304b68683ba315c0be5150feb8cb394afdf3f7"
+  },
+  "candidate": {
+    "name": "H2",
+    "sha": "2f71878b15273559d1fe25d23eb6dfdc550861be41d2a5fb35f26b6cb2b58da2"
+  },
+  "val_tasks": [
+    "p8",
+    "p9",
+    "p12",
+    "p22"
+  ],
+  "ab_tasks": [
+    "p8",
+    "p9",
+    "p12",
+    "p22",
+    "p1",
+    "p15",
+    "p5"
+  ],
+  "k_ab": 5,
+  "k_protect": 0,
+  "protected_split": [
+    "p1",
+    "p5",
+    "p15"
+  ],
+  "protected_source": "pre-registered fixed subset of the always-pass tasks (distinct from the check split)",
+  "protected_selection": {
+    "p1": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    },
+    "p15": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    },
+    "p5": {
+      "k": 3,
+      "passes": 3,
+      "wilson_lcb": 0.5258,
+      "protected": true,
+      "mode": "all_pass"
+    }
+  },
+  "protected": [
+    "p1",
+    "p15",
+    "p5"
+  ],
+  "protected_deltas": {
+    "p1": 0.0,
+    "p15": -0.19999999999999996,
+    "p5": 0.0
+  },
+  "non_inferiority_margin": 0.2,
+  "route": "direct",
+  "protected_note": null,
+  "pairs": {
+    "p1": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p12": {
+      "A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "p15": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "p22": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p5": {
+      "A": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "B": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "p8": {
+      "A": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "p9": {
+      "A": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "B": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "candidate_context": {
+    "applies": false,
+    "n_runs": 0,
+    "n_scored": 0,
+    "n_in_context": 0,
+    "in_context": false,
+    "runs": []
+  },
+  "candidate_not_in_context": false,
+  "followed_change": {
+    "spec": {
+      "summary": "The agent runs a functional PySpice analysis beyond op(): a DC sweep of a named source, an AC analysis or a transient. It does this from a verification script and checks the results against the spec.",
+      "all_of": [
+        {
+          "input": "\\.dc\\(\\s*\\w+\\s*=\\s*slice\\(|\\.ac\\(\\s*(start_frequency|variation|number_of_points)|\\.transient\\(\\s*(step_time|end_time)"
+        }
+      ],
+      "any_of": [
+        {
+          "input": "verify\\w*\\.py"
+        },
+        {
+          "text": "(PASS|FAIL).{0,80}(gain|threshold|swing|ratio|bandwidth|sweep)"
+        }
+      ]
+    },
+    "n_scored_b": 35,
+    "n_matched": 35,
+    "n_followed": 35,
+    "rate": 1.0,
+    "rate_basis": "scored B runs",
+    "n_matched_all": 35,
+    "rate_all_scored": 1.0,
+    "in_context_rate": 1.0,
+    "in_context_basis": "rendered: every harness file is in the agent's system prompt",
+    "control_n": 35,
+    "control_rate": 0.0571
+  },
+  "fixer_note_next_round": null,
+  "decision": {
+    "accept": false,
+    "lower_bound_ok": false,
+    "permutation_ok": false,
+    "protected_ok": true,
+    "bootstrap": {
+      "point": -0.1,
+      "lower_bound": -0.30000000000000004,
+      "n_tasks": 4,
+      "n_runs_a": 20,
+      "n_runs_b": 20
+    },
+    "permutation": {
+      "test": "paired sign-flip permutation",
+      "statistic": -0.1,
+      "n_tasks": 4,
+      "n_pairs": 20,
+      "n_differing": 2,
+      "p_gain": 1.0,
+      "p_loss": 0.25,
+      "method": "exact",
+      "n_perm": 4
+    },
+    "protected": {
+      "p1": {
+        "delta": 0.0,
+        "margin": 0.2,
+        "holds": true
+      },
+      "p15": {
+        "delta": -0.19999999999999996,
+        "margin": 0.2,
+        "holds": true
+      },
+      "p5": {
+        "delta": 0.0,
+        "margin": 0.2,
+        "holds": true
+      }
+    },
+    "protected_deltas": {
+      "p1": 0.0,
+      "p15": -0.19999999999999996,
+      "p5": 0.0
+    }
+  },
+  "n_excluded_infra": 0,
+  "excluded_infra": [],
+  "run_ids": [
+    "6e414d96bb1c2693",
+    "0b5b2bf6da013027",
+    "d4ca5e6c30777c45",
+    "e1486da480dcac86",
+    "2ae40a314b987405",
+    "884f5713f47cfd09",
+    "420ac2f668bc351f",
+    "b41975467f5f3527",
+    "c2829cb6bf6a2059",
+    "b5c1d122dbf0a5c7",
+    "66f1aa61d02226cf",
+    "b408dbcf1f9b3976",
+    "8b8511e7900aebe6",
+    "3fbeef4bd44ce792",
+    "3cf2d3856afc5cff",
+    "b26f22511e55f6d1",
+    "8fe4d6c6673f6407",
+    "c61049c8b04d9a26",
+    "c3de8452b89ce0b7",
+    "fd9cc92ad40da3b1",
+    "d9a9becd7027a670",
+    "c15768dba6589665",
+    "aaa3fbfe5b3a5c3e",
+    "fe73edaeff15aa76",
+    "5ddd9f99cb4f39a8",
+    "5a87652993e59b97",
+    "87a5fd429156ad46",
+    "5193a9eaecad95f2",
+    "247809b5d7161e73",
+    "05f86055686a5868",
+    "c31dd7ceb4766e09",
+    "c9e2a669017c14f2",
+    "22ef8c0e1204e3d2",
+    "b7468fb9e41e6bd1",
+    "9a8f581951cacb85",
+    "239aeaa36ec9120c",
+    "759794a5c5b6e067",
+    "d0d251fcc8ce857a",
+    "35702aebd89f8d92",
+    "a71282f674bf0726",
+    "d2e47ca658f724f8",
+    "817fb8f5618ed7d1",
+    "aa16cde7f32865ad",
+    "95e4cdf9e6206b61",
+    "774d31afe0d3f751",
+    "9b6e57373597e908",
+    "6bef465f568aaebd",
+    "720f693ab189d6e5",
+    "84b71f01f5e53ca3",
+    "d2e7ea50881cd4ae",
+    "cb1ea057215c6fa9",
+    "1199020e2f42a08c",
+    "5a020b94dc0da02f",
+    "d782cd12af0175f1",
+    "23c1a253550cfede",
+    "05b2d58d46cea45c",
+    "b25b421c599887f8",
+    "7b99cb35c1e61023",
+    "cf8078209760cfe7",
+    "cd01d11df7239df7",
+    "6fa7e1e74d4c2b64",
+    "799946e1a0d93874",
+    "5313723c06313ef5",
+    "ea6408316731a031",
+    "f4045e4d12fa3d25",
+    "b5b158ea2426d072",
+    "762502ddbc10e927",
+    "2c86833ca4210c1c",
+    "567484468db2f6f9",
+    "60d8cdc31b06f485"
+  ],
+  "cost_usd": 15.171945
+}

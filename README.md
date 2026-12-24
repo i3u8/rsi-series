@@ -1,6 +1,6 @@
 # RSI Series — 递归自我改进（RSI）前沿系列实验
 
-本仓库公开 redreamality.com 上「RSI 前沿」系列四期文章的实验工作区：复现脚本、运行输出、调研资料、截图、SVG 配图和文章草稿（中 / 英 / 日）。读者可以据此复现文章里的数字和图表。
+本仓库公开 redreamality.com 上「RSI 前沿」系列五期文章的实验工作区：复现脚本、运行输出、调研资料、截图、SVG 配图和文章草稿（中 / 英 / 日）。读者可以据此复现文章里的数字和图表。
 
 | 期数 | 目录 | 文章 |
 |---|---|---|
@@ -8,6 +8,7 @@
 | 第二期 | [2026-11-27](2026-11-27/) | [自进化 skill 卡在哪：72 万条执行记录的对照账本，和一个改进者看不见的裁判](https://redreamality.com/cn/blog/self-evolving-skills-stall-sealed-judge/) |
 | 第三期 | [2026-12-04](2026-12-04/) | [进化搜索值不值它的 token：同一笔预算下，反复改一个程序赢了带档案的进化](https://redreamality.com/cn/blog/evolution-vs-refinement-token-budget/) |
 | 第四期 | [2026-12-11](2026-12-11/) | [自我改进的 agent 更会改进了吗：分数在涨，改进者本身没怎么变](https://redreamality.com/cn/blog/self-improving-agents-improve-at-improving/) |
+| 第五期 | [2026-12-18](2026-12-18/) | AI 研究 agent、鲁莽的自我改进与验证门（`ai-research-agents-reckless-rsi-verification-gate`，见 redreamality.com 三语版） |
 
 ## 目录结构
 
@@ -32,6 +33,27 @@
 - `2026-12-04/run/Agentic-AAD/`（编码 agent 改求解器，含 ROADEF / TSP / PFSP 题目数据）
 - `2026-12-04/run/branchcert/`（BranchCert 代码与 HELM-lite 分数表）
 - `2026-12-11/run/seed-rsi/`（种子 agent 公开代码、封存种子运行记录和本地重跑结果）
+
+### 第五期（2026-12-18）目录
+
+| 子目录 / 文件 | 内容 |
+|---|---|
+| `README.md` | 本期本地 CPU 复现说明、命令与核心发现 |
+| `repro_sensitivity.py` | Reckless Self-Improvement 的独立敏感性复算脚本 |
+| `logs/` | 本轮本地执行的原始输出（`reckless_*.txt`、`onus_*.txt`） |
+| `reckless-self-improvement/`、`Onus/` | 上游仓库快照（已去掉 `.git`） |
+| `Mini-Frontier-Lab/` | 上游仓库快照中的源码、文档、脚本与测试（已去掉 `.git`、`tasks/`、`chains/`，见下文） |
+
+`Mini-Frontier-Lab/` 的 `tasks/`（6.3 GB）和 `chains/`（266 MB）是上游自带的基准任务数据与资源（多为已压缩的分片文件），压缩打包后仍约 5.7 GB，超过单个 Release 附件 2 GiB 的上限，且可从上游按提交号重新下载，因此没有上传。需要时按下面的方式取回（浅克隆上游指定提交即可）：
+
+```bash
+cd 2026-12-18
+git clone https://github.com/facebookresearch/Mini-Frontier-Lab.git mfl-full
+cd mfl-full && git checkout 25de3af9be9063bb77c331ea509b99431908ed85
+cp -a tasks chains ../Mini-Frontier-Lab/ && cd .. && rm -rf mfl-full
+```
+
+注意：本地快照里 `tasks/mfl34-agentic-rl-mix-moe-35b/environment/build/` 整个目录（22 个文件）在实验时已不存在，从上游取回后会多出这个目录。
 
 ## 准备
 
@@ -113,12 +135,37 @@ cd .. && python3 compare_r24.py                    # 比较本地重跑 r24 与�
 
 文章定稿由 `2026-12-11/assemble.py` 把草稿中的 SVG 占位符替换为 `svg/` 里的图生成。
 
+### 第五期（2026-12-18）：Reckless Self-Improvement、Onus 与 Mini-Frontier-Lab
+
+```bash
+cd 2026-12-18
+
+# Reckless Self-Improvement：测试与三条官方离线复现命令（零 API 调用）
+cd reckless-self-improvement
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -v                                   # 原始结果见 ../logs/reckless_pytest.txt（51 passed）
+.venv/bin/python -m ai_race.analyze_race --reproduce-paper            # ../logs/reckless_ai_race.txt
+.venv/bin/python -m organizational_risk.analyze_org --reproduce-paper # ../logs/reckless_org_risk.txt
+.venv/bin/python -m successor_design.analyze_successor --reproduce-paper # ../logs/reckless_successor.txt
+cd .. && reckless-self-improvement/.venv/bin/python repro_sensitivity.py  # ../logs/reckless_sensitivity.txt
+
+# Onus（PD-RL）：离线复现入口与测试
+cd Onus
+python3 -m venv .venv && .venv/bin/pip install -e . pytest ruff
+PDRL_PY="$PWD/.venv/bin/python" bash scripts/reproduce.sh check   # ../logs/onus_reproduce_check.txt
+.venv/bin/python -m pdrl_loop selftest                            # ../logs/onus_selftest.txt
+.venv/bin/pytest -q                                               # ../logs/onus_pytest.txt
+```
+
+Mini-Frontier-Lab 本期只做源码与评测器配置核查（单任务需 8×H100/H200 跑 3–14 小时，本地 CPU 无法重跑完整训练）。更多说明见 [2026-12-18/README.md](2026-12-18/README.md)。
+
 ## 未包含的内容
 
 - 各上游仓库的 `.git` 历史（来源与提交号见 [UPSTREAM.md](UPSTREAM.md)）
 - Python 虚拟环境 `2026-12-11/run/.venv-tools/`（Playwright 等工具，可重新安装）
 - 博客站点的 git worktree `2026-12-04/wt/`、`2026-12-11/wt/`、`2026-12-11/wt-final/`（redreamality.com 站点源码的工作副本，可由站点仓库重建；其中本期文章已保存在各期的 `drafts/` 与 `final/`）
 - `__pycache__` 等缓存
+- 第五期三个上游仓库各自的 `.git` 目录，以及 `2026-12-18/Mini-Frontier-Lab/tasks/`、`2026-12-18/Mini-Frontier-Lab/chains/`（可从上游重新下载，见上文第五期目录说明）
 
 ## 许可
 

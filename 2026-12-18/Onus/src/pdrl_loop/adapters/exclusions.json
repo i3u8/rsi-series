@@ -1,0 +1,24 @@
+{
+ "_note": "Tasks always excluded per benchmark (merged into ExtDataset.default_exclude, on top of DEFAULT_EXCLUDE in ext.py). Only tasks whose upstream GOLD fails the upstream grader for a reason no setup change fixes.",
+ "analogcoder": {
+  "_note": "AnalogCoder tasks whose upstream GOLD design fails the upstream grader. Root-caused on pdrl-eda (GCE, Ubuntu 24.04, ngspice-46 KLU build, PySpice 1.5) on 2026-11-06 with pdrl_loop.adapters.analogcoder_diag (variants default / OMP_NUM_THREADS=1 / PYTHONHASHSEED=0,1: identical verdicts, so not OpenMP or hash-order flakiness) and the all-task $0 oracle (19/24 pass). Matches the repo's documented oracle (src/pdrl_bench/analogcoder/README.md, '$0 oracle': 19/24, same five tasks) and upstream_metrics.UNSCOREABLE = (p23, p24). Upstream clone 591a865427bc1e271c8b1f3c88d8be13c350df4f.",
+  "exclude": {
+   "p23": {
+    "reason": "upstream task bug: the gold VCO's operating point does not converge in ngspice ('Command run failed'; gmin and source stepping fail; singular matrix at vout_1; 'Timestep too small; trouble with x1:pmos_m'). Upstream's VCO path has no functional check, so the task cannot be scored. Fails on AWS, GCP v1 and this box.",
+    "kind": "upstream_unscoreable"
+   },
+   "p24": {
+    "reason": "upstream task bug: upstream check_netlist raises KeyError: 'o' on MOSFETs inside the gold PLL's subcircuits (stage check_netlist_crash), so upstream gpt_run would crash; PLL has no functional check. The v1 note 'passed on the Mac' is not reproduced by the repo's own Mac oracle record (19/24, p24 failing).",
+    "kind": "upstream_unscoreable"
+   }
+  },
+  "oracle_fail_but_agent_scorable": {
+   "p18": "gold biases the op-amp reference at 2.5 V; upstream skill-mode checker drives 1.79 V and the prompt states 1.79 V (sample_design/p18.py lines 14, 23). A prompt-faithful design passes. Kept out of splits by the split's oracle check (no oracle-valid gold), not excluded.",
+   "p19": "same 2.5 V vs 1.79 V gold bias mismatch (sample_design/p19.py lines 10, 12); grade detail: bias_voltage 1.79, 'does not function correctly as a differentiator'.",
+   "p20": "same 2.5 V vs 1.79 V gold bias mismatch (sample_design/p20.py line 22)."
+  },
+  "not_ours": "No setup change fixes these: simulator version (ngspice-46 matches the repo oracle), model files (no PDK used by AnalogCoder), numeric tolerance (OMP=1 identical) and PDK path are ruled out by the diag record.",
+  "evidence": "pdrl-eda verify 20261106T234758Z: ac_diag/analogcoder_diag.json and oracle/oracle_analogcoder.json (run store, not committed)",
+  "recorded_utc": "2026-11-06"
+ }
+}

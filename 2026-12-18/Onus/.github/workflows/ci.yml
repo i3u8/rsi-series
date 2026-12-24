@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --group dev --locked
+      - name: Shell syntax
+        run: |
+          for f in $(git ls-files '*.sh'); do bash -n "$f"; done
+      - name: Kit and customer name guard
+        # The banned list lives only in the repo secret (never committed); without it (forks,
+        # PRs from forks get no secrets) the step skips with a notice.
+        env:
+          PDRL_BANNED_NAMES_REGEX: ${{ secrets.PDRL_BANNED_NAMES_REGEX }}
+        run: python3 scripts/check_banned_names.py
+      - name: Ruff
+        run: uv run ruff check .
+      - name: Pytest
+        run: uv run pytest -q
+
+  reproduce:
+    # Every published number regenerated from its saved records and compared, the pinned
+    # pre-registration hashes, every config's $0 plan, and the analysis module's synthetic
+    # example. No model call, no key, no VM.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --group dev --locked
+      - name: Reproduce check
+        run: bash scripts/reproduce.sh check
+      - name: Experiment list
+        run: bash scripts/reproduce.sh list

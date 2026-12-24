@@ -1,0 +1,116 @@
+WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 1 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 3 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+WARNING spec_unvalidated: fix r1c1: the expected_behaviour spec matched none of the 3 incumbent run(s) of this round (the A/B still runs; a spec that matches no run of the A/B either is reported null, spec_matched_nothing)
+PASS  guard refuses over-cap reservation
+PASS  guard settles metered cost
+PASS  cap 0 refuses any paid call
+PASS  unpriced model refused
+PASS  CLI transport refused (no hard cap)
+PASS  worst case = in + max_out
+PASS  leak: task id caught
+PASS  leak: id prefix caught
+PASS  leak: module name caught
+PASS  leak: tb string caught
+PASS  leak: generic text clean
+PASS  leak: removed lines ignored
+PASS  leak: lone plain tb word is vocabulary
+PASS  leak: tb identifier still caught
+PASS  strip: test command output removed
+PASS  strip: verdict line redacted
+PASS  assert_clean fails closed
+PASS  wilson lcb 5/5 < 0.9
+PASS  wilson lcb 30/30 >= 0.9
+PASS  bootstrap: clear gain has lb > 0
+PASS  decide: no gain rejected
+PASS  decide: protected-task harm rejected
+PASS  decide: clean gain accepted
+PASS  agree: 2-of-3 found
+PASS  agree: 'other' never agrees
+PASS  H0 renders byte-identical
+PASS  edit: diff produced and sha changed
+PASS  unit test: discriminates
+PASS  edit: path escape rejected
+PASS  edit: code file rejected (smoke scope)
+PASS  fixer: must_not_contain term is not a leak
+PASS  parse_json_obj fenced
+PASS  cage: rw roots are exactly workspace + cli dir
+PASS  grade cage (-p): only the grade dir is rw, no egress socket, net unshared, /home hidden
+PASS  grade cage (-p): a profile without an rw grade dir is refused
+PASS  cage: ext root never bound
+PASS  cage: protected path outside hidden roots is masked
+PASS  cage: protected path inside hidden root needs no mask
+PASS  cage: skeleton dirs listing-denied
+PASS  cage: every hidden root (not private tmp) is listing-denied
+PASS  cage: escape binaries listed for masking
+PASS  cage: CLI under hidden root refused
+PASS  cage: must-hide path outside hidden roots refused
+PASS  cage: bwrap isolates net/pid/user and dies with parent
+PASS  cage: root read-only, hidden roots tmpfs, workspace rw
+PASS  cage: egress socket bound and forwarder wraps argv
+PASS  cage: --chmod comes after every bind
+PASS  cage env (inject): no real secret, placeholder key + loopback base URL
+PASS  cage env (connect): only the model key passes
+PASS  egress: CONNECT to a non-allowlisted host -> 403
+PASS  egress: reverse proxy injects the real key, drops the placeholder
+PASS  egress: upstream saw real key, upstream host, path and body
+PASS  egress: a silent upstream gap longer than the connect timeout is not cut
+PASS  egress: an upstream read timeout closes the client at once (no hang)
+PASS  egress: absolute-URI request to another host -> 403
+PASS  egress: log records status + request id, never the key
+PASS  forwarder: loopback port reaches the host proxy (403 for a foreign host)
+PASS  tracking: code hash is 7 hex and stable
+PASS  tracking: dataset slugs
+PASS  tracking: next attempt
+PASS  tracking: per-message calls deduped with request id, thinking and latency
+PASS  tracking: stage end has status, error class/message, traceback, cost, tokens
+FAIL  tracking: run dir mirrored after the stage (rsync)
+PASS  tracking: calls.jsonl has the contract fields
+PASS  tracking: index lines carry run_id, dataset, status, cost, path
+PASS  loop: search split = the screened candidate H0 failed
+PASS  loop: val/test registered before any run and unchanged
+PASS  loop: dataset default excludes applied
+PASS  loop: full fake run completes with all stages
+PASS  loop: one start + one end event per stage
+PASS  loop: grader logs written per run
+PASS  loop: jury raw replies per vendor
+PASS  loop: no H0 failure -> fallback to a passing task, noted
+PASS  loop: IsolationError -> clean halt, results.json + manifest written
+PASS  guard: a run with no model call settles at $0
+PASS  hygiene: AnalogCoder graded at concurrency 1; proxy refs map to their target
+PASS  final: clear gain -> proven gain, +100 pp, CI [100, 100]
+PASS  final: clear loss -> proven loss
+PASS  final: noisy small sample -> not proven; seeded bootstrap is deterministic
+PASS  final: arm CIs bracket the point estimates
+PASS  final: no paired task -> not proven, n_tasks 0
+PASS  criteria: plan (wilson) rule unchanged, smoke relaxation recorded in the hash
+PASS  protected: all_pass mode qualifies 2/2 only; wilson mode does not qualify 2/2
+PASS  decide: lower bound on val tasks only, protected task checked for non-inferiority
+PASS  fit_sizes: 6 tasks for 3/3/3 + 1 protected -> round robin; big pool -> as asked
+PASS  calls: every row has is_total; only the totalled agent_run is true
+PASS  calls: plain sum over is_total=false rows is not double counted
+PASS  calls: stage tokens in events.jsonl use the same rule
+PASS  calls: rows written before is_total are summed with the same rule
+PASS  split: earlier-H0 failures lead the search candidates; earlier H0 pass is the protected task
+PASS  dispose: protected task qualified by fresh H0 runs (all_pass), A/B on val + protected, k=2 per arm
+PASS  results: stage done, paired final 3 tasks x k=2, proven gain, 1 accepted change (H1)
+PASS  results: cost and tokens per arm from the final runs
+PASS  results.md: SMOKE label + the table columns + one row
+PASS  events: leak_check has its own event (first fake reply leaks, retry clean)
+PASS  events: ab has its own start + end events with the decision
+PASS  manifest: results reading recorded
+PASS  results: no accepted change -> H-PD = H0, both arms run, not proven
+PASS  split: 6 oracle-valid tasks -> sizes shrunk (recorded), run complete
+PASS  summary: a run whose stored final does not re-derive from runs.jsonl is not verified
+PASS  summary: latest verified-complete non-fake run per dataset (fake, halted, tampered skipped)
+PASS  summary: SMOKE label, the table, cited context rows with their caveat
+PASS  summary: fake runs only with --include-fake
+PASS  summary: CLI writes the .md and the .json
+PASS  citations: published numbers only, each with a source and the not-comparable label
+PASS  prior H0: fails first by fail rate; passes; fake / other model / other dataset / errors / non-H0 / other agent+driver+start ignored
+PASS  prior H0: CLI prints the comma list for --prefer-search
+PASS  config smoke_v2: run_ceiling_usd per adapter (ext 0.75)
+PASS  config smoke_v2: 3/3/3, k_ab 2, 1 protected (all_pass, k 2), k_final 2; CLI flags win
+PASS  config: unknown option refused
+PASS  placeholder: does not look like a key to secret scanners
+PASS  placeholder: no key-shaped placeholder left in the sandbox code
+111/112 passed

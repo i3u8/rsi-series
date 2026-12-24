@@ -1,0 +1,315 @@
+{
+  "dataset": "ext:analogcoder",
+  "seed": 20261110,
+  "split_mode": "full_benchmark",
+  "in_sample": true,
+  "label": "in-sample, full-benchmark scoring as in MILO; held-out claims come from other benchmarks",
+  "sizes": [
+    4,
+    4,
+    19
+  ],
+  "n_protected": 3,
+  "pool_rule": "oracle-passing tasks only",
+  "pool_size": 19,
+  "groups": {
+    "headroom": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "always_pass": [
+      "p1",
+      "p3",
+      "p4",
+      "p5",
+      "p7",
+      "p10",
+      "p11",
+      "p14",
+      "p15",
+      "p16",
+      "p21"
+    ],
+    "no_prior": [
+      "p2",
+      "p6",
+      "p13",
+      "p17"
+    ]
+  },
+  "exclude": [
+    "p23",
+    "p24"
+  ],
+  "rule": "IN-SAMPLE, full-benchmark scoring (as MILO scores its benchmark): every oracle-valid task is in the final (test = the whole pool); search = check (val) = this agent's headroom tasks, i.e. every task with at least one failure in the pre-registered prior H0 record of the same agent; protected = n_protected of the always-pass tasks (every prior H0 run passed), the ones with the most prior runs first, ties in a seeded shuffle; tasks without a prior record are neither headroom nor protected (final only). The overlap of search / check / protected with the final is allowed only when the pinned pre-registration declares this mode.",
+  "prior": {
+    "p1": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p2": {
+      "n": 0,
+      "passes": 0,
+      "pass_rate": null,
+      "group": "no_prior"
+    },
+    "p3": {
+      "n": 1,
+      "passes": 1,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p4": {
+      "n": 1,
+      "passes": 1,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p5": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p6": {
+      "n": 0,
+      "passes": 0,
+      "pass_rate": null,
+      "group": "no_prior"
+    },
+    "p7": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p8": {
+      "n": 3,
+      "passes": 0,
+      "pass_rate": 0.0,
+      "group": "headroom"
+    },
+    "p9": {
+      "n": 3,
+      "passes": 1,
+      "pass_rate": 0.3333,
+      "group": "headroom"
+    },
+    "p10": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p11": {
+      "n": 1,
+      "passes": 1,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p12": {
+      "n": 3,
+      "passes": 0,
+      "pass_rate": 0.0,
+      "group": "headroom"
+    },
+    "p13": {
+      "n": 0,
+      "passes": 0,
+      "pass_rate": null,
+      "group": "no_prior"
+    },
+    "p14": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p15": {
+      "n": 3,
+      "passes": 3,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p16": {
+      "n": 1,
+      "passes": 1,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p17": {
+      "n": 0,
+      "passes": 0,
+      "pass_rate": null,
+      "group": "no_prior"
+    },
+    "p21": {
+      "n": 1,
+      "passes": 1,
+      "pass_rate": 1.0,
+      "group": "always_pass"
+    },
+    "p22": {
+      "n": 3,
+      "passes": 2,
+      "pass_rate": 0.6667,
+      "group": "headroom"
+    }
+  },
+  "prior_source": {
+    "note": "prior-h0 --runs ~/pdrl-runs --adapter ext:analogcoder --model claude-opus-5-5 --agent bare --only-runs analogcoder-6-4121224 (2026-11-10): its 35 H0 records (stage h0 and the final's H0 arm); p2, p6, p13, p17 have no H0 record there",
+    "slug": "analogcoder",
+    "model": "claude-opus-5-5",
+    "only_runs": [
+      "analogcoder-6-4121224"
+    ],
+    "identity": {
+      "agent": "bare",
+      "driver": "ext-bench-bare-claude-p",
+      "start": "open-start-eda"
+    }
+  },
+  "prereg": {
+    "path": "prereg/analogcoder_2026-11-10.md",
+    "sha256": "42a148b822b3c51da537e86a64bbe6fb5bbf612c8874672849e8365ce749c489",
+    "verified": null,
+    "declares_full_benchmark": true,
+    "declares_basis": "shipped config paper_analogcoder_claude.json (document not on this host)"
+  },
+  "power": {
+    "val_headroom_tasks": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "best_case_lower_bound": 0.5,
+    "best_case_p_gain": 4.999750012499375e-05,
+    "can_accept": true,
+    "three_fixed_most_runs": {
+      "tasks": [
+        "p8",
+        "p9",
+        "p12"
+      ],
+      "lower_bound": 0.15,
+      "p_gain": 0.0009765625,
+      "accept": true
+    }
+  },
+  "registered": {
+    "dataset": "ext:analogcoder",
+    "seed": 20261110,
+    "search": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "val": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "test": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10",
+      "p11",
+      "p12",
+      "p13",
+      "p14",
+      "p15",
+      "p16",
+      "p17",
+      "p21",
+      "p22"
+    ],
+    "protected": [
+      "p1",
+      "p5",
+      "p15"
+    ],
+    "rule": "IN-SAMPLE, full-benchmark scoring (as MILO scores its benchmark): every oracle-valid task is in the final (test = the whole pool); search = check (val) = this agent's headroom tasks, i.e. every task with at least one failure in the pre-registered prior H0 record of the same agent; protected = n_protected of the always-pass tasks (every prior H0 run passed), the ones with the most prior runs first, ties in a seeded shuffle; tasks without a prior record are neither headroom nor protected (final only). The overlap of search / check / protected with the final is allowed only when the pinned pre-registration declares this mode.",
+    "prior_sha256": "7179e46643216f5b3938f2659a924f6bac362c94dd8c42650f214cebdfa83b2e"
+  },
+  "registered_sha256": "b5ef8bf62573d4fdd52db98b267bda3bcf81c528d688434974a245b4c15f836d",
+  "split": {
+    "search": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "val": [
+      "p8",
+      "p9",
+      "p12",
+      "p22"
+    ],
+    "test": [
+      "p1",
+      "p2",
+      "p3",
+      "p4",
+      "p5",
+      "p6",
+      "p7",
+      "p8",
+      "p9",
+      "p10",
+      "p11",
+      "p12",
+      "p13",
+      "p14",
+      "p15",
+      "p16",
+      "p17",
+      "p21",
+      "p22"
+    ],
+    "protected": [
+      "p1",
+      "p5",
+      "p15"
+    ]
+  },
+  "headroom_guard": {
+    "mode": "full_benchmark",
+    "observed_h0_failures": {
+      "search": [
+        "p8",
+        "p9",
+        "p12",
+        "p22"
+      ],
+      "val": [
+        "p8",
+        "p9",
+        "p12",
+        "p22"
+      ]
+    },
+    "source": "prior_h0",
+    "warning": null
+  },
+  "sha256": "c1d88ddef15744bead196051f3ba292ede993aac309d5d140f58ca4b7ceaab4e",
+  "pool_source": {
+    "source": "oracle_run",
+    "path": "$PDRL_STORE/_oracle_all/20261111T060604Z/oracle_analogcoder.json",
+    "n_oracle_pass": 19,
+    "slice_spec": {}
+  }
+}

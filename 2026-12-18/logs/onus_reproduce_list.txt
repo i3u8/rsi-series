@@ -1,0 +1,22 @@
+experiment            config                    prereg sha256  cost               expected spend                        cap (USD)  published record
+--------------------  ------------------------  -------------  -----------------  ------------------------------------  ---------  ------------------------------
+regenerate-published  -                         none           $0                 $0                                    -          results/*
+oracle-analogcoder    -                         none           $0 model; VM time  $0                                    -          results/oracle_2026-11-11
+screen-analogcoder    screen_claude             none           paid               ~$4.2                                 20         -
+smoke-analogcoder     smoke_v2                  none           paid               $4.43 measured                        9          -
+full-analogcoder      full_claude               none           paid               $36-92                                105        -
+paper-analogcoder     paper_analogcoder_claude  42a148b822b3   paid               $50.32 measured (plan $49.98-$74.20)  120        results/analogcoder_2026-11-11
+
+Commands (paid ones need the cap shown and --yes-spend; run the $0 plan first):
+  regenerate-published: bash scripts/reproduce.sh check    [every published number from its saved records]
+  oracle-analogcoder: bash scripts/run_experiment.sh analogcoder verify    [published; regenerating needs a VM]
+  screen-analogcoder: bash scripts/run_experiment.sh analogcoder screen --cap 20 --yes-spend    [not run as a screen]
+      $0 plan: bash scripts/run_experiment.sh analogcoder plan --for screen --cap 20
+  smoke-analogcoder: bash scripts/run_experiment.sh analogcoder smoke --cap 9 --yes-spend    [pipeline check, no claim; not published]
+      $0 plan: bash scripts/run_experiment.sh analogcoder plan --for smoke --cap 9
+  full-analogcoder: bash scripts/run_experiment.sh analogcoder full --cap 105 --yes-spend    [not pre-registered; not run]
+      $0 plan: bash scripts/run_experiment.sh analogcoder plan --for full --cap 105
+  paper-analogcoder: bash scripts/run_experiment.sh analogcoder paper --cap 120 --yes-spend    [run 2026-11-11]
+      $0 plan: bash scripts/run_experiment.sh analogcoder plan --for paper --cap 120
+
+Full sha256 of each pre-registration: `list --json`. Details: docs/experiments.md.

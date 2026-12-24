@@ -1,0 +1,9 @@
+stage,role,model,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,thinking_tokens,cost_usd
+jury,judge-claude,claude-opus-5-5,52096,0,0,2675,1515,0.261884
+jury,judge-gpt,gpt-6-sol,36491,0,0,2209,1942,0.47536
+jury,judge-kimi,kimi-k3,36172,0,0,8003,8000,0.228561
+fix,fixer,claude-opus-5-5,1630,0,0,1602,383,0.03856
+dispose,judge-claude,claude-opus-5-5,46592,0,0,3796,2427,0.262288
+dispose,judge-gpt,gpt-6-sol,31435,0,0,1365,1024,0.3826
+dispose,judge-kimi,kimi-k3,31083,0,0,8003,8000,0.213294
+dispose,fixer,claude-opus-5-5,1496,0,0,1453,268,0.035044
