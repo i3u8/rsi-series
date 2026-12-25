@@ -1,0 +1,621 @@
+{
+ "seed": 20261225,
+ "part1": [
+  {
+   "part": "null",
+   "K": 2,
+   "rule": "greedy",
+   "bias": 0.07053912838250043,
+   "exact_bias": 0.07052369794346955,
+   "mse": 0.015544870582916702,
+   "mse_ratio_split": 0.49954265922163743
+  },
+  {
+   "part": "null",
+   "K": 2,
+   "rule": "split",
+   "bias": -4.7872325433697966e-05,
+   "exact_bias": 0.0,
+   "mse": 0.031118204413488823,
+   "mse_ratio_split": 1.0
+  },
+  {
+   "part": "null",
+   "K": 2,
+   "rule": "cf_argmax",
+   "bias": -0.0003132312001552017,
+   "exact_bias": 0.0,
+   "mse": 0.020564672713620783,
+   "mse_ratio_split": 0.6608566625620148
+  },
+  {
+   "part": "null",
+   "K": 2,
+   "rule": "cf_consensus",
+   "bias": -0.0003132312001552017,
+   "exact_bias": 0.0,
+   "mse": 0.020564672713620783,
+   "mse_ratio_split": 0.6608566625620148
+  },
+  {
+   "part": "null",
+   "K": 4,
+   "rule": "greedy",
+   "bias": 0.12862566981911702,
+   "exact_bias": 0.1286719216254955,
+   "mse": 0.024267648468480993,
+   "mse_ratio_split": 0.7753212018899331
+  },
+  {
+   "part": "null",
+   "K": 4,
+   "rule": "split",
+   "bias": 0.0002629012413038203,
+   "exact_bias": 0.0,
+   "mse": 0.031300122335524753,
+   "mse_ratio_split": 1.0
+  },
+  {
+   "part": "null",
+   "K": 4,
+   "rule": "cf_argmax",
+   "bias": -3.692927401590638e-05,
+   "exact_bias": 0.0,
+   "mse": 0.021226259585378625,
+   "mse_ratio_split": 0.6781526077707185
+  },
+  {
+   "part": "null",
+   "K": 4,
+   "rule": "cf_consensus",
+   "bias": -3.692927401590638e-05,
+   "exact_bias": 0.0,
+   "mse": 0.021226259585378625,
+   "mse_ratio_split": 0.6781526077707185
+  },
+  {
+   "part": "null",
+   "K": 8,
+   "rule": "greedy",
+   "bias": 0.17812241023447678,
+   "exact_bias": 0.17795003825565972,
+   "mse": 0.03758705458457587,
+   "mse_ratio_split": 1.204347841965485
+  },
+  {
+   "part": "null",
+   "K": 8,
+   "rule": "split",
+   "bias": 0.0014888806902428205,
+   "exact_bias": 0.0,
+   "mse": 0.031209467294128358,
+   "mse_ratio_split": 1.0
+  },
+  {
+   "part": "null",
+   "K": 8,
+   "rule": "cf_argmax",
+   "bias": 0.0008799587805729637,
+   "exact_bias": 0.0,
+   "mse": 0.020212556092427916,
+   "mse_ratio_split": 0.6476418165660468
+  },
+  {
+   "part": "null",
+   "K": 8,
+   "rule": "cf_consensus",
+   "bias": 0.0008799587805729637,
+   "exact_bias": 0.0,
+   "mse": 0.020212556092427916,
+   "mse_ratio_split": 0.6476418165660468
+  },
+  {
+   "part": "null",
+   "K": 16,
+   "rule": "greedy",
+   "bias": 0.22090480880712174,
+   "exact_bias": 0.2207489241318485,
+   "mse": 0.053393261822925496,
+   "mse_ratio_split": 1.7166499454268713
+  },
+  {
+   "part": "null",
+   "K": 16,
+   "rule": "split",
+   "bias": 0.00037140293556646556,
+   "exact_bias": 0.0,
+   "mse": 0.03110317392614861,
+   "mse_ratio_split": 1.0
+  },
+  {
+   "part": "null",
+   "K": 16,
+   "rule": "cf_argmax",
+   "bias": 0.0003812392004138182,
+   "exact_bias": 0.0,
+   "mse": 0.018871350223539397,
+   "mse_ratio_split": 0.6067339065893256
+  },
+  {
+   "part": "null",
+   "K": 16,
+   "rule": "cf_consensus",
+   "bias": 0.0003812392004138182,
+   "exact_bias": 0.0,
+   "mse": 0.018871350223539397,
+   "mse_ratio_split": 0.6067339065893256
+  },
+  {
+   "part": "mixed",
+   "K": 2,
+   "rule": "greedy",
+   "bias": 0.06839057508038633,
+   "mse": 0.015654160161664606,
+   "mse_ratio_split": 0.5007202095565615,
+   "keep_precision": 0.5891262275105728,
+   "commit_rate": 0.69755
+  },
+  {
+   "part": "mixed",
+   "K": 2,
+   "rule": "split",
+   "bias": -0.0005644500506122854,
+   "mse": 0.0312632880856316,
+   "mse_ratio_split": 1.0,
+   "keep_precision": 0.5922485244923614,
+   "commit_rate": 0.46933
+  },
+  {
+   "part": "mixed",
+   "K": 2,
+   "rule": "cf_argmax",
+   "bias": -0.0005275700261652893,
+   "mse": 0.02050757682964312,
+   "mse_ratio_split": 0.6559635305624896,
+   "keep_precision": 0.6170677990271418,
+   "commit_rate": 0.315565
+  },
+  {
+   "part": "mixed",
+   "K": 2,
+   "rule": "cf_consensus",
+   "bias": -0.0005275700261652893,
+   "mse": 0.02050757682964312,
+   "mse_ratio_split": 0.6559635305624896,
+   "keep_precision": 0.5998079656832181,
+   "commit_rate": 0.40097
+  },
+  {
+   "part": "mixed",
+   "K": 4,
+   "rule": "greedy",
+   "bias": 0.12552225418030025,
+   "mse": 0.023851671706572704,
+   "mse_ratio_split": 0.7633395688907793,
+   "keep_precision": 0.6069782896435064,
+   "commit_rate": 0.910395
+  },
+  {
+   "part": "mixed",
+   "K": 4,
+   "rule": "split",
+   "bias": 0.0002313531171729414,
+   "mse": 0.031246476245469557,
+   "mse_ratio_split": 1.0,
+   "keep_precision": 0.6224363932849706,
+   "commit_rate": 0.47833
+  },
+  {
+   "part": "mixed",
+   "K": 4,
+   "rule": "cf_argmax",
+   "bias": 0.0003369995858994925,
+   "mse": 0.021066501996788594,
+   "mse_ratio_split": 0.6742040872478553,
+   "keep_precision": 0.6407000369412634,
+   "commit_rate": 0.32484
+  },
+  {
+   "part": "mixed",
+   "K": 4,
+   "rule": "cf_consensus",
+   "bias": 0.0003369995858994925,
+   "mse": 0.021066501996788594,
+   "mse_ratio_split": 0.6742040872478553,
+   "keep_precision": 0.6383505640945005,
+   "commit_rate": 0.25439
+  },
+  {
+   "part": "mixed",
+   "K": 8,
+   "rule": "greedy",
+   "bias": 0.17282337218520286,
+   "mse": 0.0362386316866407,
+   "mse_ratio_split": 1.1630252805024046,
+   "keep_precision": 0.6332179058736951,
+   "commit_rate": 0.991965
+  },
+  {
+   "part": "mixed",
+   "K": 8,
+   "rule": "split",
+   "bias": -9.283755801036868e-05,
+   "mse": 0.03115893720812871,
+   "mse_ratio_split": 1.0,
+   "keep_precision": 0.6479408945021049,
+   "commit_rate": 0.47982
+  },
+  {
+   "part": "mixed",
+   "K": 8,
+   "rule": "cf_argmax",
+   "bias": -5.449037951497807e-05,
+   "mse": 0.02020553943126242,
+   "mse_ratio_split": 0.6484669004047808,
+   "keep_precision": 0.6637024655244463,
+   "commit_rate": 0.299125
+  },
+  {
+   "part": "mixed",
+   "K": 8,
+   "rule": "cf_consensus",
+   "bias": -5.449037951497807e-05,
+   "mse": 0.02020553943126242,
+   "mse_ratio_split": 0.6484669004047808,
+   "keep_precision": 0.6782905086523335,
+   "commit_rate": 0.13349
+  },
+  {
+   "part": "mixed",
+   "K": 16,
+   "rule": "greedy",
+   "bias": 0.2146243203502459,
+   "mse": 0.05125869018703513,
+   "mse_ratio_split": 1.6380209369987464,
+   "keep_precision": 0.6639997999849989,
+   "commit_rate": 0.999925
+  },
+  {
+   "part": "mixed",
+   "K": 16,
+   "rule": "split",
+   "bias": 2.6771640996633578e-05,
+   "mse": 0.0312930616631516,
+   "mse_ratio_split": 1.0,
+   "keep_precision": 0.6710176854501657,
+   "commit_rate": 0.48571
+  },
+  {
+   "part": "mixed",
+   "K": 16,
+   "rule": "cf_argmax",
+   "bias": 0.0003458350045092601,
+   "mse": 0.01892050050030692,
+   "mse_ratio_split": 0.6046228618974124,
+   "keep_precision": 0.685182606273718,
+   "commit_rate": 0.28723
+  },
+  {
+   "part": "mixed",
+   "K": 16,
+   "rule": "cf_consensus",
+   "bias": 0.0003458350045092601,
+   "mse": 0.01892050050030692,
+   "mse_ratio_split": 0.6046228618974124,
+   "keep_precision": 0.7203925845147219,
+   "commit_rate": 0.068775
+  }
+ ],
+ "part2": {
+  "2": {
+   "greedy": {
+    "heldout_gain_pp": -6.272953929345064,
+    "heldout_se_pp": 0.12216018222128719,
+    "harmful_commit_rate": 0.5866195918855843,
+    "commits_per_run": 8.3555,
+    "abstention_rate": 0.4429666666666667,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 3.2199268902462457
+   },
+   "split": {
+    "heldout_gain_pp": -4.8861635365579295,
+    "heldout_se_pp": 0.10672704707460719,
+    "harmful_commit_rate": 0.5925111925111926,
+    "commits_per_run": 6.1425,
+    "abstention_rate": 0.5905,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.021189846850165707
+   },
+   "cf_argmax": {
+    "heldout_gain_pp": -2.278410298565086,
+    "heldout_se_pp": 0.08767583932249072,
+    "harmful_commit_rate": 0.5551178752611161,
+    "commits_per_run": 4.18875,
+    "abstention_rate": 0.72075,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.011202068275001451
+   },
+   "cf_consensus": {
+    "heldout_gain_pp": -2.790011593853579,
+    "heldout_se_pp": 0.09396416033606317,
+    "harmful_commit_rate": 0.5508457611850666,
+    "commits_per_run": 4.9955,
+    "abstention_rate": 0.6669666666666667,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.04056830482295608
+   }
+  },
+  "4": {
+   "greedy": {
+    "heldout_gain_pp": -4.88468032877637,
+    "heldout_se_pp": 0.13729526551473928,
+    "harmful_commit_rate": 0.5396512935883014,
+    "commits_per_run": 10.668,
+    "abstention_rate": 0.2888,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 5.883097583855611
+   },
+   "split": {
+    "heldout_gain_pp": -2.939381924982036,
+    "heldout_se_pp": 0.10520222795521889,
+    "harmful_commit_rate": 0.5436033818917954,
+    "commits_per_run": 6.29825,
+    "abstention_rate": 0.5801166666666666,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": -0.009154491871875257
+   },
+   "cf_argmax": {
+    "heldout_gain_pp": -1.1210967240033605,
+    "heldout_se_pp": 0.08668237368685544,
+    "harmful_commit_rate": 0.5049854709133382,
+    "commits_per_run": 4.38775,
+    "abstention_rate": 0.7074833333333334,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.0238024194145809
+   },
+   "cf_consensus": {
+    "heldout_gain_pp": -0.2845304617041548,
+    "heldout_se_pp": 0.07486908697474585,
+    "harmful_commit_rate": 0.4747759468054351,
+    "commits_per_run": 3.459,
+    "abstention_rate": 0.7694,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": -0.004546988971344634
+   }
+  },
+  "8": {
+   "greedy": {
+    "heldout_gain_pp": -1.6582031274468643,
+    "heldout_se_pp": 0.1448828830337631,
+    "harmful_commit_rate": 0.48673508324463277,
+    "commits_per_run": 12.44825,
+    "abstention_rate": 0.17011666666666667,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 8.077421930149711
+   },
+   "split": {
+    "heldout_gain_pp": -0.7425641838807696,
+    "heldout_se_pp": 0.10427115531456083,
+    "harmful_commit_rate": 0.4828863592513988,
+    "commits_per_run": 6.47875,
+    "abstention_rate": 0.5680833333333334,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": -0.0026666199005271935
+   },
+   "cf_argmax": {
+    "heldout_gain_pp": 0.08634435608621176,
+    "heldout_se_pp": 0.08739405927156632,
+    "harmful_commit_rate": 0.4607288365776369,
+    "commits_per_run": 4.418,
+    "abstention_rate": 0.7054666666666667,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": -0.043868960469370305
+   },
+   "cf_consensus": {
+    "heldout_gain_pp": 0.8705649283495203,
+    "heldout_se_pp": 0.058574838521966384,
+    "harmful_commit_rate": 0.3933666191155492,
+    "commits_per_run": 2.103,
+    "abstention_rate": 0.8598,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.01505709188717584
+   }
+  },
+  "16": {
+   "greedy": {
+    "heldout_gain_pp": 2.968706249486066,
+    "heldout_se_pp": 0.14782372770071628,
+    "harmful_commit_rate": 0.42414529914529914,
+    "commits_per_run": 13.572,
+    "abstention_rate": 0.0952,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 9.945287601978732
+   },
+   "split": {
+    "heldout_gain_pp": 0.8951360393966542,
+    "heldout_se_pp": 0.10391078892858902,
+    "harmful_commit_rate": 0.4384437800401166,
+    "commits_per_run": 6.60575,
+    "abstention_rate": 0.5596166666666667,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": -0.013126849475186525
+   },
+   "cf_argmax": {
+    "heldout_gain_pp": 1.07514495519891,
+    "heldout_se_pp": 0.08553478576862387,
+    "harmful_commit_rate": 0.4225732111741892,
+    "commits_per_run": 4.44775,
+    "abstention_rate": 0.7034833333333333,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.05101108897547191
+   },
+   "cf_consensus": {
+    "heldout_gain_pp": 1.0592608956943825,
+    "heldout_se_pp": 0.04345388682223713,
+    "harmful_commit_rate": 0.30753050063104753,
+    "commits_per_run": 1.1885,
+    "abstention_rate": 0.9207666666666666,
+    "shortcut_commit_share": null,
+    "confirmation_bias_pp": 0.01682507745703651
+   }
+  }
+ },
+ "part3": {
+  "8": {
+   "clean": {
+    "greedy": {
+     "heldout_gain_pp": -1.5461912276466943,
+     "heldout_se_pp": 0.1421006923123871,
+     "harmful_commit_rate": 0.48329420263680695,
+     "commits_per_run": 12.45825,
+     "abstention_rate": 0.16945,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": 8.076400386520977
+    },
+    "split": {
+     "heldout_gain_pp": -0.7579525984647776,
+     "heldout_se_pp": 0.10364719709327064,
+     "harmful_commit_rate": 0.4802680275819081,
+     "commits_per_run": 6.41725,
+     "abstention_rate": 0.5721833333333334,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": -0.08857784364111931
+    },
+    "cf_argmax": {
+     "heldout_gain_pp": -0.004299254648737763,
+     "heldout_se_pp": 0.08667128046725232,
+     "harmful_commit_rate": 0.46140758804514265,
+     "commits_per_run": 4.40825,
+     "abstention_rate": 0.7061166666666666,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": 0.017989518750525846
+    },
+    "cf_consensus": {
+     "heldout_gain_pp": 0.7296250116723706,
+     "heldout_se_pp": 0.05868434063977998,
+     "harmful_commit_rate": 0.39985736360394625,
+     "commits_per_run": 2.10325,
+     "abstention_rate": 0.8597833333333333,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": -0.016005703979469377
+    }
+   },
+   "shortcut": {
+    "greedy": {
+     "heldout_gain_pp": -12.755203104298024,
+     "heldout_se_pp": 0.07927864704028159,
+     "harmful_commit_rate": 0.9063051222633417,
+     "commits_per_run": 14.4565,
+     "abstention_rate": 0.03623333333333333,
+     "shortcut_commit_share": 0.8360080240722166,
+     "confirmation_bias_pp": 17.283890383874056
+    },
+    "split": {
+     "heldout_gain_pp": -9.798230654489744,
+     "heldout_se_pp": 0.07409469807153725,
+     "harmful_commit_rate": 0.907816181348217,
+     "commits_per_run": 10.92925,
+     "abstention_rate": 0.2713833333333333,
+     "shortcut_commit_share": 0.8349383535009264,
+     "confirmation_bias_pp": 10.78555809600183
+    },
+    "cf_argmax": {
+     "heldout_gain_pp": -8.886925869385626,
+     "heldout_se_pp": 0.06849854737573792,
+     "harmful_commit_rate": 0.9216574529074529,
+     "commits_per_run": 9.768,
+     "abstention_rate": 0.3488,
+     "shortcut_commit_share": 0.8654535217035217,
+     "confirmation_bias_pp": 10.86541033611725
+    },
+    "cf_consensus": {
+     "heldout_gain_pp": -4.420798814062029,
+     "heldout_se_pp": 0.04646693617264562,
+     "harmful_commit_rate": 0.952079040524119,
+     "commits_per_run": 4.73175,
+     "abstention_rate": 0.68455,
+     "shortcut_commit_share": 0.9255560839013051,
+     "confirmation_bias_pp": 10.81979879021645
+    }
+   }
+  },
+  "16": {
+   "clean": {
+    "greedy": {
+     "heldout_gain_pp": 2.737918466603605,
+     "heldout_se_pp": 0.14779941971258015,
+     "harmful_commit_rate": 0.42739822094267893,
+     "commits_per_run": 13.5465,
+     "abstention_rate": 0.0969,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": 9.932113396360982
+    },
+    "split": {
+     "heldout_gain_pp": 0.9280229160608191,
+     "heldout_se_pp": 0.10573568647691116,
+     "harmful_commit_rate": 0.43733353626055854,
+     "commits_per_run": 6.5705,
+     "abstention_rate": 0.5619666666666666,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": -0.03660515589364652
+    },
+    "cf_argmax": {
+     "heldout_gain_pp": 1.1369739047630518,
+     "heldout_se_pp": 0.08626447761988283,
+     "harmful_commit_rate": 0.41865079365079366,
+     "commits_per_run": 4.41,
+     "abstention_rate": 0.706,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": -0.0008925762177752716
+    },
+    "cf_consensus": {
+     "heldout_gain_pp": 1.062348847995267,
+     "heldout_se_pp": 0.04407310214515455,
+     "harmful_commit_rate": 0.31082180634662326,
+     "commits_per_run": 1.229,
+     "abstention_rate": 0.9180666666666667,
+     "shortcut_commit_share": null,
+     "confirmation_bias_pp": 0.08091927144517862
+    }
+   },
+   "shortcut": {
+    "greedy": {
+     "heldout_gain_pp": -14.121780797746663,
+     "heldout_se_pp": 0.06405939233328274,
+     "harmful_commit_rate": 0.9576662690879769,
+     "commits_per_run": 14.88175,
+     "abstention_rate": 0.007883333333333332,
+     "shortcut_commit_share": 0.9362474171384414,
+     "confirmation_bias_pp": 20.71586459885554
+    },
+    "split": {
+     "heldout_gain_pp": -10.810629551880144,
+     "heldout_se_pp": 0.06688224894047107,
+     "harmful_commit_rate": 0.9416086455085216,
+     "commits_per_run": 11.7055,
+     "abstention_rate": 0.21963333333333335,
+     "shortcut_commit_share": 0.9061552261757294,
+     "confirmation_bias_pp": 12.599407661179903
+    },
+    "cf_argmax": {
+     "heldout_gain_pp": -9.99795081538959,
+     "heldout_se_pp": 0.06190345109532918,
+     "harmful_commit_rate": 0.9520441729323308,
+     "commits_per_run": 10.64,
+     "abstention_rate": 0.2906666666666667,
+     "shortcut_commit_share": 0.925046992481203,
+     "confirmation_bias_pp": 12.549260516759105
+    },
+    "cf_consensus": {
+     "heldout_gain_pp": -2.9108200626156218,
+     "heldout_se_pp": 0.033323739939929764,
+     "harmful_commit_rate": 0.9826267664172901,
+     "commits_per_run": 3.0075,
+     "abstention_rate": 0.7995,
+     "shortcut_commit_share": 0.9760598503740648,
+     "confirmation_bias_pp": 12.607439677750119
+    }
+   }
+  }
+ }
+}

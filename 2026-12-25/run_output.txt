@@ -1,0 +1,117 @@
+verify_winners_curse.py  seed=20261225  numpy=2.4.6  python=3.13.5
+Independent re-implementation; arXiv:2612.35155 released no official code.
+==============================================================================
+PART 1  Independent Gaussian score model (m = 64, sigma = 1.0)
+==============================================================================
+
+[1a] Global null: every candidate has true gain 0. Pre-gate statistics.
+  K | rule                   |       bias      exact |        MSE |  MSE/split
+  2 | Pooled Greedy          |   +0.07054   +0.07052 |   0.015545 |      0.500   (bias s.e. 0.00023)
+  2 | Single-Split Holdout   |   -0.00005   +0.00000 |   0.031118 |      1.000   (bias s.e. 0.00039)
+  2 | Double-CF Argmax       |   -0.00031   +0.00000 |   0.020565 |      0.661   (bias s.e. 0.00032)
+  2 | Double-CF Consensus    |   -0.00031   +0.00000 |   0.020565 |      0.661   (bias s.e. 0.00032)
+      theory: MSE_split = 2 sigma^2/m = 0.031250 ; c_2 = 0.5642
+  4 | Pooled Greedy          |   +0.12863   +0.12867 |   0.024268 |      0.775   (bias s.e. 0.00020)
+  4 | Single-Split Holdout   |   +0.00026   +0.00000 |   0.031300 |      1.000   (bias s.e. 0.00040)
+  4 | Double-CF Argmax       |   -0.00004   +0.00000 |   0.021226 |      0.678   (bias s.e. 0.00033)
+  4 | Double-CF Consensus    |   -0.00004   +0.00000 |   0.021226 |      0.678   (bias s.e. 0.00033)
+      theory: MSE_split = 2 sigma^2/m = 0.031250 ; c_4 = 1.0294
+  8 | Pooled Greedy          |   +0.17812   +0.17795 |   0.037587 |      1.204   (bias s.e. 0.00017)
+  8 | Single-Split Holdout   |   +0.00149   +0.00000 |   0.031209 |      1.000   (bias s.e. 0.00040)
+  8 | Double-CF Argmax       |   +0.00088   +0.00000 |   0.020213 |      0.648   (bias s.e. 0.00032)
+  8 | Double-CF Consensus    |   +0.00088   +0.00000 |   0.020213 |      0.648   (bias s.e. 0.00032)
+      theory: MSE_split = 2 sigma^2/m = 0.031250 ; c_8 = 1.4236
+ 16 | Pooled Greedy          |   +0.22090   +0.22075 |   0.053393 |      1.717   (bias s.e. 0.00015)
+ 16 | Single-Split Holdout   |   +0.00037   +0.00000 |   0.031103 |      1.000   (bias s.e. 0.00039)
+ 16 | Double-CF Argmax       |   +0.00038   +0.00000 |   0.018871 |      0.607   (bias s.e. 0.00031)
+ 16 | Double-CF Consensus    |   +0.00038   +0.00000 |   0.018871 |      0.607   (bias s.e. 0.00031)
+      theory: MSE_split = 2 sigma^2/m = 0.031250 ; c_16 = 1.7660
+
+[1b] Mixed pool: true gains ~ N(0, 0.03^2), fresh pool each trial; tau = 1/m = 0.01562
+  K | rule                   |  conf.bias |   conf.MSE |  MSE/split | keep-prec |  commit%
+  2 | Pooled Greedy          |   +0.06839 |   0.015654 |      0.501 |     58.9% |    69.8%
+  2 | Single-Split Holdout   |   -0.00056 |   0.031263 |      1.000 |     59.2% |    46.9%
+  2 | Double-CF Argmax       |   -0.00053 |   0.020508 |      0.656 |     61.7% |    31.6%
+  2 | Double-CF Consensus    |   -0.00053 |   0.020508 |      0.656 |     60.0% |    40.1%
+  4 | Pooled Greedy          |   +0.12552 |   0.023852 |      0.763 |     60.7% |    91.0%
+  4 | Single-Split Holdout   |   +0.00023 |   0.031246 |      1.000 |     62.2% |    47.8%
+  4 | Double-CF Argmax       |   +0.00034 |   0.021067 |      0.674 |     64.1% |    32.5%
+  4 | Double-CF Consensus    |   +0.00034 |   0.021067 |      0.674 |     63.8% |    25.4%
+  8 | Pooled Greedy          |   +0.17282 |   0.036239 |      1.163 |     63.3% |    99.2%
+  8 | Single-Split Holdout   |   -0.00009 |   0.031159 |      1.000 |     64.8% |    48.0%
+  8 | Double-CF Argmax       |   -0.00005 |   0.020206 |      0.648 |     66.4% |    29.9%
+  8 | Double-CF Consensus    |   -0.00005 |   0.020206 |      0.648 |     67.8% |    13.3%
+ 16 | Pooled Greedy          |   +0.21462 |   0.051259 |      1.638 |     66.4% |   100.0%
+ 16 | Single-Split Holdout   |   +0.00003 |   0.031293 |      1.000 |     67.1% |    48.6%
+ 16 | Double-CF Argmax       |   +0.00035 |   0.018921 |      0.605 |     68.5% |    28.7%
+ 16 | Double-CF Consensus    |   +0.00035 |   0.018921 |      0.605 |     72.0% |     6.9%
+
+==============================================================================
+PART 2  15-step self-evolution, binary pass/fail, m = 64, tau = 1/m
+        candidate pool: 25% genuine improvements N(+0.02, 0.01), 75% neutral/harmful N(-0.03, 0.015); parent starts at 50% solve rate
+        4000 independent runs per rule
+==============================================================================
+
+[2] K = 2
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    -6.27 ± 0.12 pp |      58.7% |      8.36 |     44.3% |    +3.22 pp
+Single-Split Holdout   |    -4.89 ± 0.11 pp |      59.3% |      6.14 |     59.1% |    +0.02 pp
+Double-CF Argmax       |    -2.28 ± 0.09 pp |      55.5% |      4.19 |     72.1% |    +0.01 pp
+Double-CF Consensus    |    -2.79 ± 0.09 pp |      55.1% |      5.00 |     66.7% |    +0.04 pp
+
+[2] K = 4
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    -4.88 ± 0.14 pp |      54.0% |     10.67 |     28.9% |    +5.88 pp
+Single-Split Holdout   |    -2.94 ± 0.11 pp |      54.4% |      6.30 |     58.0% |    -0.01 pp
+Double-CF Argmax       |    -1.12 ± 0.09 pp |      50.5% |      4.39 |     70.7% |    +0.02 pp
+Double-CF Consensus    |    -0.28 ± 0.07 pp |      47.5% |      3.46 |     76.9% |    -0.00 pp
+
+[2] K = 8
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    -1.66 ± 0.14 pp |      48.7% |     12.45 |     17.0% |    +8.08 pp
+Single-Split Holdout   |    -0.74 ± 0.10 pp |      48.3% |      6.48 |     56.8% |    -0.00 pp
+Double-CF Argmax       |    +0.09 ± 0.09 pp |      46.1% |      4.42 |     70.5% |    -0.04 pp
+Double-CF Consensus    |    +0.87 ± 0.06 pp |      39.3% |      2.10 |     86.0% |    +0.02 pp
+
+[2] K = 16
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    +2.97 ± 0.15 pp |      42.4% |     13.57 |      9.5% |    +9.95 pp
+Single-Split Holdout   |    +0.90 ± 0.10 pp |      43.8% |      6.61 |     56.0% |    -0.01 pp
+Double-CF Argmax       |    +1.08 ± 0.09 pp |      42.3% |      4.45 |     70.3% |    +0.05 pp
+Double-CF Consensus    |    +1.06 ± 0.04 pp |      30.8% |      1.19 |     92.1% |    +0.02 pp
+
+==============================================================================
+PART 3  Sensitivity: shared evaluation shortcut
+        25% of candidates exploit a shortcut visible on BOTH validation halves
+        (+0.15 validation pass probability) but truly harmful on held-out tasks
+==============================================================================
+
+[3] K = 8, no shortcut (reference)
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    -1.55 ± 0.14 pp |      48.3% |     12.46 |     16.9% |    +8.08 pp
+Single-Split Holdout   |    -0.76 ± 0.10 pp |      48.0% |      6.42 |     57.2% |    -0.09 pp
+Double-CF Argmax       |    -0.00 ± 0.09 pp |      46.1% |      4.41 |     70.6% |    +0.02 pp
+Double-CF Consensus    |    +0.73 ± 0.06 pp |      40.0% |      2.10 |     86.0% |    -0.02 pp
+
+[3] K = 8, shared shortcut
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias |  shortcut%
+Pooled Greedy          |   -12.76 ± 0.08 pp |      90.6% |     14.46 |      3.6% |   +17.28 pp |      83.6%
+Single-Split Holdout   |    -9.80 ± 0.07 pp |      90.8% |     10.93 |     27.1% |   +10.79 pp |      83.5%
+Double-CF Argmax       |    -8.89 ± 0.07 pp |      92.2% |      9.77 |     34.9% |   +10.87 pp |      86.5%
+Double-CF Consensus    |    -4.42 ± 0.05 pp |      95.2% |      4.73 |     68.5% |   +10.82 pp |      92.6%
+
+[3] K = 16, no shortcut (reference)
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias
+Pooled Greedy          |    +2.74 ± 0.15 pp |      42.7% |     13.55 |      9.7% |    +9.93 pp
+Single-Split Holdout   |    +0.93 ± 0.11 pp |      43.7% |      6.57 |     56.2% |    -0.04 pp
+Double-CF Argmax       |    +1.14 ± 0.09 pp |      41.9% |      4.41 |     70.6% |    -0.00 pp
+Double-CF Consensus    |    +1.06 ± 0.04 pp |      31.1% |      1.23 |     91.8% |    +0.08 pp
+
+[3] K = 16, shared shortcut
+rule                   |  held-out gain |   harmful% |   commits |  abstain% |  conf.bias |  shortcut%
+Pooled Greedy          |   -14.12 ± 0.06 pp |      95.8% |     14.88 |      0.8% |   +20.72 pp |      93.6%
+Single-Split Holdout   |   -10.81 ± 0.07 pp |      94.2% |     11.71 |     22.0% |   +12.60 pp |      90.6%
+Double-CF Argmax       |   -10.00 ± 0.06 pp |      95.2% |     10.64 |     29.1% |   +12.55 pp |      92.5%
+Double-CF Consensus    |    -2.91 ± 0.03 pp |      98.3% |      3.01 |     80.0% |   +12.61 pp |      97.6%
+
+Saved results.json
